@@ -45,6 +45,7 @@
 
     <script>
         const expectedRole = @json($expectedRole);
+        const apiEndpoint = @json($apiEndpoint ?? '/api/me');
 
         async function loadCurrentUser() {
             const token = localStorage.getItem('rapiin_token');
@@ -56,14 +57,14 @@
             }
 
             try {
-                const response = await fetch('/api/me', {
+                const response = await fetch(apiEndpoint, {
                     headers: {
                         'Accept': 'application/json',
                         'Authorization': `Bearer ${token}`,
                     },
                 });
 
-                if (!response.ok) {
+                if (response.status === 401) {
                     localStorage.removeItem('rapiin_token');
                     localStorage.removeItem('rapiin_user');
                     window.location.href = '{{ route('login') }}';
@@ -71,6 +72,17 @@
                 }
 
                 const data = await response.json();
+
+                if (response.status === 403 && data.redirect_to) {
+                    window.location.replace(data.redirect_to);
+                    return;
+                }
+
+                if (!response.ok) {
+                    window.location.href = '{{ route('login') }}';
+                    return;
+                }
+
                 const user = data.user;
                 localStorage.setItem('rapiin_user', JSON.stringify(user));
 
@@ -80,6 +92,13 @@
                     { label: 'Kontak', value: user.email || user.phone || '-', extraClass: 'font-medium text-[#0B3154]' },
                     { label: 'Peran', value: user.role || '-', extraClass: 'font-semibold uppercase text-[#2E9E5B]' },
                 ];
+                if (user.verification_status) {
+                    rows.push({
+                        label: 'Status Verifikasi',
+                        value: user.verification_status,
+                        extraClass: 'font-semibold uppercase text-[#2E9E5B]',
+                    });
+                }
                 rows.forEach((row) => {
                     const div = document.createElement('div');
                     div.className = 'flex justify-between';

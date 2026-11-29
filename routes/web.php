@@ -7,23 +7,21 @@ Route::redirect('/', '/login');
 Route::view('/login', 'auth.login')->name('login');
 Route::view('/register', 'auth.register')->name('register');
 
-Route::get('/customer/beranda', function () {
-    return view('placeholders.role-dashboard', [
-        'title' => 'Beranda Pelanggan',
-        'subtitle' => 'Halaman placeholder beranda pelanggan Rapi.in (Sprint selanjutnya).',
-        'badge' => 'Pelanggan Eco-Friendly',
-        'expectedRole' => 'customer',
-    ]);
-})->name('customer.beranda');
+Route::view('/customer/beranda', 'customer.beranda')->name('customer.beranda');
+Route::view('/customer/kalkulator', 'customer.kalkulator')->name('customer.kalkulator');
 
-Route::get('/mitra/verifikasi', function () {
+Route::view('/mitra/verifikasi', 'mitra.verifikasi')->name('mitra.verifikasi');
+Route::view('/mitra/pending', 'mitra.pending')->name('mitra.pending');
+
+Route::get('/mitra/dashboard', function () {
     return view('placeholders.role-dashboard', [
-        'title' => 'Verifikasi Mitra Cleaner',
-        'subtitle' => 'Halaman placeholder onboarding dan verifikasi mitra Rapi.in.',
-        'badge' => 'Mitra Cleaner',
+        'title' => 'Dashboard Mitra Cleaner',
+        'subtitle' => 'Akun Anda telah terverifikasi. Siap menerima pesanan kebersihan Rapi.in.',
+        'badge' => 'Mitra Terverifikasi',
         'expectedRole' => 'mitra',
+        'apiEndpoint' => '/api/mitra/dashboard',
     ]);
-})->name('mitra.verifikasi');
+})->middleware('mitra.verified')->name('mitra.dashboard');
 
 Route::get('/admin/dashboard', function () {
     return view('placeholders.role-dashboard', [
@@ -31,5 +29,6 @@ Route::get('/admin/dashboard', function () {
         'subtitle' => 'Halaman placeholder panel operasional admin Rapi.in.',
         'badge' => 'Administrator',
         'expectedRole' => 'admin',
+        'apiEndpoint' => '/api/me',
     ]);
 })->name('admin.dashboard');

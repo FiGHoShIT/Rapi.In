@@ -486,13 +486,24 @@
             }
         }
 
-        function redirectByRole(role) {
-            const routes = {
-                customer: '/customer/beranda',
-                mitra: '/mitra/verifikasi',
-                admin: '/admin/dashboard',
-            };
-            window.location.href = routes[role] || '/customer/beranda';
+        function redirectByRole(user, verificationStatus) {
+            const role = user?.role;
+            if (role === 'mitra') {
+                const status = verificationStatus || user?.verification_status || 'unverified';
+                if (status === 'approved') {
+                    window.location.href = '/mitra/dashboard';
+                } else if (status === 'pending') {
+                    window.location.href = '/mitra/pending';
+                } else {
+                    window.location.href = '/mitra/verifikasi';
+                }
+                return;
+            }
+            if (role === 'admin') {
+                window.location.href = '/admin/dashboard';
+                return;
+            }
+            window.location.href = '/customer/beranda';
         }
 
         const fieldConfig = {
@@ -683,7 +694,7 @@
                 localStorage.setItem('rapiin_token', data.token);
                 localStorage.setItem('rapiin_user', JSON.stringify(data.user));
 
-                redirectByRole(data.user.role);
+                redirectByRole(data.user, data.verification_status);
             } catch (error) {
                 setFieldError('identifier', 'Terjadi kesalahan jaringan. Silakan coba lagi.');
             } finally {

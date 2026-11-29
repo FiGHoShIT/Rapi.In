@@ -371,13 +371,24 @@
             }
         }
 
-        function redirectByRole(role) {
-            const routes = {
-                customer: '/customer/beranda',
-                mitra: '/mitra/verifikasi',
-                admin: '/admin/dashboard',
-            };
-            window.location.href = routes[role] || '/customer/beranda';
+        function redirectByRole(user, verificationStatus) {
+            const role = user?.role;
+            if (role === 'mitra') {
+                const status = verificationStatus || user?.verification_status || 'unverified';
+                if (status === 'approved') {
+                    window.location.href = '/mitra/dashboard';
+                } else if (status === 'pending') {
+                    window.location.href = '/mitra/pending';
+                } else {
+                    window.location.href = '/mitra/verifikasi';
+                }
+                return;
+            }
+            if (role === 'admin') {
+                window.location.href = '/admin/dashboard';
+                return;
+            }
+            window.location.href = '/customer/beranda';
         }
 
         function setLoginFieldError(field, message) {
@@ -505,7 +516,7 @@
                     localStorage.removeItem('rapiin_remember');
                 }
 
-                redirectByRole(data.user.role);
+                redirectByRole(data.user, data.verification_status);
             } catch (error) {
                 setLoginFieldError('login', 'Terjadi kesalahan jaringan. Silakan coba lagi.');
             } finally {

@@ -12,6 +12,31 @@ use Illuminate\Validation\Rule;
 class AuthController extends Controller
 {
     /**
+     * Format user payload and attach verification_status for mitra accounts.
+     *
+     * @return array<string, mixed>
+     */
+    private function formatUser(User $user): array
+    {
+        $data = [
+            'id' => $user->id,
+            'name' => $user->name,
+            'email' => $user->email,
+            'phone' => $user->phone,
+            'role' => $user->role,
+            'created_at' => $user->created_at,
+            'updated_at' => $user->updated_at,
+        ];
+
+        if ($user->role === User::ROLE_MITRA) {
+            $user->load('mitraVerification');
+            $data['verification_status'] = $user->verification_status;
+        }
+
+        return $data;
+    }
+
+    /**
      * Register a new customer or mitra user and issue a Sanctum token.
      */
     public function register(Request $request): JsonResponse
@@ -54,12 +79,18 @@ class AuthController extends Controller
 
         $token = $user->createToken('auth_token')->plainTextToken;
 
-        return response()->json([
+        $payload = [
             'message' => 'Registrasi berhasil.',
             'token' => $token,
             'token_type' => 'Bearer',
-            'user' => $user,
-        ], 201);
+            'user' => $this->formatUser($user),
+        ];
+
+        if ($user->role === User::ROLE_MITRA) {
+            $payload['verification_status'] = $user->verification_status;
+        }
+
+        return response()->json($payload, 201);
     }
 
     /**
@@ -99,12 +130,18 @@ class AuthController extends Controller
 
         $token = $user->createToken('auth_token')->plainTextToken;
 
-        return response()->json([
+        $payload = [
             'message' => 'Login berhasil.',
             'token' => $token,
             'token_type' => 'Bearer',
-            'user' => $user,
-        ]);
+            'user' => $this->formatUser($user),
+        ];
+
+        if ($user->role === User::ROLE_MITRA) {
+            $payload['verification_status'] = $user->verification_status;
+        }
+
+        return response()->json($payload);
     }
 
     /**
@@ -112,9 +149,17 @@ class AuthController extends Controller
      */
     public function me(Request $request): JsonResponse
     {
-        return response()->json([
-            'user' => $request->user(),
-        ]);
+        $user = $request->user();
+
+        $payload = [
+            'user' => $this->formatUser($user),
+        ];
+
+        if ($user->role === User::ROLE_MITRA) {
+            $payload['verification_status'] = $user->verification_status;
+        }
+
+        return response()->json($payload);
     }
 
     /**
