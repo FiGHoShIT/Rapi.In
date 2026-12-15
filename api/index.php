@@ -18,4 +18,9 @@ foreach ([
     }
 }
 
+// Prevent Symfony/Laravel Request from stripping '/api' prefix due to Vercel's api/index.php path
+$_SERVER['SCRIPT_NAME'] = '/index.php';
+$_SERVER['PHP_SELF'] = '/index.php';
+$_SERVER['SCRIPT_FILENAME'] = __DIR__.'/../public/index.php';
+
 require __DIR__.'/../public/index.php';

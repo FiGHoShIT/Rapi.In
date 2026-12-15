@@ -54,6 +54,8 @@ const allowNavigation = Array.from(
     '192.168.*',
     '10.*',
     '172.*',
+    'rapiin.my.id',
+    '*.rapiin.my.id',
     '*.rapiin.id',
     '*.rapi.in',
     '*.vercel.app',

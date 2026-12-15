@@ -37,12 +37,12 @@
         "LOG_LEVEL": "warning",
         "DB_CONNECTION": "pgsql",
         "DB_SSLMODE": "require",
-        "SESSION_DRIVER": "database",
+        "SESSION_DRIVER": "cookie",
         "SESSION_ENCRYPT": "true",
         "SESSION_SECURE_COOKIE": "true",
         "SESSION_HTTP_ONLY": "true",
         "SESSION_SAME_SITE": "lax",
-        "CACHE_STORE": "database",
+        "CACHE_STORE": "array",
         "QUEUE_CONNECTION": "sync"
     }
 }
