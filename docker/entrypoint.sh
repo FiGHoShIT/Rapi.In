@@ -1,13 +1,16 @@
 #!/usr/bin/env sh
 set -eu
 
-PORT="${PORT:-10000}"
+PORT="${PORT:-7860}"
 export PORT
 
-# Render Nginx site config with dynamic platform port (Render / Fly / Railway)
-envsubst '${PORT}' < /etc/nginx/templates/default.conf.template > /etc/nginx/conf.d/default.conf
+# Ensure writable temp dirs for non-root Nginx & PHP-FPM (Hugging Face Spaces uid=1000 & Render)
+mkdir -p /tmp/nginx_body /tmp/nginx_proxy /tmp/nginx_fastcgi /tmp/nginx_uwsgi /tmp/nginx_scgi
 
-# Ensure storage directories & permissions
+# Render complete Nginx config with dynamic platform port
+envsubst '${PORT}' < /etc/nginx/templates/default.conf.template > /tmp/nginx.conf
+
+# Ensure Laravel storage directories exist
 mkdir -p storage/app/private/verifications \
     storage/app/private/booking-evidences \
     storage/app/private/review-photos \
@@ -18,8 +21,6 @@ mkdir -p storage/app/private/verifications \
     storage/framework/views \
     storage/logs \
     bootstrap/cache
-chown -R www-data:www-data storage bootstrap/cache
-chmod -R 775 storage bootstrap/cache
 
 # Symlink public storage safely if not already linked
 php artisan storage:link --no-interaction || true
@@ -43,6 +44,6 @@ php artisan config:cache --no-interaction
 php artisan route:cache --no-interaction
 php artisan view:cache --no-interaction
 
-# Start PHP-FPM in background and Nginx in foreground
-php-fpm -D
-exec nginx -g "daemon off;"
+# Start PHP-FPM in background and Nginx in foreground (fully non-root compatible)
+php-fpm -y /usr/local/etc/php-fpm-rapiin.conf -D
+exec nginx -c /tmp/nginx.conf -g "daemon off;"

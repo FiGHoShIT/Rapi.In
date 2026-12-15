@@ -1,4 +1,4 @@
-# Rapi.in Production Container — PHP 8.3 FPM + Nginx (PostgreSQL + GD + OPcache)
+# Rapi.in Production Container — PHP 8.3 FPM + Nginx (Non-root uid=1000 compatible: Hugging Face Spaces / Render / Docker)
 FROM php:8.3-fpm-bookworm
 
 ENV DEBIAN_FRONTEND=noninteractive
@@ -45,6 +45,9 @@ RUN { \
 # Install Composer from official image
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
+# Create standard non-root user (uid=1000) required by Hugging Face Spaces
+RUN useradd -m -u 1000 rapiin
+
 WORKDIR /var/www/html
 
 # Install PHP dependencies cleanly (cached layer)
@@ -62,7 +65,7 @@ COPY . .
 # Run package discovery now that app source is copied
 RUN composer dump-autoload --optimize --no-dev --classmap-authoritative
 
-# Prepare storage & cache directories with proper ownership
+# Prepare storage & cache directories with non-root ownership
 RUN mkdir -p storage/app/private/verifications \
         storage/app/private/booking-evidences \
         storage/app/private/review-photos \
@@ -73,17 +76,20 @@ RUN mkdir -p storage/app/private/verifications \
         storage/framework/views \
         storage/logs \
         bootstrap/cache \
-    && chown -R www-data:www-data storage bootstrap/cache \
+        /etc/nginx/templates \
+    && chown -R 1000:1000 /var/www/html \
     && chmod -R 775 storage bootstrap/cache
 
-# Configure Nginx & entrypoint
+# Configure Nginx, PHP-FPM, & entrypoint
 COPY docker/nginx.conf.template /etc/nginx/templates/default.conf.template
+COPY docker/php-fpm.conf /usr/local/etc/php-fpm-rapiin.conf
 COPY docker/entrypoint.sh /usr/local/bin/rapiin-entrypoint.sh
-RUN rm -f /etc/nginx/sites-enabled/default /etc/nginx/conf.d/default.conf \
-    && sed -i 's/\r$//' /usr/local/bin/rapiin-entrypoint.sh \
+RUN sed -i 's/\r$//' /usr/local/bin/rapiin-entrypoint.sh \
     && chmod +x /usr/local/bin/rapiin-entrypoint.sh
 
-ENV PORT=10000
-EXPOSE 10000
+USER 1000
+
+ENV PORT=7860
+EXPOSE 7860
 
 ENTRYPOINT ["/usr/local/bin/rapiin-entrypoint.sh"]
