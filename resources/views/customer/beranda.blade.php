@@ -7,320 +7,318 @@
         name="viewport" />
     <meta content="mobile_tab" name="shell-type" />
     <title>Beranda Pelanggan - Rapi.in</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"
         rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20,400,0,0"
+        rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        surface: "#F7F9FC",
+                        "surface-card": "#FFFFFF",
+                        "surface-raised": "#F1F5F9",
+                        ink: "#0B2540",
+                        "ink-secondary": "#475569",
+                        "ink-muted": "#64748B",
+                        brand: "#005EA3",
+                        "brand-hover": "#004B82",
+                        "brand-soft": "#EFF6FF",
+                        "eco-dot": "#2E9E5B",
+                        "eco-ink": "#166534",
+                        "eco-soft": "#F2FAF5",
+                        "danger-ink": "#B42318",
+                        "danger-soft": "#FEF2F2",
+                        "danger-hover": "#DC2626",
+                        hairline: "rgba(11, 37, 64, 0.08)",
+                        "hairline-strong": "rgba(11, 37, 64, 0.16)",
+                    },
+                    fontFamily: {
+                        sans: ["Inter", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "Roboto", "sans-serif"],
+                        mono: ["JetBrains Mono", "ui-monospace", "SFMono-Regular", "monospace"],
+                    },
+                    boxShadow: {
+                        card: "0 1px 2px rgba(11, 37, 64, 0.05)",
+                        sheet: "0 8px 24px rgba(11, 37, 64, 0.08)",
+                    },
+                    transitionTimingFunction: {
+                        rapi: "cubic-bezier(0.22, 1, 0.36, 1)",
+                    },
+                },
+            },
+        };
+    </script>
     <style>
-        @layer base {
-            html,
-            body {
-                width: 100vw;
-                margin: 0;
-                padding: 0;
-            }
+        html,
+        body {
+            width: 100%;
+            margin: 0;
+            padding: 0;
+            font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            overscroll-behavior: none;
+            -webkit-font-smoothing: antialiased;
+        }
 
-            body {
-                overscroll-behavior: none;
-            }
+        .material-symbols-outlined {
+            font-family: "Material Symbols Outlined", sans-serif !important;
+            font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 20;
+            line-height: 1;
+            user-select: none;
+        }
 
-            .pb-safe {
-                padding-bottom: env(safe-area-inset-bottom, 0px);
-            }
+        .pt-safe {
+            padding-top: env(safe-area-inset-top, 0px);
+        }
 
-            .pt-safe {
-                padding-top: env(safe-area-inset-top, 0px);
-            }
-
-            main>:first-child {
-                margin-top: 0 !important;
-            }
-
-            main>:last-child {
-                margin-bottom: 0 !important;
-            }
+        .pb-safe {
+            padding-bottom: env(safe-area-inset-bottom, 0px);
         }
 
         ::-webkit-scrollbar {
             display: none;
         }
-    </style>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script id="tailwind-config">
-        tailwind.config = {
-            darkMode: "class",
-            theme: {
-                extend: {
-                    colors: {
-                        "secondary": "#2E9E5B",
-                        "outline": "#717783",
-                        "secondary-container": "#8af6a9",
-                        "surface-container-low": "#eff4ff",
-                        "tertiary-fixed": "#d2e4ff",
-                        "on-primary-container": "#fdfcff",
-                        "on-secondary-fixed-variant": "#005229",
-                        "on-primary": "#ffffff",
-                        "outline-variant": "#c0c7d3",
-                        "secondary-fixed": "#8df9ac",
-                        "on-tertiary": "#ffffff",
-                        "error": "#ba1a1a",
-                        "error-container": "#ffdad6",
-                        "on-surface": "#0B3154",
-                        "primary-container": "#0077CC",
-                        "on-primary-fixed": "#001c37",
-                        "surface-container-high": "#dce9ff",
-                        "secondary-fixed-dim": "#71dc92",
-                        "surface-container-highest": "#d3e4fe",
-                        "on-tertiary-fixed-variant": "#28486d",
-                        "background": "#F8FAFC",
-                        "inverse-on-surface": "#eaf1ff",
-                        "inverse-surface": "#213145",
-                        "surface-variant": "#d3e4fe",
-                        "primary": "#005ea3",
-                        "on-secondary-fixed": "#00210d",
-                        "on-error-container": "#93000a",
-                        "on-tertiary-fixed": "#001c37",
-                        "on-tertiary-container": "#fcfbff",
-                        "surface-dim": "#cbdbf5",
-                        "surface-bright": "#F8FAFC",
-                        "on-secondary": "#ffffff",
-                        "surface-container-lowest": "#FFFFFF",
-                        "on-surface-variant": "#404752",
-                        "on-primary-fixed-variant": "#00487f",
-                        "primary-fixed-dim": "#a1c9ff",
-                        "tertiary-container": "#57769d",
-                        "surface": "#F8FAFC",
-                        "tertiary-fixed-dim": "#a9c9f4",
-                        "tertiary": "#3e5d83",
-                        "inverse-primary": "#a1c9ff",
-                        "on-error": "#ffffff",
-                        "on-secondary-container": "#00723b",
-                        "surface-container": "#e5eeff",
-                        "primary-fixed": "#d2e4ff",
-                        "surface-tint": "#0061a7",
-                        "on-background": "#0B3154"
-                    },
-                    borderRadius: {
-                        "DEFAULT": "0.25rem",
-                        "lg": "0.5rem",
-                        "xl": "0.75rem",
-                        "full": "9999px"
-                    },
-                    spacing: {
-                        "gutter": "1.5rem",
-                        "space-xs": "0.25rem",
-                        "space-sm": "0.5rem",
-                        "space-xl": "2.5rem",
-                        "space-lg": "1.5rem",
-                        "margin-mobile": "1rem",
-                        "margin": "3rem",
-                        "space-md": "1rem",
-                        "gutter-mobile": "1rem"
-                    },
-                    fontFamily: {
-                        "headline-lg-mobile": ["Inter", "sans-serif"],
-                        "headline-sm": ["Inter", "sans-serif"],
-                        "body-md": ["Inter", "sans-serif"],
-                        "display": ["Inter", "sans-serif"],
-                        "label-sm": ["Inter", "sans-serif"],
-                        "headline-lg": ["Inter", "sans-serif"],
-                        "body-sm": ["Inter", "sans-serif"],
-                        "body-lg": ["Inter", "sans-serif"],
-                        "label-md": ["Inter", "sans-serif"],
-                        "label-lg": ["Inter", "sans-serif"],
-                        "display-mobile": ["Inter", "sans-serif"],
-                        "title-md": ["Inter", "sans-serif"],
-                        "headline-md": ["Inter", "sans-serif"]
-                    },
-                    fontSize: {
-                        "headline-lg-mobile": ["1.75rem", { "lineHeight": "2.25rem", "letterSpacing": "-0.015em", "fontWeight": "600" }],
-                        "headline-sm": ["1.25rem", { "lineHeight": "1.75rem", "letterSpacing": "-0.01em", "fontWeight": "600" }],
-                        "body-md": ["1rem", { "lineHeight": "1.5rem", "fontWeight": "400" }],
-                        "display": ["3.5rem", { "lineHeight": "4rem", "letterSpacing": "-0.03em", "fontWeight": "600" }],
-                        "label-sm": ["0.6875rem", { "lineHeight": "0.875rem", "letterSpacing": "0.04em", "fontWeight": "600" }],
-                        "headline-lg": ["2.25rem", { "lineHeight": "2.75rem", "letterSpacing": "-0.02em", "fontWeight": "600" }],
-                        "body-sm": ["0.875rem", { "lineHeight": "1.25rem", "fontWeight": "400" }],
-                        "body-lg": ["1.125rem", { "lineHeight": "1.75rem", "fontWeight": "400" }],
-                        "label-md": ["0.75rem", { "lineHeight": "1rem", "letterSpacing": "0.02em", "fontWeight": "500" }],
-                        "label-lg": ["0.875rem", { "lineHeight": "1.25rem", "letterSpacing": "0.01em", "fontWeight": "500" }],
-                        "display-mobile": ["2.25rem", { "lineHeight": "2.75rem", "letterSpacing": "-0.02em", "fontWeight": "600" }],
-                        "title-md": ["1.125rem", { "lineHeight": "1.5rem", "fontWeight": "600" }],
-                        "headline-md": ["1.5rem", { "lineHeight": "2rem", "letterSpacing": "-0.015em", "fontWeight": "600" }]
-                    }
-                }
+
+        @keyframes cardEnter {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
             }
-        };
-    </script>
-    <style>
-        html,
-        body,
-        h1,
-        h2,
-        h3,
-        h4,
-        p,
-        div,
-        span:not(.material-symbols-outlined):not(.material-icons),
-        a,
-        label,
-        input,
-        select,
-        textarea,
-        button {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
-        .material-symbols-outlined,
-        .material-icons {
-            font-family: 'Material Symbols Outlined', 'Material Icons', sans-serif !important;
+        .card-enter {
+            animation: cardEnter 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        @keyframes modalFadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes sheetRiseIn {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-open {
+            animation: modalFadeIn 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        .modal-open .modal-sheet {
+            animation: sheetRiseIn 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .card-enter,
+            .modal-open,
+            .modal-open .modal-sheet {
+                animation: none !important;
+            }
         }
     </style>
+    <script src="/js/rapiin-auth.js"></script>
 </head>
 
-<body class="bg-surface text-on-surface antialiased font-body-md flex flex-col min-h-screen">
-    <header class="fixed top-0 w-full z-50 pt-safe bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
-        <div class="h-16 px-gutter-mobile max-w-md mx-auto flex items-center justify-between">
-            <div class="flex items-center gap-space-sm">
-                <img alt="Rapi.in Eco-Cleaning Logo" class="h-8 w-auto object-contain" src="/images/logo-rapiin.png" />
-                <span class="font-title-md text-title-md text-on-surface font-bold tracking-tight">Rapi.in</span>
-            </div>
-            <div class="flex items-center gap-space-xs">
-                <button aria-label="Notifikasi"
-                    class="w-11 h-11 flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors"
-                    type="button">
-                    <span class="material-symbols-outlined text-[22px]">notifications</span>
-                </button>
-                <button aria-label="Profil & Keluar"
-                    class="w-9 h-9 rounded-full bg-primary-container hover:bg-primary flex items-center justify-center shrink-0 transition-colors cursor-pointer"
+<body class="bg-surface text-ink flex flex-col min-h-screen font-sans">
+    @include('partials.splash-screen')
+    <!-- Top Header -->
+    <header class="fixed top-0 inset-x-0 z-50 pt-safe bg-surface/90 backdrop-blur-md border-b border-hairline">
+        <div class="h-16 px-4 max-w-md mx-auto flex items-center justify-between gap-4">
+            <a class="flex items-center gap-2 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40 focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+                href="{{ route('customer.beranda') }}">
+                <img alt="Rapi.in" class="h-7 w-auto object-contain" src="/images/logo-rapiin.png" />
+                <span class="text-base leading-none font-semibold text-ink">Rapi.in</span>
+            </a>
+            <div class="flex items-center gap-1">
+                <a aria-label="Riwayat & Notifikasi Pesanan"
+                    class="w-10 h-10 rounded-[10px] flex items-center justify-center text-ink-secondary hover:text-ink hover:bg-surface-raised transition-[color,background-color] duration-150 ease-rapi focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40 focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+                    href="{{ route('customer.riwayat') }}">
+                    <span class="material-symbols-outlined text-[20px]">notifications</span>
+                </a>
+                <button aria-label="Profil dan keluar"
+                    class="w-10 h-10 rounded-[10px] flex items-center justify-center hover:bg-surface-raised transition-[background-color,transform] duration-150 ease-rapi active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40 focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
                     id="profile-trigger-btn" type="button">
-                    <span class="material-symbols-outlined text-on-primary text-[18px]">person</span>
+                    <span
+                        class="w-8 h-8 rounded-full bg-surface-card border border-hairline-strong text-ink flex items-center justify-center">
+                        <span class="material-symbols-outlined text-[18px]">person</span>
+                    </span>
                 </button>
             </div>
         </div>
     </header>
 
-    <main class="flex-1 flex flex-col relative w-full pt-16 pb-24 bg-surface">
-        <div class="flex flex-col w-full max-w-md mx-auto px-gutter-mobile gap-space-lg pb-6">
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col relative w-full bg-surface"
+        style="padding-top: calc(4rem + env(safe-area-inset-top, 0px)); padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));">
+        <div class="flex flex-col w-full max-w-md mx-auto px-4 pt-6 pb-6 gap-6">
             <!-- Greeting Header -->
-            <div class="flex flex-col gap-1 pt-2">
-                <div class="flex items-center justify-between gap-2">
-                    <h1 class="font-headline-sm text-headline-sm text-on-surface font-bold tracking-tight truncate"
+            <section class="flex flex-col gap-1">
+                <div class="flex items-baseline justify-between gap-3">
+                    <h1 class="text-[22px] leading-7 font-semibold tracking-[-0.01em] text-ink truncate"
                         id="greeting-title">
-                        Halo, Pelanggan 👋
+                        Halo, Pelanggan
                     </h1>
-                    <span
-                        class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container-low text-primary text-label-sm font-label-sm font-semibold shrink-0"
+                    <span class="inline-flex items-center gap-2 text-xs leading-4 font-medium text-eco-ink shrink-0"
                         id="user-verified-badge">
-                        <span class="material-symbols-outlined text-[14px]">verified</span>
+                        <span aria-hidden="true" class="w-1.5 h-1.5 rounded-full bg-eco-dot"></span>
                         <span id="user-verified-text">Akun aktif</span>
                     </span>
                 </div>
-                <p class="font-body-sm text-body-sm text-outline">
-                    Pilih paket kebersihan ramah lingkungan untuk ruangan Anda.
+                <p class="text-sm leading-5 font-normal text-ink-secondary">
+                    Pilih paket kebersihan ramah lingkungan untuk ruangan Anda
                 </p>
-            </div>
+            </section>
 
-            <!-- Eco-Trust Banner -->
-            <div class="w-full bg-secondary-container/20 rounded-xl p-3 flex items-center gap-2.5">
-                <div class="w-8 h-8 rounded-full bg-secondary/10 flex items-center justify-center shrink-0">
-                    <span class="material-symbols-outlined text-secondary text-[20px]"
-                        style="font-variation-settings: 'FILL' 1;">eco</span>
-                </div>
-                <div class="flex-1 min-w-0">
-                    <p class="font-label-md text-label-md text-secondary font-semibold leading-tight">
-                        100% Cairan Pembersih Eco-Friendly
+            <!-- Eco-Assurance Strip -->
+            <section
+                class="w-full bg-surface-card rounded-xl border border-hairline px-4 py-3 flex items-start gap-3 shadow-card">
+                <span aria-hidden="true" class="w-2 h-2 rounded-full bg-eco-dot mt-1.5 shrink-0"></span>
+                <div class="flex-1 min-w-0 flex flex-col gap-0.5">
+                    <p class="text-sm leading-5 font-medium text-ink">
+                        100% cairan pembersih ramah lingkungan
                     </p>
-                    <p class="font-label-sm text-label-sm text-on-surface-variant">
-                        Mitra terverifikasi bebas bahan kimia keras
+                    <p class="text-xs leading-4 font-normal text-ink-secondary">
+                        Mitra terverifikasi dan bebas bahan kimia keras
                     </p>
                 </div>
-            </div>
+            </section>
 
-            <!-- Section Header -->
-            <div class="flex items-center justify-between">
-                <h2 class="font-title-md text-title-md text-on-surface font-bold">Katalog Paket Layanan</h2>
-                <span class="font-label-sm text-label-sm text-outline" id="package-count-label">3 Pilihan Utama</span>
-            </div>
-
-            <!-- Dynamic Service Package Cards -->
-            <div class="flex flex-col gap-space-md" id="packages-container">
-                <div class="w-full bg-surface-container-lowest rounded-xl p-space-md shadow-sm text-center text-outline font-body-sm">
-                    Memuat katalog paket layanan...
+            <!-- Cari & Filter Mitra Shortcut -->
+            <a href="{{ route('customer.mitra.index') }}"
+                class="w-full bg-surface-card rounded-xl border border-brand/25 hover:border-brand/50 px-4 py-3.5 flex items-center justify-between gap-3 shadow-card transition-colors">
+                <div class="flex items-center gap-3 min-w-0">
+                    <div class="w-10 h-10 rounded-xl bg-brand-soft text-brand flex items-center justify-center shrink-0">
+                        <span class="material-symbols-outlined text-[20px]">stars</span>
+                    </div>
+                    <div class="min-w-0">
+                        <p class="text-sm font-semibold text-ink truncate">Cari &amp; Filter Mitra Terbaik</p>
+                        <p class="text-xs text-ink-secondary truncate">Filter rating bintang 4+, lihat ulasan &amp; foto pelanggan</p>
+                    </div>
                 </div>
-            </div>
+                <span class="material-symbols-outlined text-[20px] text-brand shrink-0">chevron_right</span>
+            </a>
+
+            <!-- Service Catalog Section (tightly grouped header + cards) -->
+            <section class="flex flex-col gap-3">
+                <div class="flex items-baseline justify-between gap-3">
+                    <h2 class="text-base leading-6 font-medium text-ink">Katalog Paket Layanan</h2>
+                    <span class="font-mono text-xs leading-4 text-ink-muted tabular-nums" id="package-count-label">
+                        3 paket
+                    </span>
+                </div>
+
+                <!-- Dynamic Service Package Cards -->
+                <div class="flex flex-col gap-4" id="packages-container">
+                    <div
+                        class="w-full bg-surface-card rounded-2xl border border-hairline p-5 shadow-card text-center text-sm text-ink-muted">
+                        Memuat katalog paket layanan
+                    </div>
+                </div>
+            </section>
 
             <!-- Trust Assurance Footnote -->
-            <div class="flex items-center justify-center gap-4 py-2 text-outline">
-                <div class="flex items-center gap-1.5">
-                    <span class="material-symbols-outlined text-[16px] text-secondary">verified_user</span>
-                    <span class="font-label-sm text-label-sm">Garansi Bersih Ulang</span>
+            <section class="flex items-center justify-center gap-6 pt-2 text-ink-muted">
+                <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-[16px] text-ink-muted shrink-0">verified_user</span>
+                    <span class="text-xs leading-4 font-normal">Garansi bersih ulang</span>
                 </div>
-                <div class="flex items-center gap-1.5">
-                    <span class="material-symbols-outlined text-[16px] text-secondary">assignment_turned_in</span>
-                    <span class="font-label-sm text-label-sm">Mitra Lolos SKCK</span>
+                <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-[16px] text-ink-muted shrink-0">assignment_turned_in</span>
+                    <span class="text-xs leading-4 font-normal">Mitra lolos SKCK</span>
                 </div>
-            </div>
+            </section>
         </div>
     </main>
 
-    <!-- Profile & Logout Drawer Modal -->
-    <div class="hidden fixed inset-0 z-50 bg-on-surface/40 backdrop-blur-xs items-end sm:items-center justify-center p-4"
+    <!-- Profile & Logout Modal -->
+    <div class="hidden fixed inset-0 z-50 bg-ink/35 backdrop-blur-[2px] items-end sm:items-center justify-center p-4"
         id="profile-modal">
-        <div class="w-full max-w-md bg-surface-container-lowest rounded-2xl p-5 shadow-lg flex flex-col gap-4">
-            <div class="flex items-center justify-between">
+        <div
+            class="modal-sheet w-full max-w-md bg-surface-card rounded-2xl border border-hairline p-5 shadow-sheet flex flex-col gap-4">
+            <div class="flex items-center justify-between gap-3">
                 <div class="flex items-center gap-3 min-w-0">
-                    <div class="w-10 h-10 rounded-full bg-primary-container text-on-primary flex items-center justify-center shrink-0">
+                    <div
+                        class="w-10 h-10 rounded-full bg-surface-raised border border-hairline text-ink flex items-center justify-center shrink-0">
                         <span class="material-symbols-outlined text-[20px]">person</span>
                     </div>
                     <div class="min-w-0">
-                        <p class="font-title-md text-on-surface font-semibold truncate" id="profile-modal-name">Pelanggan</p>
-                        <p class="font-label-md text-outline truncate" id="profile-modal-contact">-</p>
+                        <p class="text-base leading-5 font-semibold text-ink truncate" id="profile-modal-name">
+                            Pelanggan
+                        </p>
+                        <p class="text-xs leading-4 text-ink-muted truncate mt-0.5" id="profile-modal-contact">-</p>
                     </div>
                 </div>
                 <button aria-label="Tutup"
-                    class="w-9 h-9 rounded-full hover:bg-surface-container-low flex items-center justify-center text-outline"
+                    class="w-9 h-9 rounded-[10px] hover:bg-surface-raised flex items-center justify-center text-ink-muted hover:text-ink transition-[color,background-color] duration-150 ease-rapi focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40"
                     id="profile-close-btn" type="button">
                     <span class="material-symbols-outlined text-[20px]">close</span>
                 </button>
             </div>
-            <div class="rounded-xl bg-surface-container-low px-3.5 py-2.5 flex items-center justify-between text-xs">
-                <span class="text-on-surface-variant">Peran Akun</span>
-                <span class="font-semibold uppercase text-secondary" id="profile-modal-role">CUSTOMER</span>
+            <div class="rounded-[10px] bg-surface-raised px-4 py-3 flex items-center justify-between text-xs leading-4">
+                <span class="text-ink-secondary">Peran akun</span>
+                <span class="font-medium text-eco-ink" id="profile-modal-role">Pelanggan</span>
             </div>
             <button
-                class="w-full h-11 rounded-full bg-error-container text-on-error-container hover:bg-error hover:text-on-error font-label-lg font-semibold flex items-center justify-center gap-2 transition-colors"
+                class="w-full h-11 rounded-[10px] bg-danger-soft text-danger-ink hover:bg-danger-hover hover:text-white text-sm font-medium flex items-center justify-center gap-2 transition-[background-color,color,transform] duration-150 ease-rapi active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-danger-hover/40 focus-visible:ring-offset-2"
                 id="logout-btn" type="button">
                 <span class="material-symbols-outlined text-[18px]">logout</span>
-                <span>Keluar dari Akun</span>
+                <span>Keluar dari akun</span>
             </button>
         </div>
     </div>
 
-    <nav class="fixed bottom-0 w-full z-40 pb-safe bg-surface/85 backdrop-blur-xl shadow-[0_-1px_8px_rgba(0,0,0,0.04)]"
-        data-active-classes="text-primary font-semibold">
-        <div class="h-16 px-gutter-mobile max-w-md mx-auto flex items-center justify-around">
+    <!-- Bottom Navigation -->
+    <nav class="fixed bottom-0 inset-x-0 z-40 pb-safe bg-surface/95 backdrop-blur-md border-t border-hairline"
+        data-active-classes="text-brand font-medium">
+        <div class="h-16 px-2 max-w-md mx-auto grid grid-cols-5 items-center">
             <a aria-current="page"
-                class="flex flex-col items-center justify-center gap-0.5 min-w-[56px] min-h-[44px] transition-colors text-primary-container font-semibold"
+                class="h-12 flex flex-col items-center justify-center gap-0.5 rounded-[10px] text-brand font-semibold transition-colors duration-150 ease-rapi"
                 data-path="beranda" href="{{ route('customer.beranda') }}">
-                <span class="material-symbols-outlined text-[22px]">home</span>
-                <span class="font-label-sm text-label-sm">Beranda</span>
+                <span class="material-symbols-outlined text-[20px]">home</span>
+                <span class="text-[11px] leading-4 whitespace-nowrap">Beranda</span>
             </a>
-            <a class="flex flex-col items-center justify-center gap-0.5 min-w-[56px] min-h-[44px] text-on-surface-variant hover:text-primary transition-colors"
+            <a class="h-12 flex flex-col items-center justify-center gap-0.5 rounded-[10px] text-ink-muted hover:text-ink transition-colors duration-150 ease-rapi"
+                data-path="mitra" href="{{ route('customer.mitra.index') }}">
+                <span class="material-symbols-outlined text-[20px]">stars</span>
+                <span class="text-[11px] leading-4 whitespace-nowrap">Mitra</span>
+            </a>
+            <a class="h-12 flex flex-col items-center justify-center gap-0.5 rounded-[10px] text-ink-muted hover:text-ink transition-colors duration-150 ease-rapi"
                 data-path="kalkulator" href="{{ route('customer.kalkulator') }}">
-                <span class="material-symbols-outlined text-[22px]">calculate</span>
-                <span class="font-label-sm text-label-sm">Kalkulator</span>
+                <span class="material-symbols-outlined text-[20px]">calculate</span>
+                <span class="text-[11px] leading-4 whitespace-nowrap">Kalkulator</span>
             </a>
-            <a class="flex flex-col items-center justify-center gap-0.5 min-w-[56px] min-h-[44px] text-on-surface-variant hover:text-primary transition-colors"
-                data-path="pesanan" href="#">
-                <span class="material-symbols-outlined text-[22px]">receipt_long</span>
-                <span class="font-label-sm text-label-sm">Pesanan</span>
+            <a class="h-12 flex flex-col items-center justify-center gap-0.5 rounded-[10px] text-ink-muted hover:text-ink transition-colors duration-150 ease-rapi"
+                data-path="pesanan" href="{{ route('customer.riwayat') }}">
+                <span class="material-symbols-outlined text-[20px]">receipt_long</span>
+                <span class="text-[11px] leading-4 whitespace-nowrap">Pesanan</span>
             </a>
-            <button
-                class="flex flex-col items-center justify-center gap-0.5 min-w-[56px] min-h-[44px] text-on-surface-variant hover:text-primary transition-colors"
-                id="nav-profile-btn" type="button">
-                <span class="material-symbols-outlined text-[22px]">person</span>
-                <span class="font-label-sm text-label-sm">Profil</span>
-            </button>
+            <a class="h-12 flex flex-col items-center justify-center gap-0.5 rounded-[10px] text-ink-muted hover:text-ink transition-colors duration-150 ease-rapi"
+                href="{{ route('customer.profil') }}" id="nav-profile-btn">
+                <span class="material-symbols-outlined text-[20px]">person</span>
+                <span class="text-[11px] leading-4 whitespace-nowrap">Profil</span>
+            </a>
         </div>
     </nav>
 
@@ -336,25 +334,39 @@
                 return 'Rp ' + Number(amount || 0).toLocaleString('id-ID');
             }
 
+            function formatRoleLabel(role) {
+                const map = {
+                    customer: 'Pelanggan',
+                    mitra: 'Mitra',
+                    admin: 'Admin',
+                };
+                const key = String(role || 'customer').toLowerCase();
+                return map[key] || key.charAt(0).toUpperCase() + key.slice(1);
+            }
+
             function openProfileModal() {
                 profileModal.classList.remove('hidden');
-                profileModal.classList.add('flex');
+                profileModal.classList.add('flex', 'modal-open');
             }
 
             function closeProfileModal() {
                 profileModal.classList.add('hidden');
-                profileModal.classList.remove('flex');
+                profileModal.classList.remove('flex', 'modal-open');
             }
 
             profileTriggerBtn.addEventListener('click', openProfileModal);
-            navProfileBtn.addEventListener('click', openProfileModal);
             profileCloseBtn.addEventListener('click', closeProfileModal);
             profileModal.addEventListener('click', function (e) {
                 if (e.target === profileModal) closeProfileModal();
             });
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape' && !profileModal.classList.contains('hidden')) {
+                    closeProfileModal();
+                }
+            });
 
             logoutBtn.addEventListener('click', async function () {
-                const token = localStorage.getItem('rapiin_token');
+                const token = (window.RapiinAuth ? window.RapiinAuth.getToken() : localStorage.getItem('rapiin_token'));
                 if (token) {
                     try {
                         await fetch('/api/logout', {
@@ -368,13 +380,12 @@
                         // ignore network error on logout
                     }
                 }
-                localStorage.removeItem('rapiin_token');
-                localStorage.removeItem('rapiin_user');
+                if (window.RapiinAuth) { window.RapiinAuth.clearSession(); } else { localStorage.removeItem('rapiin_token'); localStorage.removeItem('rapiin_user'); localStorage.removeItem('rapiin_remember'); }
                 window.location.replace('{{ route('login') }}');
             });
 
             async function loadCurrentUser() {
-                const token = localStorage.getItem('rapiin_token');
+                const token = (window.RapiinAuth ? window.RapiinAuth.getToken() : localStorage.getItem('rapiin_token'));
                 if (!token) {
                     window.location.replace('{{ route('login') }}');
                     return;
@@ -389,8 +400,7 @@
                     });
 
                     if (response.status === 401) {
-                        localStorage.removeItem('rapiin_token');
-                        localStorage.removeItem('rapiin_user');
+                        if (window.RapiinAuth) { window.RapiinAuth.clearSession(); } else { localStorage.removeItem('rapiin_token'); localStorage.removeItem('rapiin_user'); localStorage.removeItem('rapiin_remember'); }
                         window.location.replace('{{ route('login') }}');
                         return;
                     }
@@ -402,53 +412,45 @@
                     localStorage.setItem('rapiin_user', JSON.stringify(user));
 
                     const firstName = (user.name || 'Pelanggan').trim().split(/\s+/)[0];
-                    document.getElementById('greeting-title').textContent = `Halo, ${firstName} 👋`;
-                    document.getElementById('user-verified-text').textContent = `${firstName} terverifikasi`;
+                    document.getElementById('greeting-title').textContent = `Halo, ${firstName}`;
+                    document.getElementById('user-verified-text').textContent = 'Terverifikasi';
                     document.getElementById('profile-modal-name').textContent = user.name || 'Pelanggan';
                     document.getElementById('profile-modal-contact').textContent = user.email || user.phone || '-';
-                    document.getElementById('profile-modal-role').textContent = (user.role || 'customer').toUpperCase();
+                    document.getElementById('profile-modal-role').textContent = formatRoleLabel(user.role);
                 } catch (error) {
                     // keep cached info if available
                 }
             }
 
             function getCardVisualMeta(pkg) {
-                const primaryCtaClass = 'inline-flex items-center gap-1 bg-primary-container hover:bg-primary text-on-primary px-4 py-2 rounded-full font-label-lg text-label-lg font-semibold shadow-sm active:scale-95 transition-all';
+                const primaryCtaClass =
+                    'inline-flex items-center justify-center gap-2 h-10 px-4 rounded-[10px] bg-brand hover:bg-brand-hover text-white text-sm font-medium transition-[background-color,transform] duration-150 ease-rapi active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40 focus-visible:ring-offset-2 shrink-0';
 
                 if (pkg.slug === 'reguler') {
                     return {
-                        badgeClass: 'bg-surface-container-high text-on-surface',
-                        iconWrapClass: 'bg-primary/10 text-primary',
-                        icon: 'cleaning_services',
                         popular: true,
-                        chips: [
-                            { icon: 'verified', label: 'Alat & Sabun Lengkap' },
-                            { icon: 'eco', label: 'Bahan Alami' },
+                        specs: [
+                            { icon: 'check_circle', label: 'Alat & sabun lengkap' },
+                            { icon: 'eco', label: 'Bahan pembersih nabati' },
                         ],
                         ctaClass: primaryCtaClass,
                     };
                 }
                 if (pkg.slug === 'deep-cleaning') {
                     return {
-                        badgeClass: 'bg-secondary-container/30 text-secondary',
-                        iconWrapClass: 'bg-secondary/10 text-secondary',
-                        icon: 'sanitizer',
                         popular: false,
-                        chips: [
-                            { icon: 'science', label: 'Chemical Eco Certified' },
-                            { icon: 'clean_hands', label: 'Sterilisasi Uap' },
+                        specs: [
+                            { icon: 'verified', label: 'Cairan eco bersertifikat' },
+                            { icon: 'clean_hands', label: 'Sterilisasi uap' },
                         ],
                         ctaClass: primaryCtaClass,
                     };
                 }
                 return {
-                    badgeClass: 'bg-surface-container text-primary',
-                    iconWrapClass: 'bg-surface-container text-primary',
-                    icon: 'single_bed',
                     popular: false,
-                    chips: [
-                        { icon: 'schedule', label: pkg.estimated_duration || '~60-90 Menit' },
-                        { icon: 'person', label: '1 Mitra' },
+                    specs: [
+                        { icon: 'check_circle', label: 'Alat & sabun lengkap' },
+                        { icon: 'person', label: '1 mitra terverifikasi' },
                     ],
                     ctaClass: primaryCtaClass,
                 };
@@ -458,82 +460,111 @@
                 const container = document.getElementById('packages-container');
                 const countLabel = document.getElementById('package-count-label');
                 container.innerHTML = '';
-                countLabel.textContent = `${packages.length} Pilihan Utama`;
+                countLabel.textContent = `${packages.length} paket`;
 
-                packages.forEach((pkg) => {
+                packages.forEach((pkg, index) => {
                     const meta = getCardVisualMeta(pkg);
-                    const card = document.createElement('div');
-                    card.className = 'w-full bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-3 transition-colors';
+                    const card = document.createElement('article');
+                    card.className = [
+                        'card-enter w-full bg-surface-card rounded-2xl border p-5 shadow-card flex flex-col gap-4 transition-[border-color] duration-150 ease-rapi',
+                        meta.popular
+                            ? 'border-brand/30 hover:border-brand/50'
+                            : 'border-hairline hover:border-hairline-strong',
+                    ].join(' ');
+                    card.style.animationDelay = `${Math.min(index, 5) * 45}ms`;
 
+                    // Top meta row: category tag (+ popular indicator) & duration
                     const topRow = document.createElement('div');
-                    topRow.className = 'flex items-center justify-between';
+                    topRow.className = 'flex items-center justify-between gap-2';
 
-                    const badgeEl = document.createElement('span');
-                    badgeEl.className = `inline-flex items-center px-2.5 py-0.5 rounded-full font-label-sm text-label-sm font-semibold ${meta.badgeClass}`;
-                    badgeEl.textContent = pkg.badge || pkg.name;
+                    const tagsGroup = document.createElement('div');
+                    tagsGroup.className = 'flex items-center gap-2 flex-wrap min-w-0';
 
-                    const iconWrap = document.createElement('div');
-                    iconWrap.className = `w-8 h-8 rounded-lg flex items-center justify-center ${meta.iconWrapClass}`;
-                    iconWrap.innerHTML = `<span class="material-symbols-outlined text-[20px]">${meta.icon}</span>`;
-
-                    topRow.append(badgeEl, iconWrap);
-
-                    const bodyBlock = document.createElement('div');
-                    const titleRow = document.createElement('div');
-                    titleRow.className = 'flex items-center gap-2 flex-wrap';
-
-                    const titleEl = document.createElement('h3');
-                    titleEl.className = 'font-title-md text-title-md text-on-surface font-bold';
-                    titleEl.textContent = pkg.name;
-                    titleRow.appendChild(titleEl);
+                    const categoryTag = document.createElement('span');
+                    categoryTag.className =
+                        'inline-flex items-center px-2 py-1 rounded-md bg-surface-raised text-ink-secondary text-xs leading-4 font-medium';
+                    categoryTag.textContent = pkg.badge || pkg.name;
+                    tagsGroup.appendChild(categoryTag);
 
                     if (meta.popular) {
-                        const popBadge = document.createElement('span');
-                        popBadge.className = 'inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full bg-secondary-container/40 text-secondary font-label-sm text-label-sm font-semibold';
-                        popBadge.innerHTML = '<span class="material-symbols-outlined text-[12px]">star</span>Paling Populer';
-                        titleRow.appendChild(popBadge);
+                        const popTag = document.createElement('span');
+                        popTag.className =
+                            'inline-flex items-center gap-2 px-2 py-1 rounded-md bg-eco-soft text-eco-ink text-xs leading-4 font-medium';
+                        popTag.innerHTML =
+                            '<span aria-hidden="true" class="w-1.5 h-1.5 rounded-full bg-eco-dot"></span><span>Paling populer</span>';
+                        tagsGroup.appendChild(popTag);
                     }
 
+                    topRow.appendChild(tagsGroup);
+
+                    if (pkg.estimated_duration) {
+                        const durationEl = document.createElement('span');
+                        durationEl.className =
+                            'inline-flex items-center gap-1 font-mono text-xs leading-4 text-ink-muted tabular-nums shrink-0';
+                        const durIcon = document.createElement('span');
+                        durIcon.className = 'material-symbols-outlined text-[16px] text-ink-muted';
+                        durIcon.textContent = 'schedule';
+                        const durText = document.createElement('span');
+                        durText.textContent = pkg.estimated_duration;
+                        durationEl.append(durIcon, durText);
+                        topRow.appendChild(durationEl);
+                    }
+
+                    // Body: Title & description
+                    const bodyBlock = document.createElement('div');
+                    bodyBlock.className = 'flex flex-col gap-1';
+
+                    const titleEl = document.createElement('h3');
+                    titleEl.className = 'text-lg leading-6 font-semibold text-ink';
+                    titleEl.textContent = pkg.name;
+
                     const descEl = document.createElement('p');
-                    descEl.className = 'font-body-sm text-body-sm text-outline mt-1';
+                    descEl.className = 'text-sm leading-5 font-normal text-ink-secondary';
                     descEl.textContent = pkg.description;
 
-                    bodyBlock.append(titleRow, descEl);
+                    bodyBlock.append(titleEl, descEl);
 
-                    const chipsRow = document.createElement('div');
-                    chipsRow.className = 'flex flex-wrap items-center gap-1.5 pt-1';
-                    meta.chips.forEach((chip) => {
-                        const chipEl = document.createElement('span');
-                        chipEl.className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm';
-                        const chipIcon = document.createElement('span');
-                        chipIcon.className = 'material-symbols-outlined text-[14px]';
-                        chipIcon.textContent = chip.icon;
-                        const chipText = document.createElement('span');
-                        chipText.textContent = chip.label;
-                        chipEl.append(chipIcon, chipText);
-                        chipsRow.appendChild(chipEl);
+                    // Signature clean checklist specs (no pill clutter)
+                    const specsList = document.createElement('ul');
+                    specsList.className = 'flex flex-wrap items-center gap-x-4 gap-y-2';
+                    meta.specs.forEach((spec) => {
+                        const item = document.createElement('li');
+                        item.className = 'inline-flex items-center gap-2 text-xs leading-4 text-ink-secondary';
+                        const specIcon = document.createElement('span');
+                        specIcon.className = 'material-symbols-outlined text-[16px] text-ink-muted shrink-0';
+                        specIcon.textContent = spec.icon;
+                        const specText = document.createElement('span');
+                        specText.textContent = spec.label;
+                        item.append(specIcon, specText);
+                        specsList.appendChild(item);
                     });
 
+                    // Footer: Price & CTA separated by crisp hairline
                     const bottomRow = document.createElement('div');
-                    bottomRow.className = 'pt-2 flex items-center justify-between';
+                    bottomRow.className = 'pt-4 border-t border-hairline flex items-center justify-between gap-4';
 
                     const priceWrap = document.createElement('div');
+                    priceWrap.className = 'flex flex-col gap-0.5 min-w-0';
+
                     const startLabel = document.createElement('span');
-                    startLabel.className = 'font-label-sm text-label-sm text-outline block';
+                    startLabel.className = 'text-xs leading-4 font-normal text-ink-muted';
                     startLabel.textContent = 'Mulai dari';
+
                     const priceVal = document.createElement('span');
-                    priceVal.className = 'font-title-md text-title-md text-on-surface font-bold';
+                    priceVal.className = 'font-mono text-lg leading-6 font-medium text-ink tabular-nums';
                     priceVal.textContent = formatRupiah(pkg.base_price);
+
                     priceWrap.append(startLabel, priceVal);
 
                     const ctaLink = document.createElement('a');
                     ctaLink.href = `/customer/kalkulator?paket=${encodeURIComponent(pkg.slug)}`;
                     ctaLink.className = meta.ctaClass;
-                    ctaLink.innerHTML = '<span>Hitung Biaya </span><span class="material-symbols-outlined text-[18px]">arrow_forward</span>';
+                    ctaLink.innerHTML =
+                        '<span>Hitung biaya</span><span class="material-symbols-outlined text-[18px]">arrow_forward</span>';
 
                     bottomRow.append(priceWrap, ctaLink);
 
-                    card.append(topRow, bodyBlock, chipsRow, bottomRow);
+                    card.append(topRow, bodyBlock, specsList, bottomRow);
                     container.appendChild(card);
                 });
             }
@@ -548,7 +579,8 @@
                     renderPackages(data.packages || []);
                 } catch (error) {
                     const container = document.getElementById('packages-container');
-                    container.innerHTML = '<div class="w-full bg-error-container text-on-error-container rounded-xl p-4 text-sm text-center">Gagal memuat katalog paket layanan. Silakan muat ulang halaman.</div>';
+                    container.innerHTML =
+                        '<div class="w-full bg-danger-soft text-danger-ink rounded-2xl border border-danger-ink/15 p-4 text-sm text-center">Gagal memuat katalog paket layanan. Silakan muat ulang halaman.</div>';
                 }
             }
 
@@ -556,6 +588,7 @@
             loadServiceCatalog();
         })();
     </script>
+    @include('partials.device-switch-footer')
 </body>
 
 </html>

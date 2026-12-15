@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Koneksi Server - Rapi.In</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      min-height: 100%;
+      width: 100%;
+      background: #F8FAFC;
+      color: #0B3154;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .container {
+      width: 100%;
+      max-width: 400px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+    .brand {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+    }
+    .logo {
+      width: 72px;
+      height: 72px;
+      object-fit: contain;
+    }
+    h1 {
+      font-size: 20px;
+      font-weight: 700;
+      color: #0B3154;
+      letter-spacing: -0.015em;
+    }
+    .subtitle {
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: #475569;
+      max-width: 330px;
+    }
+    .card {
+      width: 100%;
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 2px 8px rgba(11, 49, 84, 0.05);
+    }
+    .status-box {
+      background: #FEF2F2;
+      border: 1px solid #FECACA;
+      color: #991B1B;
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+    .url-display {
+      background: #F1F5F9;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      color: #334155;
+      word-break: break-all;
+    }
+    .url-display strong {
+      display: block;
+      font-size: 11px;
+      color: #64748B;
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+    .btn {
+      width: 100%;
+      height: 45px;
+      border: none;
+      border-radius: 9999px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.15s ease, opacity 0.15s ease;
+    }
+    .btn-primary {
+      background: #0077CC;
+      color: #FFFFFF;
+    }
+    .btn-primary:active { background: #005EA3; }
+    .btn-secondary {
+      background: #EFF6FF;
+      color: #005EA3;
+    }
+    .btn-ghost {
+      background: transparent;
+      color: #64748B;
+      height: 36px;
+      font-size: 13px;
+    }
+    .divider {
+      height: 1px;
+      background: #E2E8F0;
+      width: 100%;
+    }
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #0B3154;
+      margin-bottom: 6px;
+    }
+    input[type="url"] {
+      width: 100%;
+      height: 44px;
+      border: 1px solid #CBD5E1;
+      border-radius: 12px;
+      padding: 0 14px;
+      font-size: 14px;
+      color: #0B3154;
+      background: #F8FAFC;
+      outline: none;
+    }
+    input[type="url"]:focus {
+      border-color: #0077CC;
+      background: #FFFFFF;
+    }
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .preset-chip {
+      border: 1px solid #CBD5E1;
+      background: #F8FAFC;
+      color: #334155;
+      border-radius: 9999px;
+      padding: 5px 10px;
+      font-size: 11.5px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .hint {
+      font-size: 12px;
+      color: #64748B;
+      line-height: 1.45;
+      margin-top: 8px;
+    }
+    .feedback {
+      display: none;
+      font-size: 12px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: #FEF2F2;
+      color: #B91C1C;
+      margin-top: 8px;
+    }
+    .eco-note {
+      font-size: 12px;
+      color: #2E9E5B;
+      font-weight: 500;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <div class="brand">
+      <img class="logo" src="images/logo-rapiin.png" alt="Logo Rapi.In" />
+      <h1>Tidak Dapat Terhubung ke Server</h1>
+      <p class="subtitle" id="offline-subtitle">
+        Pastikan koneksi internet Anda stabil dan server Rapi.In sedang aktif.
+      </p>
+    </div>
+
+    <section class="card">
+      <div class="status-box" id="error-detail">
+        Server Rapi.In belum merespons. Periksa koneksi jaringan atau alamat server di bawah ini.
+      </div>
+
+      <div class="url-display">
+        <strong>Alamat Server Saat Ini</strong>
+        <span id="current-url">-</span>
+      </div>
+
+      <button type="button" class="btn btn-primary" id="retry-btn">Coba Lagi</button>
+
+      <div class="divider" id="dev-server-divider"></div>
+
+      <form id="server-form">
+        <label for="server-url-input">Ubah Alamat Server Rapi.In</label>
+        <input
+          id="server-url-input"
+          type="url"
+          placeholder="http://10.153.72.75:8000 atau https://domain.com"
+          autocomplete="url"
+          required
+        />
+        <div class="presets">
+          <button type="button" class="preset-chip" id="preset-default">Default Build</button>
+          <button type="button" class="preset-chip" data-url="http://10.0.2.2:8000">Emulator (10.0.2.2)</button>
+        </div>
+        <p class="hint">
+          Pada PC, jalankan:<br />
+          <strong>php artisan serve --host=0.0.0.0 --port=8000</strong>
+        </p>
+        <div class="feedback" id="form-feedback"></div>
+        <div style="display:flex; flex-direction:column; gap:8px; margin-top:12px;">
+          <button type="submit" class="btn btn-secondary">Simpan &amp; Hubungkan</button>
+          <button type="button" class="btn btn-ghost" id="reset-btn">Kembalikan ke Alamat Default</button>
+        </div>
+      </form>
+    </section>
+
+    <p class="eco-note" id="eco-footer">Rapi.In v2.0.0 • Layanan Kebersihan Ramah Lingkungan</p>
+  </main>
+
+  <script>
+    (function () {
+      const currentUrlEl = document.getElementById('current-url');
+      const errorDetailEl = document.getElementById('error-detail');
+      const inputEl = document.getElementById('server-url-input');
+      const retryBtn = document.getElementById('retry-btn');
+      const resetBtn = document.getElementById('reset-btn');
+      const presetDefaultBtn = document.getElementById('preset-default');
+      const formEl = document.getElementById('server-form');
+      const feedbackEl = document.getElementById('form-feedback');
+
+      function getNative() {
+        return window.RapiInNative || null;
+      }
+
+      const params = new URLSearchParams(window.location.search);
+      const reason = params.get('reason');
+      if (reason) {
+        errorDetailEl.textContent = reason;
+      }
+
+      function refreshDisplayedUrl() {
+        const native = getNative();
+        const allowChange = native && typeof native.canChangeServerUrl === 'function'
+          ? Boolean(native.canChangeServerUrl())
+          : false;
+        const dividerEl = document.getElementById('dev-server-divider');
+        const subtitleEl = document.getElementById('offline-subtitle');
+        const ecoFooterEl = document.getElementById('eco-footer');
+        const appVersion = native && typeof native.getAppVersion === 'function'
+          ? native.getAppVersion()
+          : '2.0.0';
+        if (ecoFooterEl) {
+          ecoFooterEl.textContent = 'Rapi.In v' + appVersion + ' • Layanan Kebersihan Ramah Lingkungan';
+        }
+        if (!allowChange) {
+          if (dividerEl) dividerEl.style.display = 'none';
+          if (formEl) formEl.style.display = 'none';
+          if (subtitleEl) {
+            subtitleEl.textContent = 'Periksa koneksi internet Anda atau tunggu beberapa detik sementara server Rapi.In bersiap, lalu ketuk Coba Lagi.';
+          }
+        } else if (subtitleEl) {
+          subtitleEl.textContent = 'Pastikan server Laravel Rapi.In sedang berjalan dan ponsel berada di jaringan Wi-Fi yang sama dengan PC.';
+        }
+        const url = native && typeof native.getServerUrl === 'function'
+          ? native.getServerUrl()
+          : 'http://10.153.72.75:8000';
+        const defaultUrl = native && typeof native.getDefaultServerUrl === 'function'
+          ? native.getDefaultServerUrl()
+          : url;
+        currentUrlEl.textContent = url;
+        inputEl.value = url;
+        presetDefaultBtn.setAttribute('data-url', defaultUrl);
+        presetDefaultBtn.textContent = 'Default (' + defaultUrl.replace(/^https?:\/\//, '') + ')';
+      }
+
+      function showFeedback(msg) {
+        feedbackEl.textContent = msg;
+        feedbackEl.style.display = 'block';
+      }
+
+      document.querySelectorAll('.preset-chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          const val = chip.getAttribute('data-url');
+          if (val) {
+            inputEl.value = val;
+            feedbackEl.style.display = 'none';
+          }
+        });
+      });
+
+      retryBtn.addEventListener('click', function () {
+        const native = getNative();
+        if (native && typeof native.retry === 'function') {
+          native.retry();
+        } else {
+          window.location.replace('index.html');
+        }
+      });
+
+      resetBtn.addEventListener('click', function () {
+        const native = getNative();
+        if (native && typeof native.resetServerUrl === 'function') {
+          native.resetServerUrl();
+        }
+      });
+
+      formEl.addEventListener('submit', function (event) {
+        event.preventDefault();
+        feedbackEl.style.display = 'none';
+        const raw = (inputEl.value || '').trim().replace(/\/+$/, '');
+        if (!/^https?:\/\/.+/i.test(raw)) {
+          showFeedback('Alamat server harus diawali dengan http:// atau https://');
+          return;
+        }
+        const native = getNative();
+        if (native && typeof native.setServerUrl === 'function') {
+          native.setServerUrl(raw);
+        } else {
+          window.location.href = raw + '/login';
+        }
+      });
+
+      refreshDisplayedUrl();
+    })();
+  </script>
+</body>
+</html>

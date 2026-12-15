@@ -25,3 +25,12 @@ _ide_helper.php
 Homestead.json
 Homestead.yaml
 Thumbs.db
+
+# Arsip tugas kampus, dokumentasi lokal & konfigurasi tool AI
+/Arsip_Tugas_Kampus/
+/*.docx
+~$*
+/.agents/
+/.claude/
+/.mcp.json
+/boost.json

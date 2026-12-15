@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Rapi.In</string>
+    <string name="title_activity_main">Rapi.In</string>
+    <string name="package_name">com.rapiin.app</string>
+    <string name="custom_url_scheme">com.rapiin.app</string>
+    <string name="rapiin_default_server_url">http://10.153.72.75:8000</string>
+</resources>

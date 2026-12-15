@@ -35,7 +35,15 @@ class MitraVerificationController extends Controller
         );
 
         $user = $request->user();
-        $disk = Storage::disk('public');
+        $user->load('mitraVerification');
+        if ($user->verification_status === MitraVerification::STATUS_APPROVED) {
+            return response()->json([
+                'message' => 'Akun mitra Anda sudah terverifikasi dan tidak perlu mengunggah ulang berkas.',
+            ], 422);
+        }
+
+        $disk = Storage::disk('local');
+        $publicDisk = Storage::disk('public');
 
         $ktpCompressed = $compressor->compress($request->file('ktp'));
         $skckCompressed = $compressor->compress($request->file('skck'));
@@ -48,11 +56,13 @@ class MitraVerificationController extends Controller
 
         $existing = $user->mitraVerification;
         if ($existing) {
-            if ($existing->ktp_path && $disk->exists($existing->ktp_path)) {
-                $disk->delete($existing->ktp_path);
-            }
-            if ($existing->skck_path && $disk->exists($existing->skck_path)) {
-                $disk->delete($existing->skck_path);
+            foreach ([$disk, $publicDisk] as $cleanupDisk) {
+                if ($existing->ktp_path && $cleanupDisk->exists($existing->ktp_path)) {
+                    $cleanupDisk->delete($existing->ktp_path);
+                }
+                if ($existing->skck_path && $cleanupDisk->exists($existing->skck_path)) {
+                    $cleanupDisk->delete($existing->skck_path);
+                }
             }
         }
 
@@ -115,6 +125,7 @@ class MitraVerificationController extends Controller
                 'email' => $user->email,
                 'phone' => $user->phone,
                 'role' => $user->role,
+                'is_online' => (bool) $user->is_online,
                 'verification_status' => $user->verification_status,
             ],
             'available_orders' => [],

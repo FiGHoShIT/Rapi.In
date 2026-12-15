@@ -13,9 +13,16 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        $middleware->trustProxies(at: '*');
+        $middleware->append(\App\Http\Middleware\SecurityHeaders::class);
+        $middleware->encryptCookies(except: [
+            \App\Services\DeviceDetector::COOKIE_NAME,
+        ]);
         $middleware->alias([
             'role' => \App\Http\Middleware\EnsureUserHasRole::class,
             'mitra.verified' => \App\Http\Middleware\EnsureMitraVerified::class,
+            'admin.web' => \App\Http\Middleware\EnsureAdminWebAccess::class,
+            'device.detect' => \App\Http\Middleware\DetectDeviceRedirect::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

@@ -1,0 +1,20 @@
+{
+  "name": "Rapi.In",
+  "short_name": "Rapi.In",
+  "description": "Layanan Kebersihan Kos & Hunian Ramah Lingkungan",
+  "lang": "id",
+  "start_url": "/login",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F8FAFC",
+  "theme_color": "#0077CC",
+  "icons": [
+    {
+      "src": "/images/logo-rapiin.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

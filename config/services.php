@@ -35,4 +35,29 @@ return [
         ],
     ],
 
+    'google' => [
+        'client_id' => env('GOOGLE_CLIENT_ID'),
+        'client_secret' => env('GOOGLE_CLIENT_SECRET'),
+        'redirect' => env('GOOGLE_REDIRECT_URI', rtrim((string) env('APP_URL', 'http://127.0.0.1:8000'), '/') . '/auth/google/callback'),
+    ],
+
+    'whatsapp' => [
+        'gateway_url' => env('WHATSAPP_GATEWAY_URL'),
+        'gateway_token' => env('WHATSAPP_GATEWAY_TOKEN'),
+        'sender' => env('WHATSAPP_SENDER', 'Rapi.in'),
+        'cs_phone' => env('WHATSAPP_CS_PHONE', '6281234567890'),
+    ],
+
+    'payment' => [
+        'driver' => env('PAYMENT_DRIVER', 'sandbox'),
+        'webhook_secret' => env('PAYMENT_WEBHOOK_SECRET', ''),
+    ],
+
+    'midtrans' => [
+        'merchant_id' => env('MIDTRANS_MERCHANT_ID', ''),
+        'client_key' => env('MIDTRANS_CLIENT_KEY', ''),
+        'server_key' => env('MIDTRANS_SERVER_KEY', ''),
+        'is_production' => filter_var(env('MIDTRANS_IS_PRODUCTION', false), FILTER_VALIDATE_BOOLEAN),
+    ],
+
 ];

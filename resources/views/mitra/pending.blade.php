@@ -177,6 +177,7 @@
             font-family: 'Material Symbols Outlined', 'Material Icons', sans-serif !important;
         }
     </style>
+    <script src="/js/rapiin-auth.js"></script>
 </head>
 
 <body class="bg-surface font-body-md text-body-md text-on-surface flex flex-col min-h-screen">
@@ -190,12 +191,8 @@
                     <span>Keluar</span>
                 </button>
             </div>
-            <div class="flex items-center">
-                <button aria-label="Ganti Bahasa"
-                    class="min-w-[44px] min-h-[44px] flex items-center justify-center font-label-md text-label-md text-on-surface-variant font-medium hover:text-on-surface transition-colors"
-                    type="button">
-                    <span class="material-symbols-outlined text-[18px] mr-1">language</span>ID
-                </button>
+            <div class="flex items-center gap-1.5">
+                <img alt="Rapi.in" class="h-7 w-7 object-contain" src="/images/logo-rapiin.png" />
             </div>
         </div>
     </header>
@@ -272,7 +269,8 @@
 
             <div class="flex items-center justify-center">
                 <a class="inline-flex items-center gap-space-xs font-label-lg text-label-lg text-primary hover:text-on-primary-fixed-variant transition-colors py-space-xs px-space-sm"
-                    href="#">
+                    href="https://wa.me/{{ config('services.whatsapp.cs_phone', '6281234567890') }}?text={{ urlencode('Halo Tim Rapi.in, saya membutuhkan bantuan terkait status verifikasi Mitra saya.') }}"
+                    target="_blank" rel="noopener noreferrer">
                     <span class="material-symbols-outlined text-[18px]">support_agent</span>
                     <span>Butuh bantuan? Hubungi Tim Rapi.in</span>
                 </a>
@@ -296,7 +294,7 @@
             }
 
             async function handleLogout() {
-                const token = localStorage.getItem('rapiin_token');
+                const token = (window.RapiinAuth ? window.RapiinAuth.getToken() : localStorage.getItem('rapiin_token'));
                 if (token) {
                     try {
                         await fetch('/api/logout', {
@@ -310,13 +308,12 @@
                         // ignore network error on logout
                     }
                 }
-                localStorage.removeItem('rapiin_token');
-                localStorage.removeItem('rapiin_user');
+                if (window.RapiinAuth) { window.RapiinAuth.clearSession(); } else { localStorage.removeItem('rapiin_token'); localStorage.removeItem('rapiin_user'); localStorage.removeItem('rapiin_remember'); }
                 window.location.replace('{{ route('login') }}');
             }
 
             async function checkVerificationStatus(manualTrigger) {
-                const token = localStorage.getItem('rapiin_token');
+                const token = (window.RapiinAuth ? window.RapiinAuth.getToken() : localStorage.getItem('rapiin_token'));
                 if (!token) {
                     window.location.replace('{{ route('login') }}');
                     return;
@@ -337,8 +334,7 @@
                     });
 
                     if (response.status === 401) {
-                        localStorage.removeItem('rapiin_token');
-                        localStorage.removeItem('rapiin_user');
+                        if (window.RapiinAuth) { window.RapiinAuth.clearSession(); } else { localStorage.removeItem('rapiin_token'); localStorage.removeItem('rapiin_user'); localStorage.removeItem('rapiin_remember'); }
                         window.location.replace('{{ route('login') }}');
                         return;
                     }
@@ -351,7 +347,7 @@
                     const data = await response.json();
 
                     try {
-                        const storedUser = JSON.parse(localStorage.getItem('rapiin_user') || '{}');
+                        const storedUser = JSON.parse((sessionStorage.getItem('rapiin_user') || localStorage.getItem('rapiin_user')) || '{}');
                         storedUser.verification_status = data.verification_status;
                         localStorage.setItem('rapiin_user', JSON.stringify(storedUser));
                     } catch (e) {

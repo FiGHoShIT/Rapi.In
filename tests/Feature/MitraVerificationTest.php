@@ -43,6 +43,7 @@ class MitraVerificationTest extends TestCase
 
     public function test_mitra_can_upload_ktp_and_skck_with_compression_and_status_becomes_pending(): void
     {
+        Storage::fake('local');
         Storage::fake('public');
 
         $mitra = User::create([
@@ -75,11 +76,17 @@ class MitraVerificationTest extends TestCase
         $this->assertNotNull($verification);
         $this->assertSame('pending', $verification->status);
 
-        Storage::disk('public')->assertExists($verification->ktp_path);
-        Storage::disk('public')->assertExists($verification->skck_path);
+        Storage::disk('local')->assertExists($verification->ktp_path);
+        Storage::disk('local')->assertExists($verification->skck_path);
+        Storage::disk('public')->assertMissing($verification->ktp_path);
+        Storage::disk('public')->assertMissing($verification->skck_path);
 
-        $compressedKtpBytes = Storage::disk('public')->get($verification->ktp_path);
-        $compressedSkckBytes = Storage::disk('public')->get($verification->skck_path);
+        $compressedKtpBytes = Storage::disk('local')->get($verification->ktp_path);
+        $compressedSkckBytes = Storage::disk('local')->get($verification->skck_path);
+
+        // Signed URL succeeds (200), unsigned/tampered URL rejected (403)
+        $this->get($verification->ktp_url)->assertStatus(200);
+        $this->get("/media/verifications/{$verification->id}/ktp")->assertStatus(403);
 
         $this->assertLessThan($originalKtpSize, strlen($compressedKtpBytes));
         $this->assertLessThan($originalSkckSize, strlen($compressedSkckBytes));

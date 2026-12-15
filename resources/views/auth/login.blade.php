@@ -178,22 +178,12 @@
             font-family: 'Material Symbols Outlined', 'Material Icons', sans-serif !important;
         }
     </style>
+    <script src="/js/rapiin-motion.js?v=2.2"></script>
 </head>
 
 <body class="bg-surface font-body-md text-body-md text-on-surface flex flex-col min-h-screen">
-    <header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] pt-safe">
-        <div class="h-16 px-gutter-mobile flex items-center justify-end">
-            <div class="flex items-center">
-                <button aria-label="Ganti Bahasa"
-                    class="min-w-[44px] min-h-[44px] flex items-center justify-center font-label-md text-label-md text-on-surface-variant font-medium hover:text-on-surface transition-colors"
-                    type="button">
-                    <span class="material-symbols-outlined text-[18px] mr-1">language</span>ID
-                </button>
-            </div>
-        </div>
-    </header>
-
-    <main class="flex-1 flex flex-col relative w-full pt-16 bg-surface pb-safe">
+    @include('partials.splash-screen')
+    <main class="flex-1 flex flex-col relative w-full pt-8 bg-surface pb-safe">
         <div class="flex flex-col w-full">
             <div class="w-full max-w-md mx-auto px-gutter-mobile py-space-lg flex flex-col">
                 <!-- Header Block -->
@@ -278,7 +268,7 @@
                                 <span class="font-label-md text-label-md text-on-surface-variant font-medium">Ingat sesi
                                     saya</span>
                             </label>
-                            <a class="font-label-md text-label-md text-primary font-medium hover:underline" href="#">
+                            <a class="font-label-md text-label-md text-primary font-medium hover:underline" href="{{ route('password.forgot') }}">
                                 Lupa kata sandi?
                             </a>
                         </div>
@@ -305,6 +295,7 @@
                     <!-- Quick Social Buttons -->
                     <div class="grid grid-cols-2 gap-space-sm">
                         <button
+                            id="google-login-btn"
                             class="h-11 px-3 rounded-full bg-surface-container-low hover:bg-surface-container text-on-surface flex items-center justify-center gap-space-xs transition-colors"
                             type="button">
                             <svg class="w-4 h-4 flex-shrink-0" viewBox="0 0 24 24">
@@ -324,6 +315,7 @@
                             <span class="font-label-md text-label-md font-medium">Google</span>
                         </button>
                         <button
+                            id="whatsapp-login-btn"
                             class="h-11 px-3 rounded-full bg-surface-container-low hover:bg-surface-container text-on-surface flex items-center justify-center gap-space-xs transition-colors"
                             type="button">
                             <svg class="w-4 h-4 flex-shrink-0 text-secondary" fill="currentColor" viewBox="0 0 24 24">
@@ -357,6 +349,7 @@
         </div>
     </main>
 
+    <script src="/js/rapiin-auth.js"></script>
     <script>
         function togglePassword() {
             const pwdInput = document.getElementById('user-password');
@@ -477,6 +470,9 @@
 
             submitBtn.disabled = true;
             submitLabel.textContent = 'Memproses...';
+            if (window.RapiinMotion) {
+                window.RapiinMotion.showLoader('Memverifikasi akun...', 'Menyiapkan akses Rapi.in Anda');
+            }
 
             try {
                 const response = await fetch('/api/login', {
@@ -495,6 +491,7 @@
                 const data = await response.json();
 
                 if (!response.ok) {
+                    if (window.RapiinMotion) window.RapiinMotion.hideLoader();
                     if (data.errors) {
                         if (data.errors.login) {
                             setLoginFieldError('login', data.errors.login[0]);
@@ -508,23 +505,53 @@
                     return;
                 }
 
-                localStorage.setItem('rapiin_token', data.token);
-                localStorage.setItem('rapiin_user', JSON.stringify(data.user));
-                if (remember) {
-                    localStorage.setItem('rapiin_remember', '1');
+                if (window.RapiinAuth) {
+                    window.RapiinAuth.saveSession(data.token, data.user, remember);
+                    window.RapiinAuth.redirectByRole(data.user, data.verification_status, 'mobile');
                 } else {
-                    localStorage.removeItem('rapiin_remember');
+                    redirectByRole(data.user, data.verification_status);
                 }
-
-                redirectByRole(data.user, data.verification_status);
             } catch (error) {
+                if (window.RapiinMotion) window.RapiinMotion.hideLoader();
                 setLoginFieldError('login', 'Terjadi kesalahan jaringan. Silakan coba lagi.');
             } finally {
                 submitBtn.disabled = false;
                 submitLabel.textContent = 'Masuk';
             }
         });
+
+        document.getElementById('google-login-btn')?.addEventListener('click', () => {
+            const remember = document.getElementById('remember-me')?.checked ? '1' : '0';
+            const url = `/auth/google/redirect?mode=mobile&remember=${remember}`;
+            if (window.RapiinMotion) {
+                window.RapiinMotion.navigateWithLoader(url, 'Menghubungkan ke Google...', 'Mengalihkan ke akun Google Anda', 420);
+                return;
+            }
+            window.location.href = url;
+        });
+
+        document.getElementById('whatsapp-login-btn')?.addEventListener('click', () => {
+            if (typeof window.openWhatsappOtpModal === 'function') {
+                window.openWhatsappOtpModal('mobile');
+            }
+        });
+
+        // Show Google OAuth error message if redirected back with ?google_error=...
+        (function showGoogleErrorIfAny() {
+            const params = new URLSearchParams(window.location.search);
+            const gErr = params.get('google_error');
+            if (gErr) {
+                setLoginFieldError('login', gErr);
+            }
+        })();
+
+        // Restore active or remembered session cleanly without stale-flag bugs
+        if (window.RapiinAuth) {
+            window.RapiinAuth.restoreSavedSession('mobile');
+        }
     </script>
+    @include('partials.whatsapp-otp-modal')
+    @include('partials.device-switch-footer')
 </body>
 
 </html>

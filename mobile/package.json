@@ -1,0 +1,23 @@
+{
+  "name": "rapiin-mobile",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Aplikasi Mobile Android Rapi.In (Capacitor Wrapper untuk Rapi.In Laravel)",
+  "scripts": {
+    "assets:icons": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/generate-assets.ps1",
+    "cap:sync": "npx cap sync android",
+    "cap:copy": "npx cap copy android",
+    "apk:debug": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-apk.ps1 -BuildType debug",
+    "apk:release": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-apk.ps1 -BuildType release"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.2.1",
+    "@capacitor/app": "^6.0.2",
+    "@capacitor/core": "^6.2.1",
+    "@capacitor/splash-screen": "^6.0.3",
+    "@capacitor/status-bar": "^6.0.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.2.1"
+  }
+}

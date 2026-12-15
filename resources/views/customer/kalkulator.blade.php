@@ -46,6 +46,7 @@
         }
     </style>
     <script src="https://cdn.tailwindcss.com"></script>
+    <script src="/js/rapiin-motion.js?v=2.2"></script>
     <script id="tailwind-config">
         tailwind.config = {
             darkMode: "class",
@@ -368,7 +369,7 @@
                     class="rounded-xl bg-[#ECFDF3] text-[#005229] px-3.5 py-2.5 flex items-center gap-2 text-xs font-medium">
                     <span class="material-symbols-outlined text-[#2E9E5B] text-[18px]"
                         style="font-variation-settings: 'FILL' 1;">check_circle</span>
-                    <span id="draft-toast-text">Konfigurasi pesanan disimpan! Siap lanjut ke pemesanan (SB-04).</span>
+                    <span id="draft-toast-text">Konfigurasi pesanan disimpan! Siap lanjut ke jadwal &amp; lokasi.</span>
                 </div>
             </div>
 
@@ -744,11 +745,10 @@
 
                 localStorage.setItem('rapiin_booking_draft', JSON.stringify(draft));
 
-                draftToastTextEl.textContent = `Konfigurasi ${draft.package_name} (${formatRupiah(draft.total_price)}) disimpan! Siap lanjut ke pemesanan.`;
+                draftToastTextEl.textContent = `Konfigurasi ${draft.package_name} (${formatRupiah(draft.total_price)}) disimpan! Mengarahkan ke halaman jadwal & lokasi...`;
                 draftToastEl.classList.remove('hidden');
 
-                continueOrderBtn.disabled = false;
-                continueOrderLabel.textContent = 'Lanjut Pesan';
+                window.location.href = '{{ route('customer.pesan') }}';
             });
 
             async function loadCatalog() {

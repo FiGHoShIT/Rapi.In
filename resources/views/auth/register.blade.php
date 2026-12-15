@@ -178,6 +178,7 @@
             font-family: 'Material Symbols Outlined', 'Material Icons', sans-serif !important;
         }
     </style>
+    <script src="/js/rapiin-auth.js"></script>
 </head>
 
 <body class="bg-surface font-body-md text-body-md text-on-surface flex flex-col min-h-screen">
@@ -189,13 +190,6 @@
                     href="{{ route('login') }}">
                     <span class="material-symbols-outlined text-[20px]">arrow_back</span>
                 </a>
-            </div>
-            <div class="flex items-center">
-                <button aria-label="Ganti Bahasa"
-                    class="min-w-[44px] min-h-[44px] flex items-center justify-center font-label-md text-label-md text-on-surface-variant font-medium hover:text-on-surface transition-colors"
-                    type="button">
-                    <span class="material-symbols-outlined text-[18px] mr-1">language</span>ID
-                </button>
             </div>
         </div>
     </header>
@@ -375,8 +369,8 @@
                         <span class="material-symbols-outlined text-secondary text-[18px] shrink-0 mt-0.5">eco</span>
                         <p class="font-label-sm text-label-sm text-on-surface-variant leading-relaxed">
                             Dengan mendaftar, Anda menyetujui <a class="text-primary hover:underline font-medium"
-                                href="#">Ketentuan Layanan</a> &amp; <a class="text-primary hover:underline font-medium"
-                                href="#">Kebijakan Privasi</a> 100% Produk Eco-Friendly Rapi.in.
+                                href="{{ route('legal.terms') }}">Ketentuan Layanan</a> &amp; <a class="text-primary hover:underline font-medium"
+                                href="{{ route('legal.privacy') }}">Kebijakan Privasi</a> 100% Produk Eco-Friendly Rapi.in.
                         </p>
                     </div>
 
@@ -691,8 +685,7 @@
                     return;
                 }
 
-                localStorage.setItem('rapiin_token', data.token);
-                localStorage.setItem('rapiin_user', JSON.stringify(data.user));
+                if (window.RapiinAuth) { window.RapiinAuth.saveSession(data.token, data.user, true); } else { localStorage.setItem('rapiin_token', data.token); localStorage.setItem('rapiin_user', JSON.stringify(data.user)); }
 
                 redirectByRole(data.user, data.verification_status);
             } catch (error) {
@@ -703,6 +696,7 @@
             }
         });
     </script>
+    @include('partials.device-switch-footer')
 </body>
 
 </html>
