@@ -144,16 +144,47 @@ class PaymentController extends Controller
             ], 403);
         }
 
-        if ($payment->status === Payment::STATUS_PENDING && $this->midtrans->isEnabled() && ! str_starts_with((string) $payment->external_reference, 'SBX-')) {
-            $remote = $this->midtrans->fetchStatus($payment->payment_code);
-            if ($remote && $remote['mapped_status'] !== Payment::STATUS_PENDING) {
-                $transition = $this->applyPaymentTransition(
-                    $payment->payment_code,
-                    $remote['mapped_status'],
-                    $remote['gross_amount'],
-                    $remote['transaction_id']
-                );
-                $payment = $transition['payment'];
+        if (
+            in_array($payment->status, [Payment::STATUS_PENDING, Payment::STATUS_EXPIRED], true)
+            && $this->midtrans->isEnabled()
+            && ! str_starts_with((string) $payment->external_reference, 'SBX-')
+        ) {
+            // Check this payment and any recent Midtrans payment on the same booking (handles regenerated QRIS paid in simulator)
+            $candidates = Payment::where('booking_id', $payment->booking_id)
+                ->whereNotNull('external_reference')
+                ->orderByDesc('id')
+                ->limit(3)
+                ->get();
+
+            foreach ($candidates as $candidate) {
+                if (str_starts_with((string) $candidate->external_reference, 'SBX-')) {
+                    continue;
+                }
+                $remote = $this->midtrans->fetchStatus($candidate->payment_code);
+                if (! $remote || $remote['mapped_status'] === Payment::STATUS_PENDING) {
+                    continue;
+                }
+                if ($remote['mapped_status'] === Payment::STATUS_PAID) {
+                    $transition = $this->applyPaymentTransition(
+                        $candidate->payment_code,
+                        Payment::STATUS_PAID,
+                        $remote['gross_amount'],
+                        $remote['transaction_id'],
+                        true
+                    );
+                    $payment = $transition['payment'];
+                    break;
+                }
+                if ((int) $candidate->id === (int) $payment->id && $payment->status === Payment::STATUS_PENDING) {
+                    $transition = $this->applyPaymentTransition(
+                        $payment->payment_code,
+                        $remote['mapped_status'],
+                        $remote['gross_amount'],
+                        $remote['transaction_id'],
+                        true
+                    );
+                    $payment = $transition['payment'];
+                }
             }
         }
 
@@ -280,7 +311,8 @@ class PaymentController extends Controller
             (string) $validated['order_id'],
             $mappedStatus,
             $grossAmount,
-            $validated['transaction_id'] ?? null
+            $validated['transaction_id'] ?? null,
+            true
         );
 
         return response()->json([
@@ -361,9 +393,10 @@ class PaymentController extends Controller
         string $paymentCode,
         string $incomingStatus,
         ?int $paidAmount,
-        ?string $externalReference
+        ?string $externalReference,
+        bool $trustedGatewaySettlement = false
     ): array {
-        return DB::transaction(function () use ($paymentCode, $incomingStatus, $paidAmount, $externalReference): array {
+        return DB::transaction(function () use ($paymentCode, $incomingStatus, $paidAmount, $externalReference, $trustedGatewaySettlement): array {
             /** @var Payment $payment */
             $payment = Payment::where('payment_code', $paymentCode)->lockForUpdate()->firstOrFail();
 
@@ -380,7 +413,10 @@ class PaymentController extends Controller
             }
 
             if ($incomingStatus === Payment::STATUS_PAID) {
-                if ($payment->status === Payment::STATUS_EXPIRED || ($payment->expired_at && $payment->expired_at->isPast())) {
+                if (
+                    ! $trustedGatewaySettlement
+                    && ($payment->status === Payment::STATUS_EXPIRED || ($payment->expired_at && $payment->expired_at->isPast()))
+                ) {
                     if ($payment->status === Payment::STATUS_PENDING) {
                         $payment->update(['status' => Payment::STATUS_EXPIRED]);
                     }

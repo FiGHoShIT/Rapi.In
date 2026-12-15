@@ -34,6 +34,8 @@ class GoogleAuthController extends Controller
             ));
         }
 
+        config(['services.google.redirect' => $request->getSchemeAndHttpHost().'/auth/google/callback']);
+
         return Socialite::driver('google')->redirect();
     }
 
@@ -45,12 +47,13 @@ class GoogleAuthController extends Controller
         $mode = $request->session()->pull('google_auth_mode', 'mobile');
         $remember = (bool) $request->session()->pull('google_auth_remember', true);
         $loginPath = $mode === 'desktop' ? '/desktop/login' : '/login';
+        config(['services.google.redirect' => $request->getSchemeAndHttpHost().'/auth/google/callback']);
 
         try {
             $googleUser = Socialite::driver('google')->user();
         } catch (\Throwable $e) {
             return redirect($loginPath.'?google_error='.urlencode(
-                'Autentikasi Google dibatalkan atau gagal diproses. Silakan coba lagi.'
+                'Autentikasi Google dibatalkan atau gagal diproses. Pastikan URL callback sudah terdaftar di Google Cloud Console dan coba lagi.'
             ));
         }
 

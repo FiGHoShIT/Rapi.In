@@ -119,6 +119,14 @@
                     </div>
                 </div>
 
+                <div class="pt-1">
+                    <button type="button" id="check-status-now-btn"
+                            class="w-full py-3 px-4 rounded-xl bg-[#2E9E5B] hover:bg-[#25854B] text-white text-sm font-bold inline-flex items-center justify-center gap-2 transition-colors">
+                        <span class="material-symbols-outlined text-[18px]">fact_check</span>
+                        <span>Saya Sudah Bayar — Cek Status Sekarang</span>
+                    </button>
+                </div>
+
                 @if (app()->environment(['local', 'testing']) && config('services.payment.driver', 'sandbox') === 'sandbox')
                 <!-- Sandbox Simulation Controls (Local Only) -->
                 <div class="p-4 rounded-xl bg-[#F8FAFC] border border-dashed border-[#CBD5E1] space-y-3">
@@ -281,21 +289,47 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (pollTimer) clearInterval(pollTimer);
         pollTimer = setInterval(async () => {
-            try {
-                const res = await fetch(`/api/payments/${payment.id}`, { headers: window.RapiinDesktop.headers() });
-                if (!res.ok) return;
-                const d = await res.json();
-                const p = d.payment || d.data || d;
-                if (p.status === 'paid') {
-                    clearInterval(pollTimer);
-                    window.location.href = `/desktop/customer/invoice/${bookingId}`;
-                } else if (p.status === 'expired') {
-                    clearInterval(pollTimer);
-                    showAlert('Pembayaran telah kadaluarsa. Silakan buat kode pembayaran baru.');
-                }
-            } catch {}
+            await pollPaymentOnce(false);
         }, 4000);
     }
+
+    async function pollPaymentOnce(showFeedback = false) {
+        if (!activePayment) return;
+        const btn = document.getElementById('check-status-now-btn');
+        if (showFeedback && btn) {
+            btn.disabled = true;
+            btn.classList.add('opacity-70');
+        }
+        try {
+            const res = await fetch(`/api/payments/${activePayment.id}`, { headers: window.RapiinDesktop.headers() });
+            if (!res.ok) {
+                if (showFeedback) showAlert('Gagal memeriksa status pembayaran. Coba lagi sebentar.');
+                return;
+            }
+            const d = await res.json();
+            const p = d.payment || d.data || d;
+            activePayment = p;
+            if (p.status === 'paid') {
+                if (pollTimer) clearInterval(pollTimer);
+                showAlert('Pembayaran terverifikasi! Mengarahkan ke invoice...', 'success');
+                window.location.href = `/desktop/customer/invoice/${bookingId}`;
+            } else if (p.status === 'expired') {
+                if (pollTimer) clearInterval(pollTimer);
+                showAlert('Pembayaran telah kadaluarsa. Silakan buat kode pembayaran baru.');
+            } else if (showFeedback) {
+                showAlert('Pembayaran masih berstatus Menunggu. Jika baru saja membayar, tunggu 3 detik lalu klik lagi.');
+            }
+        } catch {
+            if (showFeedback) showAlert('Gagal terhubung ke server pembayaran.');
+        } finally {
+            if (showFeedback && btn) {
+                btn.disabled = false;
+                btn.classList.remove('opacity-70');
+            }
+        }
+    }
+
+    document.getElementById('check-status-now-btn')?.addEventListener('click', () => pollPaymentOnce(true));
 
     if (activePayment && activePayment.status === 'pending') {
         renderPaymentInstruction(activePayment);
@@ -334,8 +368,12 @@ document.addEventListener('DOMContentLoaded', () => {
                 window.location.replace(`/desktop/customer/invoice/${bookingId}`);
                 return;
             }
-            if (b.latest_payment && b.latest_payment.status === 'pending') {
-                renderPaymentInstruction(b.latest_payment);
+            if (b.latest_payment) {
+                activePayment = b.latest_payment;
+                if (b.latest_payment.status === 'pending') {
+                    renderPaymentInstruction(b.latest_payment);
+                }
+                pollPaymentOnce(false);
             }
         } catch {}
     })();
