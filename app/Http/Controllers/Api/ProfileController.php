@@ -8,6 +8,7 @@ use App\Models\BookingReview;
 use App\Models\User;
 use App\Services\DocumentImageCompressor;
 use App\Services\EscrowService;
+use App\Services\PersistentMediaStore;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -20,7 +21,8 @@ class ProfileController extends Controller
 
     public function __construct(
         private readonly EscrowService $escrow,
-        private readonly DocumentImageCompressor $compressor
+        private readonly DocumentImageCompressor $compressor,
+        private readonly PersistentMediaStore $mediaStore
     ) {
     }
 
@@ -46,13 +48,13 @@ class ProfileController extends Controller
 
         $compressed = $this->compressor->compress($request->file('avatar'), 640, 84);
         $newPath = sprintf('avatars/%d_%s.jpg', $user->id, Str::uuid());
-        Storage::disk('local')->put($newPath, $compressed['binary']);
+        $this->mediaStore->put($newPath, $compressed['binary'], 'image/jpeg');
 
         $oldPath = (string) ($user->avatar ?? '');
         $user->update(['avatar' => $newPath]);
 
         if ($oldPath !== '' && str_starts_with($oldPath, 'avatars/') && $oldPath !== $newPath) {
-            Storage::disk('local')->delete($oldPath);
+            $this->mediaStore->delete($oldPath);
         }
 
         $fresh = $user->fresh();
@@ -84,7 +86,7 @@ class ProfileController extends Controller
         $user->update(['avatar' => null]);
 
         if ($oldPath !== '' && str_starts_with($oldPath, 'avatars/')) {
-            Storage::disk('local')->delete($oldPath);
+            $this->mediaStore->delete($oldPath);
         }
 
         $fresh = $user->fresh();

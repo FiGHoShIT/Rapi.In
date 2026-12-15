@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Models\MitraVerification;
 use App\Services\DocumentImageCompressor;
+use App\Services\PersistentMediaStore;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -15,7 +16,7 @@ class MitraVerificationController extends Controller
     /**
      * Upload and compress KTP & SKCK documents for a mitra account.
      */
-    public function store(Request $request, DocumentImageCompressor $compressor): JsonResponse
+    public function store(Request $request, DocumentImageCompressor $compressor, PersistentMediaStore $mediaStore): JsonResponse
     {
         $request->validate(
             [
@@ -51,11 +52,17 @@ class MitraVerificationController extends Controller
         $ktpPath = sprintf('verifications/mitra_%d_ktp_%s.jpg', $user->id, Str::uuid());
         $skckPath = sprintf('verifications/mitra_%d_skck_%s.jpg', $user->id, Str::uuid());
 
-        $disk->put($ktpPath, $ktpCompressed['binary']);
-        $disk->put($skckPath, $skckCompressed['binary']);
+        $mediaStore->put($ktpPath, $ktpCompressed['binary'], 'image/jpeg');
+        $mediaStore->put($skckPath, $skckCompressed['binary'], 'image/jpeg');
 
         $existing = $user->mitraVerification;
         if ($existing) {
+            if ($existing->ktp_path) {
+                $mediaStore->delete($existing->ktp_path);
+            }
+            if ($existing->skck_path) {
+                $mediaStore->delete($existing->skck_path);
+            }
             foreach ([$disk, $publicDisk] as $cleanupDisk) {
                 if ($existing->ktp_path && $cleanupDisk->exists($existing->ktp_path)) {
                     $cleanupDisk->delete($existing->ktp_path);

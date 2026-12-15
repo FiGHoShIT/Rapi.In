@@ -10,6 +10,7 @@ use App\Models\User;
 use App\Services\DocumentImageCompressor;
 use App\Services\EscrowService;
 use App\Services\MitraMatchingService;
+use App\Services\PersistentMediaStore;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
@@ -22,7 +23,8 @@ class ReviewAndEscrowController extends Controller
     public function __construct(
         private readonly EscrowService $escrow,
         private readonly DocumentImageCompressor $compressor,
-        private readonly MitraMatchingService $matcher
+        private readonly MitraMatchingService $matcher,
+        private readonly PersistentMediaStore $mediaStore
     ) {
     }
 
@@ -74,7 +76,7 @@ class ReviewAndEscrowController extends Controller
         if ($request->hasFile('photo')) {
             $compressed = $this->compressor->compress($request->file('photo'), 1600, 82);
             $photoPath = sprintf('review-photos/%d/customer_%s.jpg', $booking->id, Str::uuid());
-            Storage::disk('local')->put($photoPath, $compressed['binary']);
+            $this->mediaStore->put($photoPath, $compressed['binary'], 'image/jpeg');
         }
 
         $now = Carbon::now('Asia/Jakarta');

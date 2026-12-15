@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Booking;
 use App\Models\BookingEvidence;
 use App\Services\DocumentImageCompressor;
+use App\Services\PersistentMediaStore;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
@@ -16,8 +17,10 @@ use Illuminate\Validation\Rule;
 
 class BookingProgressController extends Controller
 {
-    public function __construct(private readonly DocumentImageCompressor $compressor)
-    {
+    public function __construct(
+        private readonly DocumentImageCompressor $compressor,
+        private readonly PersistentMediaStore $mediaStore
+    ) {
     }
 
     /**
@@ -232,6 +235,9 @@ class BookingProgressController extends Controller
         $evidence->mitra_id = $mitraId;
 
         if ($beforeFile) {
+            if ($evidence->before_photo_path) {
+                $this->mediaStore->delete($evidence->before_photo_path);
+            }
             foreach ([$disk, $publicDisk] as $cleanupDisk) {
                 if ($evidence->before_photo_path && $cleanupDisk->exists($evidence->before_photo_path)) {
                     $cleanupDisk->delete($evidence->before_photo_path);
@@ -239,12 +245,15 @@ class BookingProgressController extends Controller
             }
             $compressed = $this->compressor->compress($beforeFile, 1600, 82);
             $path = sprintf('booking-evidences/%d/before_%s.jpg', $booking->id, Str::uuid());
-            $disk->put($path, $compressed['binary']);
+            $this->mediaStore->put($path, $compressed['binary'], 'image/jpeg');
             $evidence->before_photo_path = $path;
             $evidence->before_uploaded_at = $now;
         }
 
         if ($afterFile) {
+            if ($evidence->after_photo_path) {
+                $this->mediaStore->delete($evidence->after_photo_path);
+            }
             foreach ([$disk, $publicDisk] as $cleanupDisk) {
                 if ($evidence->after_photo_path && $cleanupDisk->exists($evidence->after_photo_path)) {
                     $cleanupDisk->delete($evidence->after_photo_path);
@@ -252,7 +261,7 @@ class BookingProgressController extends Controller
             }
             $compressed = $this->compressor->compress($afterFile, 1600, 82);
             $path = sprintf('booking-evidences/%d/after_%s.jpg', $booking->id, Str::uuid());
-            $disk->put($path, $compressed['binary']);
+            $this->mediaStore->put($path, $compressed['binary'], 'image/jpeg');
             $evidence->after_photo_path = $path;
             $evidence->after_uploaded_at = $now;
         }

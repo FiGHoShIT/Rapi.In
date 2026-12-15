@@ -56,6 +56,7 @@ const allowNavigation = Array.from(
     '172.*',
     '*.rapiin.id',
     '*.rapi.in',
+    '*.vercel.app',
     '*.hf.space',
     '*.onrender.com',
     '*.railway.app',

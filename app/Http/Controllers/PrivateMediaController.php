@@ -6,12 +6,15 @@ use App\Models\BookingEvidence;
 use App\Models\BookingReview;
 use App\Models\MitraVerification;
 use App\Models\User;
+use App\Services\PersistentMediaStore;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
 use Symfony\Component\HttpFoundation\Response;
 
 class PrivateMediaController extends Controller
 {
+    public function __construct(private readonly PersistentMediaStore $mediaStore)
+    {
+    }
     /**
      * Serve private Mitra KYC documents (KTP / SKCK) strictly via valid temporary signed URL (SEC-05).
      */
@@ -50,15 +53,13 @@ class PrivateMediaController extends Controller
             abort(404);
         }
 
-        if (! Storage::disk('local')->exists($cleanPath)) {
+        $file = $this->mediaStore->get($cleanPath);
+        if (! $file) {
             abort(404);
         }
 
-        $bytes = Storage::disk('local')->get($cleanPath);
-        $mime = Storage::disk('local')->mimeType($cleanPath) ?: 'image/jpeg';
-
-        return response($bytes, 200, [
-            'Content-Type' => $mime,
+        return response($file['bytes'], 200, [
+            'Content-Type' => $file['mime'],
             'Cache-Control' => 'public, max-age=3600',
             'X-Content-Type-Options' => 'nosniff',
             'Content-Disposition' => 'inline',
@@ -67,28 +68,13 @@ class PrivateMediaController extends Controller
 
     private function streamPrivateFile(?string $path): Response
     {
-        $cleanPath = ltrim((string) $path, '/');
-        if ($cleanPath === '' || str_contains($cleanPath, '..')) {
+        $file = $this->mediaStore->get((string) $path);
+        if (! $file) {
             abort(404);
         }
 
-        // Prefer private 'local' disk; fall back read-only to 'public' for any legacy seeded files
-        $disk = null;
-        if (Storage::disk('local')->exists($cleanPath)) {
-            $disk = Storage::disk('local');
-        } elseif (Storage::disk('public')->exists($cleanPath)) {
-            $disk = Storage::disk('public');
-        }
-
-        if (! $disk) {
-            abort(404);
-        }
-
-        $bytes = $disk->get($cleanPath);
-        $mime = $disk->mimeType($cleanPath) ?: 'image/jpeg';
-
-        return response($bytes, 200, [
-            'Content-Type' => $mime,
+        return response($file['bytes'], 200, [
+            'Content-Type' => $file['mime'],
             'Cache-Control' => 'private, max-age=300',
             'X-Content-Type-Options' => 'nosniff',
             'Content-Disposition' => 'inline',
