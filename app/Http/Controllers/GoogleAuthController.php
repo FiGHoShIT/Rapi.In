@@ -7,6 +7,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 use Laravel\Socialite\Facades\Socialite;
 
@@ -17,6 +18,26 @@ class GoogleAuthController extends Controller
      */
     public function redirect(Request $request): RedirectResponse
     {
+        $host = strtolower((string) $request->getHost());
+        $appUrl = rtrim((string) config('app.url', ''), '/');
+        $appHost = strtolower((string) parse_url($appUrl, PHP_URL_HOST));
+        $appScheme = strtolower((string) parse_url($appUrl, PHP_URL_SCHEME));
+
+        // Canonicalize ephemeral Vercel deployment preview URLs (e.g. rapi-xxxxx-team.vercel.app)
+        // to the registered production domain so Google OAuth redirect_uri always matches.
+        if (
+            $appScheme === 'https'
+            && $appHost !== ''
+            && $host !== $appHost
+            && str_ends_with($host, '.vercel.app')
+            && str_contains($host, '-')
+        ) {
+            $query = $request->getQueryString();
+            $target = $appUrl.'/auth/google/redirect'.($query ? '?'.$query : '');
+
+            return redirect()->away($target);
+        }
+
         $mode = $request->query('mode') === 'desktop' ? 'desktop' : 'mobile';
         $remember = filter_var($request->query('remember', '1'), FILTER_VALIDATE_BOOLEAN);
 
@@ -52,6 +73,15 @@ class GoogleAuthController extends Controller
         try {
             $googleUser = Socialite::driver('google')->user();
         } catch (\Throwable $e) {
+            Log::warning('Google OAuth callback failed', [
+                'exception' => get_class($e),
+                'message' => $e->getMessage(),
+                'host' => $request->getHost(),
+                'has_code' => $request->has('code'),
+                'has_state' => $request->has('state'),
+                'oauth_error' => $request->query('error'),
+            ]);
+
             return redirect($loginPath.'?google_error='.urlencode(
                 'Autentikasi Google dibatalkan atau gagal diproses. Pastikan URL callback sudah terdaftar di Google Cloud Console dan coba lagi.'
             ));

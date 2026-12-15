@@ -207,6 +207,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let activePayment = @json($booking?->latestPayment);
     let pollTimer = null;
     let countdownTimer = null;
+    let isCreatingPayment = false;
 
     const vaSelector = document.getElementById('va-bank-selector');
     const alertBox = document.getElementById('pay-alert');
@@ -295,25 +296,33 @@ document.addEventListener('DOMContentLoaded', () => {
 
     async function pollPaymentOnce(showFeedback = false) {
         if (!activePayment) return;
+        const targetPaymentId = activePayment.id;
         const btn = document.getElementById('check-status-now-btn');
         if (showFeedback && btn) {
             btn.disabled = true;
             btn.classList.add('opacity-70');
         }
         try {
-            const res = await fetch(`/api/payments/${activePayment.id}`, { headers: window.RapiinDesktop.headers() });
+            const res = await fetch(`/api/payments/${targetPaymentId}`, { headers: window.RapiinDesktop.headers() });
             if (!res.ok) {
                 if (showFeedback) showAlert('Gagal memeriksa status pembayaran. Coba lagi sebentar.');
                 return;
             }
             const d = await res.json();
             const p = d.payment || d.data || d;
-            activePayment = p;
             if (p.status === 'paid') {
+                activePayment = p;
                 if (pollTimer) clearInterval(pollTimer);
                 showAlert('Pembayaran terverifikasi! Mengarahkan ke invoice...', 'success');
                 window.location.href = `/desktop/customer/invoice/${bookingId}`;
-            } else if (p.status === 'expired') {
+                return;
+            }
+            // Ignore stale poll response if a newer payment was generated while this request was in flight
+            if (activePayment && activePayment.id !== targetPaymentId) {
+                return;
+            }
+            activePayment = p;
+            if (p.status === 'expired') {
                 if (pollTimer) clearInterval(pollTimer);
                 showAlert('Pembayaran telah kadaluarsa. Silakan buat kode pembayaran baru.');
             } else if (showFeedback) {
@@ -379,21 +388,38 @@ document.addEventListener('DOMContentLoaded', () => {
     })();
 
     document.getElementById('create-payment-btn').addEventListener('click', async () => {
-        const method = document.querySelector('input[name="pay_method"]:checked')?.value || 'qris';
-        const bank = document.querySelector('input[name="va_bank"]:checked')?.value || 'BCA';
-        const body = method === 'va' ? { method: 'va', bank } : { method: 'qris' };
+        if (isCreatingPayment) return;
+        const btn = document.getElementById('create-payment-btn');
+        const originalHtml = btn.innerHTML;
+        isCreatingPayment = true;
+        btn.disabled = true;
+        btn.classList.add('opacity-70', 'cursor-not-allowed');
+        btn.innerHTML = '<span>Menyiapkan kode pembayaran...</span>';
 
-        const res = await fetch(`/api/bookings/${bookingId}/payments`, {
-            method: 'POST',
-            headers: window.RapiinDesktop.headers(),
-            body: JSON.stringify(body),
-        });
-        const data = await res.json();
-        if (!res.ok) {
-            showAlert(data.message || 'Gagal membuat pembayaran.');
-            return;
+        try {
+            const method = document.querySelector('input[name="pay_method"]:checked')?.value || 'qris';
+            const bank = document.querySelector('input[name="va_bank"]:checked')?.value || 'BCA';
+            const body = method === 'va' ? { method: 'va', bank } : { method: 'qris' };
+
+            const res = await fetch(`/api/bookings/${bookingId}/payments`, {
+                method: 'POST',
+                headers: window.RapiinDesktop.headers(),
+                body: JSON.stringify(body),
+            });
+            const data = await res.json();
+            if (!res.ok) {
+                showAlert(data.message || 'Gagal membuat pembayaran.');
+                return;
+            }
+            renderPaymentInstruction(data.payment || data.data || data);
+        } catch {
+            showAlert('Gagal terhubung ke server pembayaran. Coba lagi sebentar.');
+        } finally {
+            isCreatingPayment = false;
+            btn.disabled = false;
+            btn.classList.remove('opacity-70', 'cursor-not-allowed');
+            btn.innerHTML = originalHtml;
         }
-        renderPaymentInstruction(data.payment || data.data || data);
     });
 
     document.getElementById('copy-va-btn').addEventListener('click', () => {

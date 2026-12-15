@@ -798,11 +798,12 @@
 
         async function pollPaymentOnce() {
             if (!currentPayment || isRedirecting) return null;
+            const targetPaymentId = currentPayment.id;
             const headers = getAuthHeaders();
             if (!headers) return null;
 
             try {
-                const res = await fetch(`/api/payments/${currentPayment.id}`, {
+                const res = await fetch(`/api/payments/${targetPaymentId}`, {
                     headers: {
                         'Accept': 'application/json',
                         'Authorization': headers.Authorization,
@@ -817,6 +818,10 @@
 
                 if (!res.ok) return null;
                 const data = await res.json();
+
+                if (data.payment && data.payment.status !== 'paid' && currentPayment && currentPayment.id !== targetPaymentId) {
+                    return null;
+                }
 
                 if (data.booking) {
                     updateOrderSummaryUI(data.booking);
@@ -961,6 +966,13 @@
 
                 if (booking.latest_payment && booking.latest_payment.status === 'pending') {
                     renderPaymentDetails(booking.latest_payment);
+                    await pollPaymentOnce();
+                } else if (booking.latest_payment) {
+                    currentPayment = booking.latest_payment;
+                    const synced = await pollPaymentOnce();
+                    if (!synced || synced.payment?.status !== 'paid') {
+                        await createPayment(selectedMethod, selectedBank);
+                    }
                 } else {
                     await createPayment(selectedMethod, selectedBank);
                 }
