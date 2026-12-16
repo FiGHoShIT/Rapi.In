@@ -76,7 +76,7 @@ class ReviewAndEscrowController extends Controller
         if ($request->hasFile('photo')) {
             $compressed = $this->compressor->compress($request->file('photo'), 1600, 82);
             $photoPath = sprintf('review-photos/%d/customer_%s.jpg', $booking->id, Str::uuid());
-            $this->mediaStore->put($photoPath, $compressed['binary'], 'image/jpeg');
+            $this->mediaStore->put($photoPath, $compressed['binary'], $compressed['mime_type'] ?? 'image/jpeg');
         }
 
         $now = Carbon::now('Asia/Jakarta');

@@ -245,7 +245,7 @@ class BookingProgressController extends Controller
             }
             $compressed = $this->compressor->compress($beforeFile, 1600, 82);
             $path = sprintf('booking-evidences/%d/before_%s.jpg', $booking->id, Str::uuid());
-            $this->mediaStore->put($path, $compressed['binary'], 'image/jpeg');
+            $this->mediaStore->put($path, $compressed['binary'], $compressed['mime_type'] ?? 'image/jpeg');
             $evidence->before_photo_path = $path;
             $evidence->before_uploaded_at = $now;
         }
@@ -261,7 +261,7 @@ class BookingProgressController extends Controller
             }
             $compressed = $this->compressor->compress($afterFile, 1600, 82);
             $path = sprintf('booking-evidences/%d/after_%s.jpg', $booking->id, Str::uuid());
-            $this->mediaStore->put($path, $compressed['binary'], 'image/jpeg');
+            $this->mediaStore->put($path, $compressed['binary'], $compressed['mime_type'] ?? 'image/jpeg');
             $evidence->after_photo_path = $path;
             $evidence->after_uploaded_at = $now;
         }

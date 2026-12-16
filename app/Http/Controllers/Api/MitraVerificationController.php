@@ -52,8 +52,8 @@ class MitraVerificationController extends Controller
         $ktpPath = sprintf('verifications/mitra_%d_ktp_%s.jpg', $user->id, Str::uuid());
         $skckPath = sprintf('verifications/mitra_%d_skck_%s.jpg', $user->id, Str::uuid());
 
-        $mediaStore->put($ktpPath, $ktpCompressed['binary'], 'image/jpeg');
-        $mediaStore->put($skckPath, $skckCompressed['binary'], 'image/jpeg');
+        $mediaStore->put($ktpPath, $ktpCompressed['binary'], $ktpCompressed['mime_type'] ?? 'image/jpeg');
+        $mediaStore->put($skckPath, $skckCompressed['binary'], $skckCompressed['mime_type'] ?? 'image/jpeg');
 
         $existing = $user->mitraVerification;
         if ($existing) {

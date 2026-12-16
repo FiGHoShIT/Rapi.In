@@ -53,7 +53,7 @@ class PersistentMediaStore
             if ($bytes !== null) {
                 return [
                     'bytes' => $bytes,
-                    'mime' => Storage::disk('local')->mimeType($cleanPath) ?: 'image/jpeg',
+                    'mime' => DocumentImageCompressor::detectMimeType($bytes),
                 ];
             }
         }
@@ -68,7 +68,7 @@ class PersistentMediaStore
                 if ($decoded !== false) {
                     return [
                         'bytes' => $decoded,
-                        'mime' => $row->mime_type ?: 'image/jpeg',
+                        'mime' => DocumentImageCompressor::detectMimeType($decoded, $row->mime_type ?: 'image/jpeg'),
                     ];
                 }
             }
@@ -79,7 +79,7 @@ class PersistentMediaStore
             if ($bytes !== null) {
                 return [
                     'bytes' => $bytes,
-                    'mime' => Storage::disk('public')->mimeType($cleanPath) ?: 'image/jpeg',
+                    'mime' => DocumentImageCompressor::detectMimeType($bytes),
                 ];
             }
         }

@@ -48,7 +48,7 @@ class ProfileController extends Controller
 
         $compressed = $this->compressor->compress($request->file('avatar'), 640, 84);
         $newPath = sprintf('avatars/%d_%s.jpg', $user->id, Str::uuid());
-        $this->mediaStore->put($newPath, $compressed['binary'], 'image/jpeg');
+        $this->mediaStore->put($newPath, $compressed['binary'], $compressed['mime_type'] ?? 'image/jpeg');
 
         $oldPath = (string) ($user->avatar ?? '');
         $user->update(['avatar' => $newPath]);
