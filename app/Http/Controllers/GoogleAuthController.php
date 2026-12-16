@@ -6,8 +6,11 @@ use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Str;
 use Laravel\Socialite\Facades\Socialite;
 
@@ -40,9 +43,11 @@ class GoogleAuthController extends Controller
 
         $mode = $request->query('mode') === 'desktop' ? 'desktop' : 'mobile';
         $remember = filter_var($request->query('remember', '1'), FILTER_VALIDATE_BOOLEAN);
+        $source = $request->query('source') === 'apk' ? 'apk' : 'web';
 
         $request->session()->put('google_auth_mode', $mode);
         $request->session()->put('google_auth_remember', $remember);
+        $request->session()->put('google_auth_source', $source);
 
         $clientId = trim((string) config('services.google.client_id', ''));
         $clientSecret = trim((string) config('services.google.client_secret', ''));
@@ -67,6 +72,7 @@ class GoogleAuthController extends Controller
     {
         $mode = $request->session()->pull('google_auth_mode', 'mobile');
         $remember = (bool) $request->session()->pull('google_auth_remember', true);
+        $source = $request->session()->pull('google_auth_source', 'web');
         $loginPath = $mode === 'desktop' ? '/desktop/login' : '/login';
         config(['services.google.redirect' => $request->getSchemeAndHttpHost().'/auth/google/callback']);
 
@@ -159,6 +165,32 @@ class GoogleAuthController extends Controller
             $userPayload['is_online'] = (bool) $user->is_online;
         }
 
+        if ($source === 'apk') {
+            $handoffCode = Str::random(40);
+            $encrypted = Crypt::encryptString(json_encode([
+                'token' => $token,
+                'user' => $userPayload,
+                'remember' => true,
+                'mode' => 'mobile',
+                'verificationStatus' => $verificationStatus,
+            ], JSON_THROW_ON_ERROR));
+
+            $store = Schema::hasTable('cache') ? Cache::store('database') : Cache::store();
+            $store->put('google_apk_handoff_'.$handoffCode, $encrypted, now()->addMinutes(3));
+
+            return response()
+                ->view('auth.google-callback', [
+                    'token' => null,
+                    'user' => $userPayload,
+                    'remember' => true,
+                    'mode' => 'mobile',
+                    'verificationStatus' => $verificationStatus,
+                    'apkDeepLink' => 'com.rapiin.app://auth-callback?code='.urlencode($handoffCode),
+                ])
+                ->header('Cache-Control', 'no-store, no-cache, must-revalidate, private')
+                ->header('Pragma', 'no-cache');
+        }
+
         return response()
             ->view('auth.google-callback', [
                 'token' => $token,
@@ -166,6 +198,42 @@ class GoogleAuthController extends Controller
                 'remember' => $remember,
                 'mode' => $mode,
                 'verificationStatus' => $verificationStatus,
+                'apkDeepLink' => null,
+            ])
+            ->header('Cache-Control', 'no-store, no-cache, must-revalidate, private')
+            ->header('Pragma', 'no-cache');
+    }
+
+    /**
+     * Redeem a single-use encrypted OAuth handoff code inside the Android APK WebView.
+     */
+    public function apkHandoff(Request $request): Response|RedirectResponse
+    {
+        $code = trim((string) $request->query('code', ''));
+        if ($code === '' || strlen($code) > 80) {
+            return redirect('/login?google_error='.urlencode('Sesi login Google aplikasi tidak valid atau sudah kedaluwarsa.'));
+        }
+
+        $store = Schema::hasTable('cache') ? Cache::store('database') : Cache::store();
+        $encrypted = $store->pull('google_apk_handoff_'.$code);
+        if (! is_string($encrypted) || $encrypted === '') {
+            return redirect('/login?google_error='.urlencode('Sesi login Google aplikasi sudah digunakan atau kedaluwarsa. Silakan coba lagi.'));
+        }
+
+        try {
+            $data = json_decode(Crypt::decryptString($encrypted), true, 512, JSON_THROW_ON_ERROR);
+        } catch (\Throwable) {
+            return redirect('/login?google_error='.urlencode('Gagal memproses sesi login Google aplikasi.'));
+        }
+
+        return response()
+            ->view('auth.google-callback', [
+                'token' => $data['token'] ?? null,
+                'user' => $data['user'] ?? null,
+                'remember' => (bool) ($data['remember'] ?? true),
+                'mode' => 'mobile',
+                'verificationStatus' => $data['verificationStatus'] ?? null,
+                'apkDeepLink' => null,
             ])
             ->header('Cache-Control', 'no-store, no-cache, must-revalidate, private')
             ->header('Pragma', 'no-cache');

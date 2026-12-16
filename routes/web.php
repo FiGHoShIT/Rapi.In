@@ -113,6 +113,7 @@ Route::middleware('device.detect')->group(function () {
 // Google OAuth Routes (Laravel Socialite — untouched by device.detect)
 Route::get('/auth/google/redirect', [GoogleAuthController::class, 'redirect'])->name('auth.google.redirect');
 Route::get('/auth/google/callback', [GoogleAuthController::class, 'callback'])->name('auth.google.callback');
+Route::get('/auth/google/apk-handoff', [GoogleAuthController::class, 'apkHandoff'])->name('auth.google.apk-handoff');
 
 // Signed Private Media Routes (KYC KTP/SKCK & Before-After Evidence — SEC-05)
 Route::get('/media/verifications/{verification}/{type}', [PrivateMediaController::class, 'verification'])

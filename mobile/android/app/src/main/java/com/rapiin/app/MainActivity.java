@@ -79,8 +79,48 @@ public class MainActivity extends BridgeActivity {
         installCustomWebViewClient(bridge, webView);
         installBackNavigationHandler(webView);
 
+        // Jika aplikasi dibuka kembali dari deep-link OAuth Google (com.rapiin.app://auth-callback?code=...)
+        if (handleAuthDeepLinkIntent(getIntent())) {
+            return;
+        }
+
         // Muat ulang layar lokal index.html setelah RapiInNative siap agar probe berjalan segera
         webView.loadUrl(getLocalAssetUrl("index.html"));
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        handleAuthDeepLinkIntent(intent);
+    }
+
+    private boolean handleAuthDeepLinkIntent(Intent intent) {
+        if (intent == null || intent.getData() == null) {
+            return false;
+        }
+        Uri data = intent.getData();
+        if (!"com.rapiin.app".equalsIgnoreCase(data.getScheme()) || !"auth-callback".equalsIgnoreCase(data.getHost())) {
+            return false;
+        }
+        String code = data.getQueryParameter("code");
+        if (code == null || code.trim().isEmpty()) {
+            return false;
+        }
+        String encodedCode = code.trim();
+        try {
+            encodedCode = URLEncoder.encode(code.trim(), StandardCharsets.UTF_8.name());
+        } catch (Exception ignored) {
+            // fallback to raw code
+        }
+        String handoffUrl = getActiveServerUrl() + "/auth/google/apk-handoff?code=" + encodedCode;
+        runOnUiThread(() -> {
+            WebView wv = getBridge() != null ? getBridge().getWebView() : null;
+            if (wv != null) {
+                wv.loadUrl(handoffUrl);
+            }
+        });
+        return true;
     }
 
     @Override
@@ -184,9 +224,17 @@ public class MainActivity extends BridgeActivity {
                     return true;
                 }
 
-                // Izinkan navigasi dalam WebView untuk host server aktif
+                // Izinkan navigasi dalam WebView untuk host server aktif (kecuali Google OAuth yang harus dibuka di browser sistem)
                 String activeHost = extractHost(getActiveServerUrl());
                 if (!host.isEmpty() && host.equalsIgnoreCase(activeHost)) {
+                    String path = uri.getPath() != null ? uri.getPath() : "";
+                    if (path.startsWith("/auth/google/redirect")) {
+                        Uri externalOauthUri = uri.buildUpon()
+                            .appendQueryParameter("source", "apk")
+                            .build();
+                        openExternalUri(externalOauthUri);
+                        return true;
+                    }
                     return false;
                 }
 

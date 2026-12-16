@@ -35,11 +35,25 @@
     <div class="card">
         <img src="/images/logo-rapiin.png" alt="Rapi.in" />
         <h1>Berhasil Masuk via Google</h1>
-        <p>Menyiapkan akun Rapi.in Anda...</p>
+        @if (!empty($apkDeepLink))
+            <p style="margin-bottom: 16px;">Mengembalikan Anda ke aplikasi Rapi.in...</p>
+            <a href="{{ $apkDeepLink }}" id="open-apk-btn"
+               style="display:inline-block;padding:10px 18px;border-radius:999px;background:#0077CC;color:#FFFFFF;font-weight:700;font-size:13px;text-decoration:none;">
+                Buka Aplikasi Rapi.in
+            </a>
+        @else
+            <p>Menyiapkan akun Rapi.in Anda...</p>
+        @endif
     </div>
 
     <script>
         (function () {
+            const apkDeepLink = @json($apkDeepLink ?? null);
+            if (apkDeepLink) {
+                window.location.replace(apkDeepLink);
+                return;
+            }
+
             const token = @json($token);
             const user = @json($user);
             const remember = @json($remember);
