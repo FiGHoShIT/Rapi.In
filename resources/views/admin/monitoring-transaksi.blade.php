@@ -16,7 +16,7 @@
                 </div>
                 <h1 class="text-[24px] font-bold text-[#0B3154]">Monitoring Transaksi &amp; Status Pesanan</h1>
                 <p class="text-[14px] text-[#64748B]">
-                    Pantau seluruh pesanan aktif, status pembayaran QRIS/VA, dan alur mitra secara real-time
+                    Pantau seluruh pesanan aktif, status pembayaran QRIS/VA, dan alur Clean Hero secara real-time
                 </p>
             </div>
 
@@ -123,7 +123,7 @@
                     id="orderStatusFilter">
                     <option value="">Semua Status Pesanan</option>
                     <option value="menunggu_pembayaran">Menunggu Pembayaran</option>
-                    <option value="mencari_mitra">Mencari Mitra</option>
+                    <option value="mencari_mitra">Mencari Clean Hero</option>
                     <option value="diterima">Diterima</option>
                     <option value="dalam_perjalanan">Dalam Perjalanan</option>
                     <option value="dikerjakan">Dikerjakan</option>
@@ -137,7 +137,7 @@
                     <option value="">Semua Status Escrow</option>
                     <option value="disputed">Sengketa / Mediasi</option>
                     <option value="held">Saldo Ditahan</option>
-                    <option value="released">Saldo Cair ke Mitra</option>
+                    <option value="released">Saldo Cair ke Clean Hero</option>
                     <option value="refunded">Refund / Batal</option>
                 </select>
 
@@ -173,7 +173,7 @@
                     <thead>
                         <tr class="bg-[#F8FAFC] border-b border-[#E2E8F0] text-[#64748B] text-[11px] font-semibold uppercase tracking-wider">
                             <th class="px-6 py-3">Kode Booking</th>
-                            <th class="px-6 py-3">Pelanggan &amp; Mitra</th>
+                            <th class="px-6 py-3">Pelanggan &amp; Clean Hero</th>
                             <th class="px-6 py-3">Layanan &amp; Jadwal</th>
                             <th class="px-6 py-3">Status Pesanan</th>
                             <th class="px-6 py-3">Pembayaran</th>
@@ -207,7 +207,7 @@
 
             const ORDER_BADGES = {
                 menunggu_pembayaran: { label: 'Menunggu Pembayaran', cls: 'bg-[#FEF3C7] text-[#B45309]' },
-                mencari_mitra: { label: 'Mencari Mitra', cls: 'bg-[#F0F9FF] text-[#0077CC]' },
+                mencari_mitra: { label: 'Mencari Clean Hero', cls: 'bg-[#F0F9FF] text-[#0077CC]' },
                 diterima: { label: 'Diterima', cls: 'bg-[#F0F9FF] text-[#0077CC]' },
                 dalam_perjalanan: { label: 'Dalam Perjalanan', cls: 'bg-[#F0F9FF] text-[#0077CC]' },
                 dikerjakan: { label: 'Dikerjakan', cls: 'bg-[#FEF3C7] text-[#B45309]' },
@@ -303,7 +303,7 @@
                     tr.querySelector('.js-code').textContent = tx.booking_code;
                     tr.querySelector('.js-inv').textContent = tx.invoice_number || '';
                     tr.querySelector('.js-customer').textContent = tx.customer?.name || '-';
-                    tr.querySelector('.js-mitra').textContent = `Mitra: ${tx.mitra?.name || 'Belum Ditugaskan'}`;
+                    tr.querySelector('.js-mitra').textContent = `Clean Hero: ${tx.mitra?.name || 'Belum Ditugaskan'}`;
                     tr.querySelector('.js-service').textContent = tx.service_summary || '-';
                     tr.querySelector('.js-schedule').textContent = `${tx.scheduled_date} • ${tx.scheduled_time} WIB`;
                     tr.querySelector('.js-channel').textContent = tx.payment_channel || '-';

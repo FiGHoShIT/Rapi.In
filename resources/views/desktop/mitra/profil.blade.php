@@ -1,17 +1,17 @@
 @extends('layouts.desktop', ['navMode' => 'mitra'])
 
-@section('title', 'Profil Mitra — Rapi.in Desktop')
+@section('title', 'Profil Clean Hero — Rapi.in Desktop')
 
 @section('content')
 <div class="max-w-5xl mx-auto px-6 lg:px-10 py-10 space-y-8">
     <div class="flex flex-wrap items-center justify-between gap-4">
         <div>
-            <p class="text-xs font-bold uppercase tracking-wider text-[#0077CC] mb-1">Akun Mitra Cleaner</p>
-            <h1 class="text-2xl lg:text-3xl font-extrabold text-[#0B3154] tracking-tight">Profil Mitra</h1>
+            <p class="text-xs font-bold uppercase tracking-wider text-[#0077CC] mb-1">Akun Clean Hero</p>
+            <h1 class="text-2xl lg:text-3xl font-extrabold text-[#0B3154] tracking-tight">Profil Clean Hero</h1>
         </div>
         <span class="px-3.5 py-1.5 rounded-full bg-[#ECFDF3] text-[#2E9E5B] text-xs font-bold inline-flex items-center gap-1.5">
             <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">verified_user</span>
-            <span>Mitra Terverifikasi KTP &amp; SKCK</span>
+            <span>Clean Hero Terverifikasi KTP &amp; SKCK</span>
         </span>
     </div>
 
@@ -23,7 +23,7 @@
             <div class="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-[#E2E8F0]">
                 <div class="flex items-center gap-3.5 min-w-0">
                     <label for="avatar-file-input" class="relative w-16 h-16 rounded-full bg-[#F0F9FF] border-2 border-[#BAE6FD] text-[#0077CC] flex items-center justify-center font-bold text-lg shrink-0 cursor-pointer" title="Ubah foto profil">
-                        <img id="avatar-preview-img" src="" alt="Foto Profil Mitra" class="hidden w-full h-full object-cover rounded-full"/>
+                        <img id="avatar-preview-img" src="" alt="Foto Profil Clean Hero" class="hidden w-full h-full object-cover rounded-full"/>
                         <span id="avatar-initials">MT</span>
                         <span class="absolute -bottom-0.5 -right-0.5 w-6 h-6 rounded-full bg-[#0077CC] text-white border-2 border-white flex items-center justify-center shadow-sm">
                             <span class="material-symbols-outlined text-[13px]">photo_camera</span>
@@ -106,7 +106,7 @@
                     <span class="material-symbols-outlined text-[#64748B] text-[18px]">chevron_right</span>
                 </a>
                 <a href="/desktop/mitra/pendapatan" class="flex items-center justify-between p-3.5 rounded-xl hover:bg-[#F8FAFC] text-sm font-semibold text-[#0B3154]">
-                    <span>Rincian Pendapatan Mitra</span>
+                    <span>Rincian Pendapatan Clean Hero</span>
                     <span class="material-symbols-outlined text-[#64748B] text-[18px]">chevron_right</span>
                 </a>
             </div>
@@ -175,7 +175,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     function renderUser(u) {
         if (!u) return;
-        document.getElementById('display-name').textContent = u.name || 'Mitra';
+        document.getElementById('display-name').textContent = u.name || 'Clean Hero';
         document.getElementById('display-phone').textContent = u.phone || '-';
         document.getElementById('display-email').textContent = u.email || '-';
         document.getElementById('namaLengkap').value = u.name || '';
@@ -266,7 +266,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             document.getElementById('stat-held-earnings').textContent = 'Ditahan Admin: ' + window.RapiinDesktop.formatRupiah(heldTotal);
             if (prof.reputation) {
                 document.getElementById('d-mitra-rep-score').textContent = prof.reputation.avg_rating ? `${Number(prof.reputation.avg_rating).toFixed(1)} ★` : 'Baru';
-                document.getElementById('d-mitra-rep-sub').textContent = `${prof.reputation.reviews_count || 0} ulasan · ${prof.reputation.reputation_label || 'Mitra Terverifikasi'}`;
+                document.getElementById('d-mitra-rep-sub').textContent = `${prof.reputation.reviews_count || 0} ulasan · ${prof.reputation.reputation_label || 'Clean Hero Terverifikasi'}`;
             }
         }
     } catch {}

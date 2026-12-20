@@ -200,7 +200,7 @@
                         100% cairan pembersih ramah lingkungan
                     </p>
                     <p class="text-xs leading-4 font-normal text-ink-secondary">
-                        Mitra terverifikasi dan bebas bahan kimia keras
+                        Clean Hero terverifikasi dan bebas bahan kimia keras
                     </p>
                 </div>
             </section>
@@ -213,7 +213,7 @@
                         <span class="material-symbols-outlined text-[20px]">stars</span>
                     </div>
                     <div class="min-w-0">
-                        <p class="text-sm font-semibold text-ink truncate">Cari &amp; Filter Mitra Terbaik</p>
+                        <p class="text-sm font-semibold text-ink truncate">Cari &amp; Filter Clean Hero Terbaik</p>
                         <p class="text-xs text-ink-secondary truncate">Filter rating bintang 4+, lihat ulasan &amp; foto pelanggan</p>
                     </div>
                 </div>
@@ -246,7 +246,7 @@
                 </div>
                 <div class="flex items-center gap-2">
                     <span class="material-symbols-outlined text-[16px] text-ink-muted shrink-0">assignment_turned_in</span>
-                    <span class="text-xs leading-4 font-normal">Mitra lolos SKCK</span>
+                    <span class="text-xs leading-4 font-normal">Clean Hero lolos SKCK</span>
                 </div>
             </section>
         </div>
@@ -302,7 +302,7 @@
             <a class="h-12 flex flex-col items-center justify-center gap-0.5 rounded-[10px] text-ink-muted hover:text-ink transition-colors duration-150 ease-rapi"
                 data-path="mitra" href="{{ route('customer.mitra.index') }}">
                 <span class="material-symbols-outlined text-[20px]">stars</span>
-                <span class="text-[11px] leading-4 whitespace-nowrap">Mitra</span>
+                <span class="text-[11px] leading-4 whitespace-nowrap">Clean Hero</span>
             </a>
             <a class="h-12 flex flex-col items-center justify-center gap-0.5 rounded-[10px] text-ink-muted hover:text-ink transition-colors duration-150 ease-rapi"
                 data-path="kalkulator" href="{{ route('customer.kalkulator') }}">
@@ -337,7 +337,7 @@
             function formatRoleLabel(role) {
                 const map = {
                     customer: 'Pelanggan',
-                    mitra: 'Mitra',
+                    mitra: 'Clean Hero',
                     admin: 'Admin',
                 };
                 const key = String(role || 'customer').toLowerCase();
@@ -450,7 +450,7 @@
                     popular: false,
                     specs: [
                         { icon: 'check_circle', label: 'Alat & sabun lengkap' },
-                        { icon: 'person', label: '1 mitra terverifikasi' },
+                        { icon: 'person', label: '1 Clean Hero terverifikasi' },
                     ],
                     ctaClass: primaryCtaClass,
                 };

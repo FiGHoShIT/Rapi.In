@@ -1,6 +1,6 @@
 @extends('layouts.admin', ['activeNav' => 'verifikasi-mitra'])
 
-@section('title', 'Verifikasi Pendaftaran Mitra - Rapi.in Admin')
+@section('title', 'Verifikasi Pendaftaran Clean Hero - Rapi.in Admin')
 
 @section('content')
     <div class="flex flex-col w-full gap-6">
@@ -9,13 +9,13 @@
             <div class="flex flex-col gap-1">
                 <div class="flex items-center gap-2">
                     <span class="px-2.5 py-0.5 rounded-full bg-[#F0F9FF] text-[#0077CC] border border-[#0077CC]/15 text-[11px] font-semibold uppercase tracking-wider">
-                        Operasional Mitra
+                        Operasional Clean Hero
                     </span>
                     <span class="text-[12px] text-[#64748B]">Antrean Verifikasi</span>
                 </div>
-                <h1 class="text-[24px] font-bold text-[#0B3154]">Verifikasi Pendaftaran Mitra</h1>
+                <h1 class="text-[24px] font-bold text-[#0B3154]">Verifikasi Pendaftaran Clean Hero</h1>
                 <p class="text-[14px] text-[#64748B]">
-                    Periksa berkas KTP dan SKCK calon mitra sebelum mengaktifkan akun untuk menerima pesanan
+                    Periksa berkas KTP dan SKCK calon Clean Hero sebelum mengaktifkan akun untuk menerima pesanan
                 </p>
             </div>
 
@@ -80,7 +80,7 @@
         <div class="bg-[#FFFFFF] border border-[#E2E8F0] rounded-xl overflow-hidden">
             <div class="px-6 py-4 bg-[#F8FAFC] border-b border-[#E2E8F0] flex items-center justify-between">
                 <div class="flex items-center gap-2.5">
-                    <span class="text-[16px] font-semibold text-[#0B3154]">Daftar Calon Mitra</span>
+                    <span class="text-[16px] font-semibold text-[#0B3154]">Daftar Calon Clean Hero</span>
                     <span class="px-2.5 py-0.5 rounded-full bg-[#FFFFFF] border border-[#E2E8F0] text-[#64748B] text-[12px] font-medium"
                         id="tableCountBadge">0 Pendaftar</span>
                 </div>
@@ -91,7 +91,7 @@
                 <table class="w-full text-left border-collapse">
                     <thead>
                         <tr class="bg-[#F8FAFC] border-b border-[#E2E8F0] text-[#64748B] text-[11px] font-semibold uppercase tracking-wider">
-                            <th class="px-6 py-3">Calon Mitra</th>
+                            <th class="px-6 py-3">Calon Clean Hero</th>
                             <th class="px-6 py-3">Berkas</th>
                             <th class="px-6 py-3">Tanggal Unggah</th>
                             <th class="px-6 py-3">Status</th>
@@ -116,7 +116,7 @@
         <div class="bg-[#FFFFFF] border border-[#E2E8F0] rounded-xl w-full max-w-2xl overflow-hidden flex flex-col">
             <div class="px-6 py-4 border-b border-[#E2E8F0] flex items-center justify-between">
                 <div class="flex flex-col gap-0.5">
-                    <h2 class="text-[17px] font-semibold text-[#0B3154]" id="modalCandidateName">Pratinjau Berkas Calon Mitra</h2>
+                    <h2 class="text-[17px] font-semibold text-[#0B3154]" id="modalCandidateName">Pratinjau Berkas Calon Clean Hero</h2>
                     <span class="text-[13px] text-[#64748B]" id="modalCandidateMeta">-</span>
                 </div>
                 <button
@@ -131,13 +131,13 @@
                     <div class="flex flex-col gap-2">
                         <span class="text-[13px] font-semibold text-[#0B3154]">Foto KTP</span>
                         <div class="rounded-xl overflow-hidden bg-[#F8FAFC] border border-[#E2E8F0] aspect-[16/10] relative flex items-center justify-center">
-                            <img alt="Foto KTP Calon Mitra" class="w-full h-full object-cover" id="modalKtpImg" src="" />
+                            <img alt="Foto KTP Calon Clean Hero" class="w-full h-full object-cover" id="modalKtpImg" src="" />
                         </div>
                     </div>
                     <div class="flex flex-col gap-2">
                         <span class="text-[13px] font-semibold text-[#0B3154]">Foto SKCK</span>
                         <div class="rounded-xl overflow-hidden bg-[#F8FAFC] border border-[#E2E8F0] aspect-[16/10] relative flex items-center justify-center">
-                            <img alt="Foto SKCK Calon Mitra" class="w-full h-full object-cover" id="modalSkckImg" src="" />
+                            <img alt="Foto SKCK Calon Clean Hero" class="w-full h-full object-cover" id="modalSkckImg" src="" />
                         </div>
                     </div>
                 </div>
@@ -213,7 +213,7 @@
                 document.getElementById('tableCountBadge').textContent = `${mitras.length} Pendaftar`;
 
                 if (!mitras.length) {
-                    tbody.innerHTML = '<tr><td colspan="5" class="px-6 py-10 text-center text-[13px] text-[#64748B]">Tidak ada calon mitra pada filter ini.</td></tr>';
+                    tbody.innerHTML = '<tr><td colspan="5" class="px-6 py-10 text-center text-[13px] text-[#64748B]">Tidak ada calon Clean Hero pada filter ini.</td></tr>';
                     return;
                 }
 
@@ -320,7 +320,7 @@
                     }
 
                     closeModal();
-                    showAlert(data.message || 'Status verifikasi mitra diperbarui.');
+                    showAlert(data.message || 'Status verifikasi Clean Hero diperbarui.');
                     await loadMitras();
                 } catch (e) {
                     showAlert('Gagal menghubungi server.', true);

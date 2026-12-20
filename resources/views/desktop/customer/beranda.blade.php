@@ -15,7 +15,7 @@
                 Rumah &amp; Kos Bersih Maksimal Tanpa Residu Kimia Berbahaya.
             </h1>
             <p class="text-sm lg:text-base text-[#64748B] leading-relaxed max-w-2xl">
-                Pilih paket pembersihan sesuai kebutuhan ruangan Anda, hitung estimasi biaya secara transparan, dan biarkan mitra terverifikasi Rapi.in bekerja dengan standar tinggi.
+                Pilih paket pembersihan sesuai kebutuhan ruangan Anda, hitung estimasi biaya secara transparan, dan biarkan Clean Hero terverifikasi Rapi.in bekerja dengan standar tinggi.
             </p>
             <div class="flex flex-wrap items-center gap-3 pt-2">
                 <a href="/desktop/customer/kalkulator"
@@ -26,7 +26,7 @@
                 <a href="/desktop/customer/mitra"
                    class="px-5 py-3 rounded-xl border border-[#BAE6FD] bg-[#F0F9FF] hover:bg-[#E0F2FE] text-[#0077CC] font-semibold text-sm inline-flex items-center gap-2 transition-colors">
                     <span class="material-symbols-outlined text-[18px]">stars</span>
-                    <span>Cari &amp; Filter Mitra</span>
+                    <span>Cari &amp; Filter Clean Hero</span>
                 </a>
                 <a href="/desktop/customer/pesan"
                    class="px-5 py-3 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] hover:bg-white text-[#0B3154] font-semibold text-sm inline-flex items-center gap-2 transition-colors">
@@ -39,7 +39,7 @@
         <div class="lg:col-span-5 grid grid-cols-2 gap-4">
             <div class="p-5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] space-y-2">
                 <span class="material-symbols-outlined text-[#0077CC] text-[28px]">verified_user</span>
-                <h3 class="font-bold text-sm text-[#0B3154]">Mitra Terverifikasi</h3>
+                <h3 class="font-bold text-sm text-[#0B3154]">Clean Hero Terverifikasi</h3>
                 <p class="text-xs text-[#64748B]">Seleksi KTP, SKCK, dan pelatihan standar kebersihan.</p>
             </div>
             <div class="p-5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] space-y-2">

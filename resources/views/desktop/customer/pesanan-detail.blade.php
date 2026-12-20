@@ -78,7 +78,7 @@
 
                 <form id="desktop-confirm-form" class="space-y-4">
                     <div>
-                        <label class="block text-xs font-bold uppercase tracking-wider text-[#64748B] mb-2">Rating Kualitas Layanan Mitra *</label>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-[#64748B] mb-2">Rating Kualitas Layanan Clean Hero *</label>
                         <div id="desktop-stars-wrap" class="flex items-center gap-2">
                             @for($s = 1; $s <= 5; $s++)
                             <button type="button" data-star="{{ $s }}" class="d-star-btn w-10 h-10 rounded-xl border border-[#FDE68A] bg-[#FFFBEB] text-[#F59E0B] flex items-center justify-center transition-colors">
@@ -89,7 +89,7 @@
                         </div>
                     </div>
                     <div>
-                        <label for="desktop-review-comment" class="block text-xs font-bold uppercase tracking-wider text-[#64748B] mb-1.5">Ulasan untuk Mitra (Opsional)</label>
+                        <label for="desktop-review-comment" class="block text-xs font-bold uppercase tracking-wider text-[#64748B] mb-1.5">Ulasan untuk Clean Hero (Opsional)</label>
                         <textarea id="desktop-review-comment" rows="3" placeholder="Bagikan pengalaman Anda mengenai hasil pembersihan Mitra..."
                                   class="w-full px-4 py-2.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] focus:bg-white focus:border-[#0077CC] text-sm text-[#0B3154]"></textarea>
                     </div>
@@ -100,7 +100,7 @@
                     </div>
                     <button type="submit" id="desktop-btn-confirm" class="w-full py-3 px-5 rounded-xl bg-[#2E9E5B] hover:bg-[#248049] text-white text-sm font-bold flex items-center justify-center gap-2 transition-colors disabled:opacity-60">
                         <span class="material-symbols-outlined text-[18px]">check_circle</span>
-                        <span>Konfirmasi Selesai &amp; Teruskan Saldo ke Mitra</span>
+                        <span>Konfirmasi Selesai &amp; Teruskan Saldo ke Clean Hero</span>
                     </button>
                 </form>
 
@@ -110,7 +110,7 @@
                         <span>Tidak Puas? Ajukan Kendala &amp; Tahan Saldo</span>
                     </button>
                     <form id="desktop-dispute-form" class="hidden space-y-3 p-4 rounded-xl bg-[#FFF7ED] border border-[#FED7AA]">
-                        <p class="text-xs text-[#9A3412]">Saldo Mitra akan <strong>ditahan di Admin</strong> sampai masalah selesai dimediasi via WhatsApp Admin.</p>
+                        <p class="text-xs text-[#9A3412]">Saldo Clean Hero akan <strong>ditahan di Admin</strong> sampai masalah selesai dimediasi via WhatsApp Admin.</p>
                         <textarea id="desktop-dispute-reason" rows="3" placeholder="Jelaskan bagian yang kurang sesuai atau kendala Anda (minimal 10 karakter)..."
                                   class="w-full px-3.5 py-2.5 rounded-xl border border-[#FDBA74] bg-white text-sm text-[#0B3154]"></textarea>
                         <button type="submit" id="desktop-btn-dispute" class="w-full py-2.5 px-4 rounded-xl bg-[#DC2626] hover:bg-[#B91C1C] text-white text-xs font-bold flex items-center justify-center gap-1.5 disabled:opacity-60">
@@ -127,7 +127,7 @@
                     <span class="material-symbols-outlined text-[#DC2626] text-[24px]">gavel</span>
                     <div>
                         <h2 class="text-base font-bold text-[#991B1B]">Saldo Ditahan — Dalam Mediasi Admin</h2>
-                        <p class="text-xs text-[#7F1D1D] mt-1">Saldo tidak akan diteruskan ke Mitra sebelum Admin menyelesaikan mediasi bersama Anda dan Mitra melalui WhatsApp.</p>
+                        <p class="text-xs text-[#7F1D1D] mt-1">Saldo tidak akan diteruskan ke Clean Hero sebelum Admin menyelesaikan mediasi bersama Anda dan Clean Hero melalui WhatsApp.</p>
                     </div>
                 </div>
                 <div class="bg-white border border-[#FECACA] rounded-xl p-4 text-xs text-[#0B3154]">
@@ -144,7 +144,7 @@
             <!-- Submitted Review -->
             <div id="desktop-submitted-review" class="hidden bg-white border border-[#E2E8F0] rounded-2xl p-6 space-y-3">
                 <div class="flex items-center justify-between">
-                    <h2 class="text-base font-bold text-[#0B3154]">Ulasan Anda untuk Mitra</h2>
+                    <h2 class="text-base font-bold text-[#0B3154]">Ulasan Anda untuk Clean Hero</h2>
                     <span id="desktop-submitted-stars" class="px-3 py-1 rounded-full bg-[#FFFBEB] text-[#B45309] text-xs font-bold">★ 5 / 5</span>
                 </div>
                 <p id="desktop-submitted-comment" class="text-sm text-[#475569]"></p>
@@ -161,13 +161,13 @@
         <!-- Right Mitra & Payment Info -->
         <aside class="lg:col-span-5 space-y-6">
             <div class="bg-white border border-[#E2E8F0] rounded-2xl p-6 space-y-4">
-                <h2 class="text-base font-bold text-[#0B3154]">Informasi Mitra</h2>
+                <h2 class="text-base font-bold text-[#0B3154]">Informasi Clean Hero</h2>
                 <div class="flex items-center gap-3.5">
                     <div class="w-12 h-12 rounded-full bg-[#F0F9FF] text-[#0077CC] flex items-center justify-center font-bold text-base">M</div>
                     <div class="min-w-0">
-                        <p class="text-sm font-bold text-[#0B3154]" id="mitra-name">Menunggu Mitra</p>
+                        <p class="text-sm font-bold text-[#0B3154]" id="mitra-name">Menunggu Clean Hero</p>
                         <p class="text-xs text-[#64748B]" id="mitra-phone">Sistem sedang memproses penugasan</p>
-                        <a id="desktop-mitra-profile-link" href="#" class="hidden text-xs font-semibold text-[#0077CC] hover:underline mt-1 inline-block">Lihat Profil &amp; Ulasan Mitra →</a>
+                        <a id="desktop-mitra-profile-link" href="#" class="hidden text-xs font-semibold text-[#0077CC] hover:underline mt-1 inline-block">Lihat Profil &amp; Ulasan Clean Hero →</a>
                     </div>
                 </div>
             </div>
@@ -200,8 +200,8 @@ document.addEventListener('DOMContentLoaded', () => {
     let isEditingForm = false;
 
     const stepsOrder = [
-        { key: 'diterima', label: 'Pesanan Diterima Mitra' },
-        { key: 'dalam_perjalanan', label: 'Mitra Dalam Perjalanan' },
+        { key: 'diterima', label: 'Pesanan Diterima Clean Hero' },
+        { key: 'dalam_perjalanan', label: 'Clean Hero Dalam Perjalanan' },
         { key: 'dikerjakan', label: 'Sedang Dikerjakan' },
         { key: 'menunggu_konfirmasi', label: 'Menunggu Konfirmasi Pelanggan (Saldo di Admin)' },
         { key: 'selesai', label: 'Pekerjaan Selesai & Saldo Diteruskan' },
@@ -335,7 +335,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const rep = json.mitra_reputation;
             document.getElementById('mitra-phone').textContent = rep && rep.avg_rating
                 ? `Rating ${Number(rep.avg_rating).toFixed(1)}★ (${rep.reviews_count} ulasan) · ${b.mitra.phone || 'Terverifikasi'}`
-                : (b.mitra.phone || 'Mitra Terverifikasi KTP');
+                : (b.mitra.phone || 'Clean Hero Terverifikasi KTP');
             const pLink = document.getElementById('desktop-mitra-profile-link');
             pLink.href = `/desktop/customer/mitra/${b.mitra.id}`;
             pLink.classList.remove('hidden');
@@ -383,7 +383,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         if (ev?.work_notes) {
             const n = document.getElementById('work-notes-text');
-            n.textContent = 'Catatan Mitra: ' + ev.work_notes;
+            n.textContent = 'Catatan Clean Hero: ' + ev.work_notes;
             n.classList.remove('hidden');
         }
 
@@ -441,7 +441,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const actionsEl = document.getElementById('detail-actions');
         if (b.status === 'selesai') {
-            actionsEl.innerHTML = `<a href="/desktop/customer/pesan?reorder_from=${b.id}" class="block w-full py-3 rounded-xl bg-[#0077CC] hover:bg-[#0062A8] text-white text-xs font-bold text-center">Pesan Ulang Mitra Ini</a>`;
+            actionsEl.innerHTML = `<a href="/desktop/customer/pesan?reorder_from=${b.id}" class="block w-full py-3 rounded-xl bg-[#0077CC] hover:bg-[#0062A8] text-white text-xs font-bold text-center">Pesan Ulang Clean Hero Ini</a>`;
         } else if (b.status === 'menunggu_pembayaran') {
             actionsEl.innerHTML = `<a href="/desktop/customer/pembayaran/${b.id}" class="block w-full py-3 rounded-xl bg-[#0077CC] hover:bg-[#0062A8] text-white text-xs font-bold text-center">Lanjutkan Pembayaran</a>`;
         } else {

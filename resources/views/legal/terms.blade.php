@@ -36,12 +36,12 @@
 
             <section class="space-y-2 text-sm text-[#334155] leading-relaxed">
                 <h2 class="text-base font-bold text-[#0B3154]">1. Ruang Lingkup Layanan</h2>
-                <p>Rapi.in menyediakan platform pemesanan layanan kebersihan rumah, kos, dan apartemen berbasis cairan pembersih ramah lingkungan (<i>eco-friendly</i>) yang menghubungkan Pelanggan dengan Mitra Cleaner terverifikasi.</p>
+                <p>Rapi.in menyediakan platform pemesanan layanan kebersihan rumah, kos, dan apartemen berbasis cairan pembersih ramah lingkungan (<i>eco-friendly</i>) yang menghubungkan Pelanggan dengan Clean Hero terverifikasi.</p>
             </section>
 
             <section class="space-y-2 text-sm text-[#334155] leading-relaxed">
                 <h2 class="text-base font-bold text-[#0B3154]">2. Pendaftaran &amp; Keamanan Akun</h2>
-                <p>Pengguna wajib memberikan data identitas yang benar (nama lengkap, email, dan/atau nomor WhatsApp aktif). Mitra Cleaner wajib melengkapi dokumen verifikasi KTP dan SKCK yang disetujui Admin sebelum menerima pesanan.</p>
+                <p>Pengguna wajib memberikan data identitas yang benar (nama lengkap, email, dan/atau nomor WhatsApp aktif). Clean Hero wajib melengkapi dokumen verifikasi KTP dan SKCK yang disetujui Admin sebelum menerima pesanan.</p>
             </section>
 
             <section class="space-y-2 text-sm text-[#334155] leading-relaxed">
@@ -51,7 +51,7 @@
 
             <section class="space-y-2 text-sm text-[#334155] leading-relaxed">
                 <h2 class="text-base font-bold text-[#0B3154]">4. Dokumentasi Bukti Foto &amp; Garansi Bersih Ulang</h2>
-                <p>Mitra wajib mengunggah foto kondisi ruangan sebelum (<i>Before</i>) dan sesudah (<i>After</i>) pembersihan sebagai bukti transparansi kualitas. Keluhan kualitas layanan dapat dilaporkan dalam 24 jam setelah pekerjaan selesai untuk ditindaklanjuti oleh tim Rapi.in.</p>
+                <p>Clean Hero wajib mengunggah foto kondisi ruangan sebelum (<i>Before</i>) dan sesudah (<i>After</i>) pembersihan sebagai bukti transparansi kualitas. Keluhan kualitas layanan dapat dilaporkan dalam 24 jam setelah pekerjaan selesai untuk ditindaklanjuti oleh tim Rapi.in.</p>
             </section>
 
             <div class="pt-4 border-t border-[#E2E8F0] flex flex-wrap items-center justify-between gap-3 text-xs text-[#64748B]">

@@ -13,7 +13,7 @@
                     Bergabung Bersama Rapi.in
                 </h1>
                 <p class="text-sm text-[#64748B] leading-relaxed mb-8">
-                    Pilih peran Anda dan mulai nikmati layanan kebersihan profesional ramah lingkungan ataupun peluang penghasilan sebagai Mitra Rapi.in.
+                    Pilih peran Anda dan mulai nikmati layanan kebersihan profesional ramah lingkungan ataupun peluang penghasilan sebagai Clean Hero Rapi.in.
                 </p>
 
                 <div class="space-y-4">
@@ -27,7 +27,7 @@
                     <div class="p-4 rounded-xl bg-white border border-[#E2E8F0]">
                         <div class="flex items-center gap-2 font-bold text-sm text-[#0B3154] mb-1">
                             <span class="material-symbols-outlined text-[#2E9E5B] text-[18px]">cleaning_services</span>
-                            <span>Untuk Mitra Kebersihan</span>
+                            <span>Untuk Clean Hero Kebersihan</span>
                         </div>
                         <p class="text-xs text-[#64748B]">Atur jam kerja fleksibel, terima pesanan sekitar, dan pantau pendapatan transparan.</p>
                     </div>
@@ -66,7 +66,7 @@
                             <div class="p-3.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] peer-checked:bg-[#ECFDF3] peer-checked:border-[#2E9E5B] flex items-center gap-2.5 transition-colors">
                                 <span class="material-symbols-outlined text-[#2E9E5B] text-[20px]">badge</span>
                                 <div>
-                                    <p class="text-sm font-bold text-[#0B3154]">Mitra Cleaner</p>
+                                    <p class="text-sm font-bold text-[#0B3154]">Clean Hero</p>
                                     <p class="text-[11px] text-[#64748B]">Terima order &amp; penghasilan</p>
                                 </div>
                             </div>

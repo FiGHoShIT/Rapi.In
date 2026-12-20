@@ -1,12 +1,12 @@
 @extends('layouts.desktop', ['navMode' => 'mitra'])
 
-@section('title', 'Pendapatan Mitra — Rapi.in Desktop')
+@section('title', 'Pendapatan Clean Hero — Rapi.in Desktop')
 
 @section('content')
 <div class="max-w-6xl mx-auto px-6 lg:px-10 py-10 space-y-8">
     <div>
         <p class="text-xs font-bold uppercase tracking-wider text-[#0077CC] mb-1">Ringkasan Finansial</p>
-        <h1 class="text-2xl lg:text-3xl font-extrabold text-[#0B3154] tracking-tight">Pendapatan Mitra</h1>
+        <h1 class="text-2xl lg:text-3xl font-extrabold text-[#0B3154] tracking-tight">Pendapatan Clean Hero</h1>
         <p class="text-sm text-[#64748B] mt-1">Akumulasi pendapatan bersih dari pesanan yang telah selesai dikerjakan.</p>
     </div>
 
@@ -66,7 +66,7 @@
                         <th class="px-6 py-3.5">Paket Layanan</th>
                         <th class="px-6 py-3.5">Tanggal</th>
                         <th class="px-6 py-3.5 text-right">Nilai Transaksi</th>
-                        <th class="px-6 py-3.5 text-right">Bagian Mitra (85%)</th>
+                        <th class="px-6 py-3.5 text-right">Bagian Clean Hero (85%)</th>
                     </tr>
                 </thead>
                 <tbody id="earn-tbody" class="divide-y divide-[#F1F5F9]">

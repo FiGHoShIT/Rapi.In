@@ -351,7 +351,7 @@ class AdminDashboardTest extends TestCase
         $this->actingAs($this->admin)
             ->get('/admin/mitra/pending')
             ->assertStatus(200)
-            ->assertSee('Verifikasi Pendaftaran Mitra');
+            ->assertSee('Verifikasi Pendaftaran Clean Hero');
 
         $this->actingAs($this->admin)
             ->get('/admin/transactions')

@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-    <title>Cari &amp; Filter Mitra - Rapi.in</title>
+    <title>Cari &amp; Filter Clean Hero - Rapi.in</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
     <script src="https://cdn.tailwindcss.com"></script>
@@ -20,7 +20,7 @@
         <div class="h-14 max-w-md mx-auto px-4 flex items-center justify-between">
             <a href="{{ route('customer.beranda') }}" class="flex items-center gap-2">
                 <img src="/images/logo-rapiin.png" alt="Rapi.in" class="h-7 w-7 object-contain" />
-                <h1 class="text-[16px] font-bold text-[#0B3154]">Cari &amp; Filter Mitra</h1>
+                <h1 class="text-[16px] font-bold text-[#0B3154]">Cari &amp; Filter Clean Hero</h1>
             </a>
             <a href="{{ route('customer.pesan') }}" class="px-3 py-1.5 rounded-full bg-[#F0F9FF] text-[#0077CC] text-xs font-semibold">
                 Pesan
@@ -47,7 +47,7 @@
 
                 <label class="inline-flex items-center gap-2 text-xs text-[#475569] cursor-pointer">
                     <input id="online-only" type="checkbox" class="rounded border-[#CBD5E1] text-[#0077CC]" />
-                    <span>Hanya tampilkan Mitra yang sedang Online</span>
+                    <span>Hanya tampilkan Clean Hero yang sedang Online</span>
                 </label>
             </section>
 
@@ -73,7 +73,7 @@
             </a>
             <a href="{{ route('customer.mitra.index') }}" aria-current="page" class="h-12 flex flex-col items-center justify-center gap-0.5 text-[#0077CC] font-semibold">
                 <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">stars</span>
-                <span class="text-[11px] leading-4 whitespace-nowrap">Mitra</span>
+                <span class="text-[11px] leading-4 whitespace-nowrap">Clean Hero</span>
             </a>
             <a href="{{ route('customer.kalkulator') }}" class="h-12 flex flex-col items-center justify-center gap-0.5 text-[#64748B] hover:text-[#0B3154]">
                 <span class="material-symbols-outlined text-[20px]">calculate</span>
@@ -124,10 +124,10 @@
                 }
                 const data = await res.json();
                 const mitras = data.mitras || [];
-                countEl.textContent = `${mitras.length} Mitra ditemukan`;
+                countEl.textContent = `${mitras.length} Clean Hero ditemukan`;
 
                 if (!mitras.length) {
-                    listEl.innerHTML = `<div class="bg-[#FEF2F2] border border-[#FECACA] rounded-2xl p-6 text-center text-xs font-medium text-[#991B1B]">${esc(data.empty_message || 'Tidak ada mitra yang sesuai kriteria di dekat lokasi Anda.')}</div>`;
+                    listEl.innerHTML = `<div class="bg-[#FEF2F2] border border-[#FECACA] rounded-2xl p-6 text-center text-xs font-medium text-[#991B1B]">${esc(data.empty_message || 'Tidak ada Clean Hero yang sesuai kriteria di dekat lokasi Anda.')}</div>`;
                     return;
                 }
 
@@ -157,7 +157,7 @@
                             ${m.latest_review?.comment ? `<p class="text-xs text-[#475569] bg-[#F8FAFC] border border-[#F1F5F9] rounded-xl px-3 py-2 line-clamp-2">"${esc(m.latest_review.comment)}" — <span class="font-semibold">${esc(m.latest_review.reviewer_name)}</span></p>` : ''}
                             <div class="grid grid-cols-2 gap-2 pt-1">
                                 <a href="/customer/mitra/${Number(m.id)}" class="h-10 rounded-full border border-[#E2E8F0] bg-[#F8FAFC] text-[#0B3154] text-xs font-semibold flex items-center justify-center">Lihat Profil &amp; Ulasan</a>
-                                <a href="/customer/pesan?preferred_mitra_id=${Number(m.id)}" class="h-10 rounded-full bg-[#0077CC] text-white text-xs font-semibold flex items-center justify-center">Pilih Mitra Ini</a>
+                                <a href="/customer/pesan?preferred_mitra_id=${Number(m.id)}" class="h-10 rounded-full bg-[#0077CC] text-white text-xs font-semibold flex items-center justify-center">Pilih Clean Hero Ini</a>
                             </div>
                         </article>
                     `;

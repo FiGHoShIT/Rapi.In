@@ -11,7 +11,7 @@
             <span>Kembali</span>
         </button>
         <h1 class="text-2xl lg:text-3xl font-extrabold text-[#0B3154] tracking-tight">Profil &amp; Reputasi Pelanggan</h1>
-        <p class="text-sm text-[#64748B] mt-1">Lihat riwayat rating dan catatan keamanan dari Mitra lain agar Anda merasa aman menerima pesanan.</p>
+        <p class="text-sm text-[#64748B] mt-1">Lihat riwayat rating dan catatan keamanan dari Clean Hero lain agar Anda merasa aman menerima pesanan.</p>
     </div>
 
     <div id="desk-cust-err" class="hidden px-4 py-3 rounded-xl bg-[#FEF2F2] border border-[#FECACA] text-sm text-[#B91C1C]"></div>
@@ -64,7 +64,7 @@
 
         <section class="lg:col-span-7 bg-white border border-[#E2E8F0] rounded-2xl p-6 space-y-4">
             <div class="flex items-center justify-between">
-                <h2 class="text-base font-bold text-[#0B3154]">Catatan &amp; Ulasan dari Mitra Lain</h2>
+                <h2 class="text-base font-bold text-[#0B3154]">Catatan &amp; Ulasan dari Clean Hero Lain</h2>
                 <span id="d-reviews-count" class="text-xs font-semibold text-[#64748B]">0 ulasan</span>
             </div>
             <div id="d-reviews-list" class="space-y-3">
@@ -132,7 +132,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             label.className = 'text-sm font-bold text-[#991B1B]';
             label.textContent = rep.reputation_label || 'Perlu Perhatian (Riwayat Kendala)';
             desc.className = 'text-xs text-[#7F1D1D] mt-1 leading-relaxed';
-            desc.textContent = `Terdapat ${rep.problematic_count || 0} laporan kendala dari Mitra sebelumnya dan ${c.disputed_orders_count || 0} riwayat sengketa.`;
+            desc.textContent = `Terdapat ${rep.problematic_count || 0} laporan kendala dari Clean Hero sebelumnya dan ${c.disputed_orders_count || 0} riwayat sengketa.`;
         } else if (rep.reputation_level === 'trusted') {
             banner.className = 'rounded-xl p-4 border bg-[#ECFDF3] border-[#BBF7D0] flex items-start gap-3';
             icon.className = 'material-symbols-outlined text-[22px] text-[#2E9E5B]';
@@ -140,7 +140,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             label.className = 'text-sm font-bold text-[#166534]';
             label.textContent = rep.reputation_label || 'Pelanggan Terpercaya';
             desc.className = 'text-xs text-[#166534] mt-1 leading-relaxed';
-            desc.textContent = `Dinilai baik dan kooperatif oleh ${rep.reviews_count || 0} Mitra Rapi.in tanpa laporan kendala.`;
+            desc.textContent = `Dinilai baik dan kooperatif oleh ${rep.reviews_count || 0} Clean Hero Rapi.in tanpa laporan kendala.`;
         } else {
             banner.className = 'rounded-xl p-4 border bg-[#F0F9FF] border-[#BAE6FD] flex items-start gap-3';
             icon.className = 'material-symbols-outlined text-[22px] text-[#0077CC]';
@@ -148,7 +148,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             label.className = 'text-sm font-bold text-[#0B3154]';
             label.textContent = rep.reputation_label || 'Pelanggan Baru';
             desc.className = 'text-xs text-[#475569] mt-1 leading-relaxed';
-            desc.textContent = 'Belum ada riwayat ulasan dari Mitra lain.';
+            desc.textContent = 'Belum ada riwayat ulasan dari Clean Hero lain.';
         }
 
         const dist = rep.rating_distribution || {};
@@ -175,7 +175,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         document.getElementById('d-reviews-count').textContent = `${reviews.length} ulasan`;
         const listEl = document.getElementById('d-reviews-list');
         if (!reviews.length) {
-            listEl.innerHTML = '<div class="p-8 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-center text-sm text-[#64748B]">Belum ada catatan dari Mitra untuk pelanggan ini.</div>';
+            listEl.innerHTML = '<div class="p-8 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-center text-sm text-[#64748B]">Belum ada catatan dari Clean Hero untuk pelanggan ini.</div>';
         } else {
             listEl.innerHTML = reviews.map(r => {
                 const warn = r.is_problematic

@@ -94,7 +94,7 @@
 
             <div class="bg-white border border-[#E2E8F0] rounded-2xl p-3 space-y-1">
                 <a href="/desktop/customer/mitra" class="flex items-center justify-between p-3.5 rounded-xl hover:bg-[#F8FAFC] text-sm font-semibold text-[#0B3154]">
-                    <span>Cari &amp; Filter Mitra Terbaik</span>
+                    <span>Cari &amp; Filter Clean Hero Terbaik</span>
                     <span class="material-symbols-outlined text-[#64748B] text-[18px]">chevron_right</span>
                 </a>
                 <a href="/desktop/customer/riwayat" class="flex items-center justify-between p-3.5 rounded-xl hover:bg-[#F8FAFC] text-sm font-semibold text-[#0B3154]">

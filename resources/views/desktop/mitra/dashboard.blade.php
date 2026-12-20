@@ -1,6 +1,6 @@
 @extends('layouts.desktop', ['navMode' => 'mitra'])
 
-@section('title', 'Dashboard Mitra — Rapi.in Desktop')
+@section('title', 'Dashboard Clean Hero — Rapi.in Desktop')
 
 @section('content')
 <div class="max-w-7xl mx-auto px-6 lg:px-10 py-10 space-y-8">
@@ -9,9 +9,9 @@
         <div class="space-y-1">
             <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#2E9E5B]">
                 <span class="material-symbols-outlined text-[16px]">verified</span>
-                <span>Mitra Terverifikasi Resmi</span>
+                <span>Clean Hero Terverifikasi Resmi</span>
             </div>
-            <h1 class="text-2xl lg:text-3xl font-extrabold text-[#0B3154] tracking-tight">Dashboard &amp; Pesanan Mitra</h1>
+            <h1 class="text-2xl lg:text-3xl font-extrabold text-[#0B3154] tracking-tight">Dashboard &amp; Pesanan Clean Hero</h1>
             <p class="text-sm text-[#64748B]">Aktifkan status Online untuk mulai menerima penawaran pekerjaan baru.</p>
         </div>
 

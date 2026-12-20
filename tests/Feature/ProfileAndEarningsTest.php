@@ -25,14 +25,14 @@ class ProfileAndEarningsTest extends TestCase
         $this->withHeader('User-Agent', $this->iphoneUa)
             ->get('/mitra/profil')
             ->assertOk()
-            ->assertSee('Profil Mitra')
+            ->assertSee('Profil Clean Hero')
             ->assertSee('Rincian')
             ->assertSee('/mitra/pendapatan');
 
         $this->withHeader('User-Agent', $this->iphoneUa)
             ->get('/mitra/pendapatan')
             ->assertOk()
-            ->assertSee('Pendapatan Mitra')
+            ->assertSee('Pendapatan Clean Hero')
             ->assertSee('Saldo Dapat Ditarik')
             ->assertSee('Tarik Saldo Sekarang');
     }

@@ -472,7 +472,7 @@ class PaymentTest extends TestCase
             ->assertStatus(200)
             ->assertSee('Invoice Pembayaran')
             ->assertSee('Pembayaran Berhasil!')
-            ->assertSee('Status: Mencari Mitra')
+            ->assertSee('Status: Mencari Clean Hero')
             ->assertSee($invoiceNumber)
             ->assertSee('RPI-20261203-0042')
             ->assertSee('QRIS (Terverifikasi Otomatis)')

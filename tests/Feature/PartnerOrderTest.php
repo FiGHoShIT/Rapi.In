@@ -302,7 +302,7 @@ class PartnerOrderTest extends TestCase
             ->get('/mitra/dashboard')
             ->assertStatus(200)
             ->assertSee('/images/logo-rapiin.png')
-            ->assertSee('Status Ketersediaan Mitra')
+            ->assertSee('Status Ketersediaan Clean Hero')
             ->assertSee('Terima Order');
 
         $this->actingAs($this->mitra)

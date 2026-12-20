@@ -1,6 +1,6 @@
 @extends('layouts.desktop', ['navMode' => 'mitra'])
 
-@section('title', 'Detail Pesanan & Rute Mitra — Rapi.in Desktop')
+@section('title', 'Detail Pesanan & Rute Clean Hero — Rapi.in Desktop')
 
 @push('head')
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
@@ -13,7 +13,7 @@
         <div>
             <a href="/desktop/mitra/dashboard" class="text-xs font-semibold text-[#0077CC] hover:underline inline-flex items-center gap-1 mb-2">
                 <span class="material-symbols-outlined text-[15px]">arrow_back</span>
-                <span>Kembali ke Dashboard Mitra</span>
+                <span>Kembali ke Dashboard Clean Hero</span>
             </a>
             <h1 class="text-2xl font-extrabold text-[#0B3154]" id="order-title">Detail Pesanan</h1>
             <p class="text-xs font-mono text-[#64748B]" id="order-code">-</p>
@@ -73,7 +73,7 @@
             <div id="d-mitra-review-cust-card" class="hidden bg-white border border-[#E2E8F0] rounded-2xl p-6 space-y-4">
                 <div>
                     <h2 class="text-base font-bold text-[#0B3154]">Beri Rating &amp; Catatan Pelanggan</h2>
-                    <p class="text-xs text-[#64748B] mt-0.5">Bantu Mitra lain mengetahui apakah pelanggan kooperatif atau bermasalah.</p>
+                    <p class="text-xs text-[#64748B] mt-0.5">Bantu Clean Hero lain mengetahui apakah pelanggan kooperatif atau bermasalah.</p>
                 </div>
                 <div id="d-cust-rev-err" class="hidden rounded-xl bg-[#FEF2F2] border border-[#FECACA] px-3 py-2 text-xs text-[#B91C1C]"></div>
                 <form id="d-mitra-review-cust-form" class="space-y-3">
@@ -172,7 +172,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     } else if (o.status === 'menunggu_konfirmasi') {
         escNotice.className = 'rounded-2xl border border-[#FDE68A] bg-[#FFFBEB] p-5 space-y-1 text-[#92400E]';
         document.getElementById('d-mitra-escrow-title').textContent = 'Saldo Ditahan Aman di Admin';
-        document.getElementById('d-mitra-escrow-desc').textContent = 'Menunggu konfirmasi & rating pelanggan. Saldo otomatis cair ke dompet Mitra setelah dikonfirmasi atau dalam 24 jam tanpa kendala.';
+        document.getElementById('d-mitra-escrow-desc').textContent = 'Menunggu konfirmasi & rating pelanggan. Saldo otomatis cair ke dompet Clean Hero setelah dikonfirmasi atau dalam 24 jam tanpa kendala.';
     }
     if (o.status === 'menunggu_konfirmasi' || o.status === 'selesai') {
         if (o.mitra_has_reviewed_customer) {

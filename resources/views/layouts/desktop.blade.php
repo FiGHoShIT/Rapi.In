@@ -67,7 +67,7 @@
                     Beranda
                 </a>
                 <a href="/desktop/customer/mitra" class="px-2.5 xl:px-3 py-2 rounded-lg text-[13px] font-semibold whitespace-nowrap shrink-0 transition-colors {{ request()->is('desktop/customer/mitra*') ? 'bg-[#F0F9FF] text-[#0077CC]' : 'text-[#64748B] hover:text-[#0B3154] hover:bg-[#F8FAFC]' }}">
-                    Cari Mitra
+                    Cari Clean Hero
                 </a>
                 <a href="/desktop/customer/kalkulator" class="px-2.5 xl:px-3 py-2 rounded-lg text-[13px] font-semibold whitespace-nowrap shrink-0 transition-colors {{ request()->is('desktop/customer/kalkulator') ? 'bg-[#F0F9FF] text-[#0077CC]' : 'text-[#64748B] hover:text-[#0B3154] hover:bg-[#F8FAFC]' }}">
                     Kalkulator
@@ -83,7 +83,7 @@
                 </a>
             </nav>
             @elseif($mode === 'mitra')
-            <nav class="hidden lg:flex items-center gap-1" aria-label="Navigasi Mitra">
+            <nav class="hidden lg:flex items-center gap-1" aria-label="Navigasi Clean Hero">
                 <a href="/desktop/mitra/dashboard" class="px-3 py-2 rounded-lg text-[13px] font-semibold whitespace-nowrap shrink-0 transition-colors {{ request()->is('desktop/mitra/dashboard') ? 'bg-[#F0F9FF] text-[#0077CC]' : 'text-[#64748B] hover:text-[#0B3154] hover:bg-[#F8FAFC]' }}">
                     Dashboard Order
                 </a>
@@ -91,7 +91,7 @@
                     Pendapatan
                 </a>
                 <a href="/desktop/mitra/profil" class="px-3 py-2 rounded-lg text-[13px] font-semibold whitespace-nowrap shrink-0 transition-colors {{ request()->is('desktop/mitra/profil') ? 'bg-[#F0F9FF] text-[#0077CC]' : 'text-[#64748B] hover:text-[#0B3154] hover:bg-[#F8FAFC]' }}">
-                    Profil Mitra
+                    Profil Clean Hero
                 </a>
             </nav>
             @endif
@@ -115,7 +115,7 @@
                 </div>
                 <div class="text-left leading-tight max-w-[115px] xl:max-w-[140px]">
                     <p class="text-xs font-bold text-[#0B3154] truncate" id="desktop-user-name">Pengguna</p>
-                    <p class="text-[11px] text-[#64748B] truncate" id="desktop-user-role">{{ $mode === 'mitra' ? 'Mitra' : 'Pelanggan' }}</p>
+                    <p class="text-[11px] text-[#64748B] truncate" id="desktop-user-role">{{ $mode === 'mitra' ? 'Clean Hero' : 'Pelanggan' }}</p>
                 </div>
             </a>
 
@@ -147,7 +147,7 @@
             <span class="material-symbols-outlined text-[18px]">home</span><span>Beranda</span>
         </a>
         <a href="/desktop/customer/mitra" class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-semibold {{ request()->is('desktop/customer/mitra*') ? 'bg-[#F0F9FF] text-[#0077CC]' : 'text-[#0B3154] hover:bg-[#F8FAFC]' }}">
-            <span class="material-symbols-outlined text-[18px]">stars</span><span>Cari &amp; Filter Mitra</span>
+            <span class="material-symbols-outlined text-[18px]">stars</span><span>Cari &amp; Filter Clean Hero</span>
         </a>
         <a href="/desktop/customer/kalkulator" class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-semibold {{ request()->is('desktop/customer/kalkulator') ? 'bg-[#F0F9FF] text-[#0077CC]' : 'text-[#0B3154] hover:bg-[#F8FAFC]' }}">
             <span class="material-symbols-outlined text-[18px]">calculate</span><span>Kalkulator Harga</span>
@@ -169,7 +169,7 @@
             <span class="material-symbols-outlined text-[18px]">account_balance_wallet</span><span>Pendapatan</span>
         </a>
         <a href="/desktop/mitra/profil" class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-semibold {{ request()->is('desktop/mitra/profil') ? 'bg-[#F0F9FF] text-[#0077CC]' : 'text-[#0B3154] hover:bg-[#F8FAFC]' }}">
-            <span class="material-symbols-outlined text-[18px]">person</span><span>Profil Mitra</span>
+            <span class="material-symbols-outlined text-[18px]">person</span><span>Profil Clean Hero</span>
         </a>
         @endif
         <div class="pt-2 mt-2 border-t border-[#E2E8F0] flex items-center justify-between gap-2">
@@ -297,7 +297,7 @@
             nameEl.textContent = user.name || 'Pengguna';
             window.RapiinDesktop.refreshNavAvatar(user);
             if (roleEl && user.role) {
-                roleEl.textContent = user.role === 'mitra' ? 'Mitra Rapi.in' : (user.role === 'admin' ? 'Admin' : 'Pelanggan');
+                roleEl.textContent = user.role === 'mitra' ? 'Clean Hero Rapi.in' : (user.role === 'admin' ? 'Admin' : 'Pelanggan');
             }
         }
 

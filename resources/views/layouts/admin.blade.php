@@ -79,7 +79,7 @@
             <a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-[14px] transition-colors {{ $activeNav === 'verifikasi-mitra' ? 'bg-[#F0F9FF] text-[#0077CC] font-semibold border border-[#0077CC]/15' : 'text-[#64748B] hover:bg-[#F8FAFC] hover:text-[#0B3154] font-medium' }}"
                 href="{{ route('admin.mitra.pending') }}">
                 <span class="material-symbols-outlined text-[20px]">verified_user</span>
-                <span>Verifikasi Mitra</span>
+                <span>Verifikasi Clean Hero</span>
             </a>
             <a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-[14px] transition-colors {{ $activeNav === 'monitoring-transaksi' ? 'bg-[#F0F9FF] text-[#0077CC] font-semibold border border-[#0077CC]/15' : 'text-[#64748B] hover:bg-[#F8FAFC] hover:text-[#0B3154] font-medium' }}"
                 href="{{ route('admin.transactions.index') }}">
@@ -116,7 +116,7 @@
                 <!-- Mobile nav switcher -->
                 <div class="flex md:hidden items-center gap-1.5 text-[12px]">
                     <a class="px-2.5 py-1 rounded-full {{ $activeNav === 'verifikasi-mitra' ? 'bg-[#0077CC] text-white' : 'bg-[#F8FAFC] text-[#64748B]' }}"
-                        href="{{ route('admin.mitra.pending') }}">Mitra</a>
+                        href="{{ route('admin.mitra.pending') }}">Clean Hero</a>
                     <a class="px-2.5 py-1 rounded-full {{ $activeNav === 'monitoring-transaksi' ? 'bg-[#0077CC] text-white' : 'bg-[#F8FAFC] text-[#64748B]' }}"
                         href="{{ route('admin.transactions.index') }}">Transaksi</a>
                     <a class="px-2.5 py-1 rounded-full {{ $activeNav === 'audit-foto-laporan' ? 'bg-[#0077CC] text-white' : 'bg-[#F8FAFC] text-[#64748B]' }}"

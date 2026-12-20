@@ -120,14 +120,14 @@
                         <div class="w-10 h-10 rounded-full bg-[#0077CC] text-white flex items-center justify-center shrink-0 text-[13px] font-semibold"
                             id="mitra-initials">RP</div>
                         <div class="flex flex-col min-w-0">
-                            <span class="text-[14px] font-semibold text-[#0B3154] truncate" id="mitra-name">Menunggu Mitra</span>
+                            <span class="text-[14px] font-semibold text-[#0B3154] truncate" id="mitra-name">Menunggu Clean Hero</span>
                             <span class="inline-flex items-center gap-1 text-[12px] text-[#2E9E5B] truncate" id="mitra-verified-row">
                                 <span class="material-symbols-outlined text-[14px]"
                                     style="font-variation-settings: 'FILL' 1;">verified</span>
-                                <span id="mitra-rating-summary">Mitra Terverifikasi Rapi.in</span>
+                                <span id="mitra-rating-summary">Clean Hero Terverifikasi Rapi.in</span>
                             </span>
                             <a class="hidden text-[11px] font-semibold text-[#0077CC] hover:underline mt-0.5"
-                                href="#" id="mitra-public-profile-link">Lihat Profil &amp; Ulasan Mitra →</a>
+                                href="#" id="mitra-public-profile-link">Lihat Profil &amp; Ulasan Clean Hero →</a>
                         </div>
                     </div>
                     <a class="hidden shrink-0 inline-flex items-center gap-1 px-3.5 py-2 rounded-full bg-[#0077CC] hover:bg-[#005EA3] text-white text-[12px] font-semibold transition-colors"
@@ -246,7 +246,7 @@
                     id="mitra-notes-box">
                     <span class="material-symbols-outlined text-[#2E9E5B] text-[18px] shrink-0 mt-0.5">eco</span>
                     <p class="text-[13px] leading-5 text-[#0B3154]">
-                        <span class="font-semibold text-[#2E9E5B]">Catatan Mitra:</span>
+                        <span class="font-semibold text-[#2E9E5B]">Catatan Clean Hero:</span>
                         <span id="mitra-notes-text"></span>
                     </p>
                 </div>
@@ -273,7 +273,7 @@
 
                 <form class="flex flex-col gap-3" id="confirm-complete-form">
                     <div>
-                        <label class="block text-[12px] font-semibold text-[#0B3154] mb-1.5">Rating Kualitas Layanan Mitra *</label>
+                        <label class="block text-[12px] font-semibold text-[#0B3154] mb-1.5">Rating Kualitas Layanan Clean Hero *</label>
                         <div class="flex items-center gap-1.5" id="rating-stars-wrap">
                             <button type="button" data-star="1" class="star-btn w-10 h-10 rounded-lg border border-[#E2E8F0] flex items-center justify-center text-[#CBD5E1] transition-colors">
                                 <span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;">star</span>
@@ -295,7 +295,7 @@
                     </div>
 
                     <div>
-                        <label class="block text-[12px] font-semibold text-[#0B3154] mb-1" for="review-comment-input">Ulasan untuk Mitra (Opsional)</label>
+                        <label class="block text-[12px] font-semibold text-[#0B3154] mb-1" for="review-comment-input">Ulasan untuk Clean Hero (Opsional)</label>
                         <textarea class="w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-2 text-[13px] text-[#0B3154] focus:bg-white focus:border-[#0077CC] focus:outline-none"
                             id="review-comment-input" rows="2" placeholder="Ceritakan kerapihan, ketepatan waktu, atau sikap Mitra..."></textarea>
                     </div>
@@ -305,7 +305,7 @@
                         <input accept="image/jpeg,image/png,image/webp"
                             class="w-full text-[12px] text-[#64748B] file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-[12px] file:font-semibold file:bg-[#F0F9FF] file:text-[#0077CC]"
                             id="review-photo-input" type="file" />
-                        <p class="text-[11px] text-[#64748B] mt-1">Foto ulasan akan tampil di profil publik Mitra untuk membantu pelanggan lain.</p>
+                        <p class="text-[11px] text-[#64748B] mt-1">Foto ulasan akan tampil di profil publik Clean Hero untuk membantu pelanggan lain.</p>
                     </div>
 
                     <button class="w-full h-11 rounded-full bg-[#2E9E5B] hover:bg-[#248049] text-white text-[13px] font-semibold flex items-center justify-center gap-1.5 transition-colors disabled:opacity-60"
@@ -326,7 +326,7 @@
                     <form class="hidden mt-3 flex-col gap-2.5 bg-[#FFF7ED] border border-[#FED7AA] rounded-xl p-3"
                         id="dispute-form">
                         <p class="text-[12px] text-[#9A3412] leading-5">
-                            Saldo Mitra akan <strong>ditahan di Admin</strong> sampai masalah selesai dimediasi via WhatsApp Admin.
+                            Saldo Clean Hero akan <strong>ditahan di Admin</strong> sampai masalah selesai dimediasi via WhatsApp Admin.
                         </p>
                         <textarea class="w-full rounded-lg border border-[#FDBA74] bg-white px-3 py-2 text-[13px] text-[#0B3154] focus:outline-none focus:border-[#EA580C]"
                             id="dispute-reason-input" rows="3" placeholder="Jelaskan kendala atau bagian yang kurang memuaskan (minimal 10 karakter)..."></textarea>
@@ -347,7 +347,7 @@
                     <div class="min-w-0">
                         <h2 class="text-[15px] font-semibold text-[#991B1B]">Saldo Ditahan — Dalam Mediasi Admin</h2>
                         <p class="text-[12px] leading-5 text-[#7F1D1D] mt-0.5">
-                            Saldo tidak akan diteruskan ke Mitra sebelum Admin menyelesaikan mediasi bersama Anda dan Mitra.
+                            Saldo tidak akan diteruskan ke Clean Hero sebelum Admin menyelesaikan mediasi bersama Anda dan Mitra.
                         </p>
                     </div>
                 </div>
@@ -366,7 +366,7 @@
             <section class="hidden bg-[#FFFFFF] border border-[#E2E8F0] rounded-xl p-4 flex-col gap-2.5"
                 id="submitted-review-card">
                 <div class="flex items-center justify-between gap-2">
-                    <h2 class="text-[14px] font-semibold text-[#0B3154]">Ulasan Anda untuk Mitra</h2>
+                    <h2 class="text-[14px] font-semibold text-[#0B3154]">Ulasan Anda untuk Clean Hero</h2>
                     <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#FFFBEB] text-[#B45309] text-[12px] font-bold"
                         id="submitted-review-stars">★ 5</span>
                 </div>
@@ -437,9 +437,9 @@
 
             const STATUS_BADGES = {
                 menunggu_pembayaran: 'Menunggu Pembayaran',
-                mencari_mitra: 'Mencari Mitra',
-                diterima: 'Mitra Ditemukan',
-                dalam_perjalanan: 'Mitra Menuju Lokasi',
+                mencari_mitra: 'Mencari Clean Hero',
+                diterima: 'Clean Hero Ditemukan',
+                dalam_perjalanan: 'Clean Hero Menuju Lokasi',
                 dikerjakan: 'Sedang Dikerjakan',
                 menunggu_konfirmasi: 'Menunggu Konfirmasi Anda',
                 selesai: 'Selesai & Terverifikasi',
@@ -499,7 +499,7 @@
                         icon: 'check',
                     },
                     {
-                        label: 'Mitra Menuju Lokasi',
+                        label: 'Clean Hero Menuju Lokasi',
                         sub: null,
                         time: booking.en_route_at ? formatWibTime(booking.en_route_at) : (rank >= 2 ? 'Dalam perjalanan' : 'Menunggu'),
                         done: rank >= 2,
@@ -526,7 +526,7 @@
                     },
                     {
                         label: 'Selesai & Saldo Diteruskan',
-                        sub: booking.escrow_status === 'released' ? 'Saldo telah diteruskan ke Mitra' : null,
+                        sub: booking.escrow_status === 'released' ? 'Saldo telah diteruskan ke Clean Hero' : null,
                         time: booking.completed_at ? formatWibTime(booking.completed_at) : (rank >= 5 ? 'Selesai' : 'Menunggu'),
                         done: rank >= 5,
                         active: rank === 5,

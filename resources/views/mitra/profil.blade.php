@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8"/>
     <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/>
-    <title>Profil Mitra — Rapi.in</title>
+    <title>Profil Clean Hero — Rapi.in</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com"/>
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
@@ -29,7 +29,7 @@
         <div class="h-16 px-4 flex items-center justify-between max-w-md mx-auto">
             <div class="flex items-center gap-2.5 min-w-0">
                 <img src="/images/logo-rapiin.png" alt="Rapi.in" class="h-7 w-7 rounded-lg object-contain"/>
-                <h1 class="text-[18px] font-bold text-[#0B3154] truncate">Profil Mitra</h1>
+                <h1 class="text-[18px] font-bold text-[#0B3154] truncate">Profil Clean Hero</h1>
             </div>
             <button type="button" id="btn-logout-header"
                     class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-[#E2E8F0] text-xs font-semibold text-[#DC2626] hover:bg-[#FEF2F2]">
@@ -48,7 +48,7 @@
                 </div>
                 <div class="flex flex-col">
                     <span class="text-[10px] font-bold uppercase tracking-wider text-[#64748B]">Status Akun</span>
-                    <span class="text-sm font-bold text-[#0B3154]" id="verif-status-label">Mitra Terverifikasi</span>
+                    <span class="text-sm font-bold text-[#0B3154]" id="verif-status-label">Clean Hero Terverifikasi</span>
                 </div>
             </div>
             <span class="px-2.5 py-1 rounded-full bg-[#ECFDF3] text-[#2E9E5B] text-[11px] font-bold inline-flex items-center gap-1">
@@ -62,7 +62,7 @@
             <div class="flex items-center justify-between gap-2">
                 <div class="flex items-center gap-3 min-w-0">
                     <label for="avatar-file-input" class="relative w-14 h-14 rounded-full bg-[#F0F9FF] border-2 border-[#BAE6FD] text-[#0077CC] flex items-center justify-center font-bold text-base shrink-0 cursor-pointer" title="Ubah foto profil">
-                        <img id="avatar-preview-img" src="" alt="Foto Profil Mitra" class="hidden w-full h-full object-cover rounded-full"/>
+                        <img id="avatar-preview-img" src="" alt="Foto Profil Clean Hero" class="hidden w-full h-full object-cover rounded-full"/>
                         <span id="avatar-initials">MT</span>
                         <span class="absolute -bottom-0.5 -right-0.5 w-5 h-5 rounded-full bg-[#0077CC] text-white border-2 border-white flex items-center justify-center shadow-sm">
                             <span class="material-symbols-outlined text-[12px]">photo_camera</span>
@@ -294,7 +294,7 @@
 
             function renderUser(user) {
                 if (!user) return;
-                const name = user.name || 'Mitra Rapi.in';
+                const name = user.name || 'Clean Hero Rapi.in';
                 document.getElementById('display-name').textContent = name;
                 document.getElementById('display-phone').textContent = user.phone || '-';
                 document.getElementById('display-email').textContent = user.email || '-';
@@ -408,7 +408,7 @@
                         const rep = prof.reputation;
                         if (rep) {
                             document.getElementById('mitra-rating-badge').textContent = rep.avg_rating ? `${Number(rep.avg_rating).toFixed(1)} ★` : 'Baru';
-                            document.getElementById('mitra-rating-sub').textContent = `${rep.reviews_count || 0} ulasan · ${rep.reputation_label || 'Mitra Terverifikasi'}`;
+                            document.getElementById('mitra-rating-sub').textContent = `${rep.reviews_count || 0} ulasan · ${rep.reputation_label || 'Clean Hero Terverifikasi'}`;
                         }
 
                         const summaryList = document.getElementById('earnings-summary-list');

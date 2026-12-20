@@ -300,7 +300,7 @@
 
         <!-- Supporting Eco-Cleaning Illustrated Vector Scene (Cleaner Sweeping + Spray + Mop Bucket) -->
         <div class="rapiin-splash-scene">
-            <svg viewBox="0 0 320 144" width="320" height="144" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustrasi mitra Rapi.in sedang menyapu dan membersihkan ruangan">
+            <svg viewBox="0 0 320 144" width="320" height="144" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustrasi Clean Hero Rapi.in sedang menyapu dan membersihkan ruangan">
                 <ellipse cx="160" cy="126" rx="136" ry="9" fill="#E0F2FE" fill-opacity="0.7"/>
                 <path d="M24 126H296" stroke="#CBD5E1" stroke-width="2" stroke-linecap="round"/>
                 <path d="M92 126H198" stroke="#0077CC" stroke-opacity="0.35" stroke-width="2.5" stroke-linecap="round"/>

@@ -84,7 +84,7 @@
                 <div class="bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl p-4 flex flex-col gap-1">
                     <div class="flex items-center gap-1.5 text-[12px] font-medium text-[#64748B]">
                         <span class="material-symbols-outlined text-[16px]">notes</span>
-                        <span>Catatan Kerja Mitra</span>
+                        <span>Catatan Kerja Clean Hero</span>
                     </div>
                     <p class="text-[13px] text-[#0B3154]" id="audit-work-notes">Belum ada catatan kerja dari mitra.</p>
                 </div>
@@ -144,13 +144,13 @@
                     </div>
 
                     <div class="flex flex-col gap-1">
-                        <span class="text-[12px] font-medium text-[#64748B]">Mitra Bertugas</span>
+                        <span class="text-[12px] font-medium text-[#64748B]">Clean Hero Bertugas</span>
                         <div class="flex flex-wrap items-center gap-2 text-[14px] text-[#0B3154]">
                             <span class="font-semibold" id="tx-mitra-name">-</span>
                             <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#ECFDF3] text-[#2E9E5B] text-[11px] font-semibold">
                                 <span class="material-symbols-outlined text-[13px]"
                                     style="font-variation-settings: 'FILL' 1;">verified</span>
-                                <span>Mitra Terverifikasi</span>
+                                <span>Clean Hero Terverifikasi</span>
                             </span>
                         </div>
                     </div>
@@ -210,7 +210,7 @@
                     <a id="admin-wa-mitra-btn" href="#" target="_blank" rel="noopener noreferrer"
                        class="h-11 px-4 rounded-xl bg-[#2E9E5B] hover:bg-[#166534] text-white text-[13px] font-semibold flex items-center justify-center gap-2 transition-colors">
                         <span class="material-symbols-outlined text-[18px]">chat</span>
-                        <span>Hubungi Mitra via WA (Minta Penjelasan)</span>
+                        <span>Hubungi Clean Hero via WA (Minta Penjelasan)</span>
                     </a>
                     <a id="admin-wa-customer-btn" href="#" target="_blank" rel="noopener noreferrer"
                        class="h-11 px-4 rounded-xl bg-[#F0F9FF] border border-[#BAE6FD] hover:bg-[#E0F2FE] text-[#0077CC] text-[13px] font-semibold flex items-center justify-center gap-2 transition-colors">
@@ -225,13 +225,13 @@
                         <label class="text-[13px] font-semibold text-[#0B3154]" for="escrow-resolution-notes">Catatan Hasil Mediasi Admin</label>
                         <textarea id="escrow-resolution-notes" rows="2"
                                   class="w-full px-3.5 py-2.5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-[13px] text-[#0B3154] focus:bg-white focus:border-[#0077CC] outline-none"
-                                  placeholder="Tulis ringkasan hasil klarifikasi dengan Mitra & Pelanggan (wajib diisi jika memilih Refund)..."></textarea>
+                                  placeholder="Tulis ringkasan hasil klarifikasi dengan Clean Hero & Pelanggan (wajib diisi jika memilih Refund)..."></textarea>
                     </div>
                     <div class="flex flex-wrap items-center gap-3">
                         <button type="button" id="btn-escrow-release"
                                 class="flex-1 min-w-[220px] h-11 px-5 rounded-full bg-[#2E9E5B] hover:bg-[#166534] text-white text-[13px] font-semibold inline-flex items-center justify-center gap-2 transition-colors disabled:opacity-60">
                             <span class="material-symbols-outlined text-[18px]">paid</span>
-                            <span>Konfirmasi Selesai &amp; Teruskan Saldo ke Mitra</span>
+                            <span>Konfirmasi Selesai &amp; Teruskan Saldo ke Clean Hero</span>
                         </button>
                         <button type="button" id="btn-escrow-refund"
                                 class="h-11 px-5 rounded-full bg-[#FEF2F2] border border-[#FECACA] hover:bg-[#DC2626] hover:text-white text-[#DC2626] text-[13px] font-semibold inline-flex items-center justify-center gap-2 transition-colors disabled:opacity-60">
@@ -254,7 +254,7 @@
 
                 <div class="rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] p-4 flex flex-col gap-2">
                     <div class="flex items-center justify-between">
-                        <span class="text-[12px] font-bold text-[#0B3154]">Ulasan Pelanggan → Mitra</span>
+                        <span class="text-[12px] font-bold text-[#0B3154]">Ulasan Pelanggan → Clean Hero</span>
                         <span class="text-[12px] font-bold text-[#B45309]" id="admin-cust-rev-rating">Belum ada</span>
                     </div>
                     <p class="text-[13px] text-[#475569]" id="admin-cust-rev-comment">Pelanggan belum mengirimkan ulasan.</p>
@@ -263,11 +263,11 @@
 
                 <div class="rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] p-4 flex flex-col gap-2">
                     <div class="flex items-center justify-between">
-                        <span class="text-[12px] font-bold text-[#0B3154]">Penilaian Mitra → Pelanggan</span>
+                        <span class="text-[12px] font-bold text-[#0B3154]">Penilaian Clean Hero → Pelanggan</span>
                         <span class="text-[12px] font-bold text-[#B45309]" id="admin-mitra-rev-rating">Belum ada</span>
                     </div>
                     <div id="admin-mitra-rev-tags" class="flex flex-wrap gap-1.5"></div>
-                    <p class="text-[13px] text-[#475569]" id="admin-mitra-rev-comment">Mitra belum memberikan catatan reputasi pelanggan.</p>
+                    <p class="text-[13px] text-[#475569]" id="admin-mitra-rev-comment">Clean Hero belum memberikan catatan reputasi pelanggan.</p>
                 </div>
             </section>
         </div>
@@ -313,7 +313,7 @@
                 const badgeMap = {
                     held: { label: 'Ditahan Aman di Admin', cls: 'bg-[#FFFBEB] text-[#B45309] border border-[#FDE68A]' },
                     disputed: { label: 'SENGKETA / MEDIASI AKTIF', cls: 'bg-[#FEF2F2] text-[#DC2626] border border-[#FECACA]' },
-                    released: { label: 'Saldo Diteruskan ke Mitra', cls: 'bg-[#ECFDF3] text-[#2E9E5B]' },
+                    released: { label: 'Saldo Diteruskan ke Clean Hero', cls: 'bg-[#ECFDF3] text-[#2E9E5B]' },
                     refunded: { label: 'Ditahan / Refund ke Pelanggan', cls: 'bg-[#F1F5F9] text-[#64748B]' },
                     none: { label: 'Belum Dibayar / Non-Escrow', cls: 'bg-[#F1F5F9] text-[#64748B]' },
                 };
@@ -361,7 +361,7 @@
                         resolvedBox.classList.remove('hidden');
                         resolvedBox.classList.add('flex');
                         document.getElementById('escrow-resolved-title').textContent =
-                            status === 'released' ? 'Saldo Sudah Diteruskan ke Dompet Mitra' : 'Saldo Ditahan / Refund ke Pelanggan';
+                            status === 'released' ? 'Saldo Sudah Diteruskan ke Dompet Clean Hero' : 'Saldo Ditahan / Refund ke Pelanggan';
                         document.getElementById('escrow-resolved-notes').textContent =
                             tx.escrow_resolution_notes || 'Diselesaikan otomatis / dikonfirmasi pelanggan.';
                     } else {
@@ -409,7 +409,7 @@
                     });
                 } else {
                     document.getElementById('admin-mitra-rev-rating').textContent = 'Belum ada';
-                    document.getElementById('admin-mitra-rev-comment').textContent = 'Mitra belum memberikan catatan reputasi pelanggan.';
+                    document.getElementById('admin-mitra-rev-comment').textContent = 'Clean Hero belum memberikan catatan reputasi pelanggan.';
                     tagsEl.textContent = '';
                 }
             }

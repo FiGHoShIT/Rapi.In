@@ -256,7 +256,7 @@
                             </div>
                             <div>
                                 <span class="font-title-md text-title-md text-on-surface block leading-tight"
-                                    style="font-weight: 600;">Mitra Cleaner</span>
+                                    style="font-weight: 600;">Clean Hero</span>
                                 <span
                                     class="font-label-sm text-label-sm text-on-surface-variant mt-0.5 block leading-snug">
                                     Gabung sebagai tenaga kebersihan
@@ -429,7 +429,7 @@
                         <span class="material-symbols-outlined text-on-surface-variant text-[20px]">sanitizer</span>
                     </div>
                     <div>
-                        <span class="font-title-md text-title-md text-on-surface block leading-tight" style="font-weight: 600;">Mitra Cleaner</span>
+                        <span class="font-title-md text-title-md text-on-surface block leading-tight" style="font-weight: 600;">Clean Hero</span>
                         <span class="font-label-sm text-label-sm text-on-surface-variant mt-0.5 block leading-snug">Gabung sebagai tenaga kebersihan</span>
                     </div>
                 `;
@@ -444,7 +444,7 @@
                         <span class="material-symbols-outlined text-primary-container text-[20px]">sanitizer</span>
                     </div>
                     <div>
-                        <span class="font-title-md text-title-md text-primary-container block leading-tight" style="font-weight: 600;">Mitra Cleaner</span>
+                        <span class="font-title-md text-title-md text-primary-container block leading-tight" style="font-weight: 600;">Clean Hero</span>
                         <span class="font-label-sm text-label-sm text-on-surface-variant mt-0.5 block leading-snug">Gabung sebagai tenaga kebersihan</span>
                     </div>
                 `;

@@ -10,7 +10,7 @@
         </div>
         <h1 id="status-title" class="text-2xl font-extrabold text-[#0B3154]">Menunggu Verifikasi Admin</h1>
         <p id="status-desc" class="text-sm text-[#64748B] leading-relaxed">
-            Dokumen KTP dan SKCK Anda sedang ditinjau oleh tim verifikasi Rapi.in. Anda akan otomatis diarahkan ke Dashboard Mitra setelah disetujui.
+            Dokumen KTP dan SKCK Anda sedang ditinjau oleh tim verifikasi Rapi.in. Anda akan otomatis diarahkan ke Dashboard Clean Hero setelah disetujui.
         </p>
 
         <div id="rejection-box" class="hidden p-4 rounded-xl bg-[#FEF2F2] border border-[#FECACA] text-left text-xs text-[#B91C1C] space-y-1">

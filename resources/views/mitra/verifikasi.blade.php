@@ -6,7 +6,7 @@
     <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
         name="viewport" />
     <meta content="mobile_stack" name="shell-type" />
-    <title>Verifikasi Dokumen Mitra - Rapi.in</title>
+    <title>Verifikasi Dokumen Clean Hero - Rapi.in</title>
     <style>
         @layer base {
             html,

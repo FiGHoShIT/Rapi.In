@@ -377,7 +377,7 @@
             <div class="px-gutter-mobile py-4 flex items-center justify-center gap-3 text-[11px] text-outline">
                 <div class="flex items-center gap-1">
                     <span class="material-symbols-outlined text-secondary text-[14px]">verified</span>
-                    <span>Mitra Terverifikasi KTP</span>
+                    <span>Clean Hero Terverifikasi KTP</span>
                 </div>
                 <span class="w-1 h-1 rounded-full bg-outline-variant"></span>
                 <div class="flex items-center gap-1">

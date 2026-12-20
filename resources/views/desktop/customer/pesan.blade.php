@@ -13,7 +13,7 @@
         <div>
             <p class="text-xs font-bold uppercase tracking-wider text-[#0077CC] mb-1">Langkah Pemesanan</p>
             <h1 class="text-2xl lg:text-3xl font-extrabold text-[#0B3154] tracking-tight">Jadwal &amp; Lokasi Layanan</h1>
-            <p class="text-sm text-[#64748B] mt-1">Tentukan waktu kedatangan mitra dan tandai titik lokasi Anda di peta.</p>
+            <p class="text-sm text-[#64748B] mt-1">Tentukan waktu kedatangan Clean Hero dan tandai titik lokasi Anda di peta.</p>
         </div>
         <a href="/desktop/customer/kalkulator" class="text-sm font-semibold text-[#0077CC] hover:underline inline-flex items-center gap-1">
             <span class="material-symbols-outlined text-[18px]">tune</span>
@@ -26,8 +26,8 @@
         <div class="flex items-center gap-3">
             <span class="material-symbols-outlined text-[#2E9E5B] text-[24px]">favorite</span>
             <div>
-                <p class="text-sm font-bold text-[#0B3154]">Pesan Ulang Mitra Favorit: <span id="pref-mitra-name">-</span></p>
-                <p class="text-xs text-[#166534]">Sistem akan memprioritaskan penugasan mitra pilihan Anda.</p>
+                <p class="text-sm font-bold text-[#0B3154]">Pesan Ulang Clean Hero Favorit: <span id="pref-mitra-name">-</span></p>
+                <p class="text-xs text-[#166534]">Sistem akan memprioritaskan penugasan Clean Hero pilihan Anda.</p>
             </div>
         </div>
         <button type="button" id="clear-pref-mitra" class="text-xs font-semibold text-[#64748B] hover:text-[#DC2626]">Hapus Pilihan</button>
@@ -60,7 +60,7 @@
                     </div>
                 </div>
                 <div>
-                    <label class="block text-xs font-bold uppercase tracking-wider text-[#64748B] mb-1.5">Jam Kedatangan Mitra</label>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-[#64748B] mb-1.5">Jam Kedatangan Clean Hero</label>
                     <select id="book-time" required class="w-full px-4 py-2.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-sm text-[#0B3154]">
                         <option value="08:00">08:00 WIB (Pagi)</option>
                         <option value="09:00" selected>09:00 WIB (Pagi)</option>
@@ -95,7 +95,7 @@
                 </div>
 
                 <div>
-                    <label for="book-notes" class="block text-xs font-bold uppercase tracking-wider text-[#64748B] mb-1.5">Catatan untuk Mitra (Opsional)</label>
+                    <label for="book-notes" class="block text-xs font-bold uppercase tracking-wider text-[#64748B] mb-1.5">Catatan untuk Clean Hero (Opsional)</label>
                     <input id="book-notes" type="text" placeholder="Contoh: Pagar hitam, hubungi via WA saat tiba"
                            class="w-full px-4 py-2.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] focus:bg-white focus:border-[#0077CC] text-sm text-[#0B3154]"/>
                 </div>
@@ -105,12 +105,12 @@
             <div class="bg-white border border-[#E2E8F0] rounded-2xl p-6 space-y-4">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <div>
-                        <h2 class="text-base font-bold text-[#0B3154]">3. Pilih &amp; Filter Mitra Cleaner (Opsional)</h2>
-                        <p class="text-xs text-[#64748B] mt-0.5">Filter Mitra berdasarkan rating bintang minimal, atau biarkan otomatis mencarikan Mitra terdekat.</p>
+                        <h2 class="text-base font-bold text-[#0B3154]">3. Pilih &amp; Filter Clean Hero (Opsional)</h2>
+                        <p class="text-xs text-[#64748B] mt-0.5">Filter Clean Hero berdasarkan rating bintang minimal, atau biarkan otomatis mencarikan Clean Hero terdekat.</p>
                     </div>
                     <button type="button" id="btn-auto-mitra"
                             class="px-3 py-1.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] hover:bg-white text-xs font-semibold text-[#0B3154] whitespace-nowrap">
-                        Otomatis (Mitra Terdekat)
+                        Otomatis (Clean Hero Terdekat)
                     </button>
                 </div>
 
@@ -152,7 +152,7 @@
 
                 <!-- Mitra List -->
                 <div id="picker-mitra-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-h-80 overflow-y-auto pr-1">
-                    <div class="col-span-full text-center py-6 text-xs text-[#64748B]">Memuat daftar mitra terverifikasi...</div>
+                    <div class="col-span-full text-center py-6 text-xs text-[#64748B]">Memuat daftar Clean Hero terverifikasi...</div>
                 </div>
             </div>
         </div>
@@ -170,7 +170,7 @@
                     <span class="font-semibold text-[#0B3154]" id="sum-dim">-</span>
                 </div>
                 <div class="flex justify-between text-[#64748B]">
-                    <span>Pilihan Mitra</span>
+                    <span>Pilihan Clean Hero</span>
                     <span class="font-semibold text-[#0B3154] truncate max-w-[180px]" id="sum-mitra">Otomatis (Terdekat)</span>
                 </div>
                 <div class="flex justify-between text-[#64748B]">
@@ -310,7 +310,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 });
                 if (mRes.ok) {
                     const mJson = await mRes.json();
-                    const mName = mJson.mitra?.name || `Mitra #${preferredMitraId}`;
+                    const mName = mJson.mitra?.name || `Clean Hero #${preferredMitraId}`;
                     const mRating = mJson.reputation?.avg_rating;
                     document.getElementById('pref-mitra-name').textContent = mRating
                         ? `${mName} (Rating ${Number(mRating).toFixed(1)}★)`
@@ -325,9 +325,9 @@ document.addEventListener('DOMContentLoaded', async () => {
         preferredMitraId = id ? String(id) : '';
         const sumMitra = document.getElementById('sum-mitra');
         if (preferredMitraId) {
-            document.getElementById('pref-mitra-name').textContent = label || `Mitra #${preferredMitraId}`;
+            document.getElementById('pref-mitra-name').textContent = label || `Clean Hero #${preferredMitraId}`;
             document.getElementById('preferred-mitra-banner').classList.remove('hidden');
-            if (sumMitra) sumMitra.textContent = label || `Mitra #${preferredMitraId}`;
+            if (sumMitra) sumMitra.textContent = label || `Clean Hero #${preferredMitraId}`;
         } else {
             document.getElementById('preferred-mitra-banner').classList.add('hidden');
             if (sumMitra) sumMitra.textContent = 'Otomatis (Terdekat)';
@@ -365,17 +365,17 @@ document.addEventListener('DOMContentLoaded', async () => {
         if (!pickerMitras.length) {
             if (banner) {
                 banner.className = 'rounded-xl border border-[#FECACA] bg-[#FEF2F2] text-[#991B1B] px-3.5 py-2.5 text-xs font-semibold flex items-center justify-between gap-2';
-                bannerText.textContent = 'Tidak ada mitra yang sesuai kriteria di dekat lokasi Anda.';
+                bannerText.textContent = 'Tidak ada Clean Hero yang sesuai kriteria di dekat lokasi Anda.';
                 resetBtn?.classList.remove('hidden');
             }
-            listEl.innerHTML = '<div class="col-span-full text-center py-6 px-4 text-xs font-medium text-[#991B1B] bg-[#FEF2F2] rounded-xl border border-[#FECACA]">Tidak ada mitra yang sesuai kriteria di dekat lokasi Anda. Silakan turunkan batas minimal rating atau perbesar radius jarak.</div>';
+            listEl.innerHTML = '<div class="col-span-full text-center py-6 px-4 text-xs font-medium text-[#991B1B] bg-[#FEF2F2] rounded-xl border border-[#FECACA]">Tidak ada Clean Hero yang sesuai kriteria di dekat lokasi Anda. Silakan turunkan batas minimal rating atau perbesar radius jarak.</div>';
             return;
         }
 
         if (banner) {
             if (hasCriteria) {
                 banner.className = 'rounded-xl border border-[#BBF7D0] bg-[#ECFDF3] text-[#166534] px-3.5 py-2.5 text-xs font-medium flex items-center justify-between gap-2';
-                bannerText.textContent = `Ditemukan ${pickerMitras.length} Mitra sesuai kriteria di dekat lokasi Anda. Notifikasi pesanan hanya akan dikirim ke Mitra yang memenuhi filter ini.`;
+                bannerText.textContent = `Ditemukan ${pickerMitras.length} Clean Hero sesuai kriteria di dekat lokasi Anda. Notifikasi pesanan hanya akan dikirim ke Clean Hero yang memenuhi filter ini.`;
                 resetBtn?.classList.add('hidden');
             } else {
                 banner.classList.add('hidden');
@@ -412,7 +412,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                         </a>
                         <button type="button" data-pick-id="${Number(m.id)}" data-pick-label="${esc(label)}"
                                 class="js-pick-mitra py-1.5 px-2 rounded-lg text-[11px] font-bold text-center transition-colors ${isSelected ? 'bg-[#2E9E5B] text-white' : 'bg-[#0077CC] hover:bg-[#0062A8] text-white'}">
-                            ${isSelected ? 'Terpilih ✓' : 'Pilih Mitra'}
+                            ${isSelected ? 'Terpilih ✓' : 'Pilih Clean Hero'}
                         </button>
                     </div>
                 </div>

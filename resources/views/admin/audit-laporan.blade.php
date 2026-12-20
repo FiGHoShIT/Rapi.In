@@ -9,7 +9,7 @@
             <div class="flex flex-col gap-1">
                 <h1 class="text-[24px] font-bold text-[#0B3154]">Audit Foto &amp; Laporan</h1>
                 <p class="text-[14px] text-[#64748B]">
-                    Tinjau bukti foto Before-After pekerjaan mitra, tindak lanjuti kendala, dan ekspor laporan transaksi
+                    Tinjau bukti foto Before-After pekerjaan Clean Hero, tindak lanjuti kendala, dan ekspor laporan transaksi
                 </p>
             </div>
 
@@ -18,7 +18,7 @@
                     <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-[#64748B] text-[18px]">search</span>
                     <input
                         class="w-full h-10 pl-10 pr-4 rounded-full bg-[#FFFFFF] border border-[#E2E8F0] text-[#0B3154] placeholder:text-[#64748B] text-[13px] focus:outline-none focus:border-[#0077CC]"
-                        id="audit-search" placeholder="Cari ID pesanan, mitra, pelanggan..." type="text" />
+                        id="audit-search" placeholder="Cari ID pesanan, Clean Hero, pelanggan..." type="text" />
                 </div>
                 <button
                     class="inline-flex items-center gap-1.5 px-4 h-10 rounded-full bg-[#FFFFFF] border border-[#E2E8F0] text-[#0B3154] text-[13px] font-semibold hover:border-[#0077CC] transition-colors"
@@ -87,7 +87,7 @@
                     <thead>
                         <tr class="bg-[#F8FAFC] border-b border-[#E2E8F0] text-[#64748B] text-[11px] font-semibold uppercase tracking-wider">
                             <th class="py-3.5 px-6">ID Pesanan &amp; Jadwal</th>
-                            <th class="py-3.5 px-4">Mitra &amp; Pelanggan</th>
+                            <th class="py-3.5 px-4">Clean Hero &amp; Pelanggan</th>
                             <th class="py-3.5 px-4">Paket Layanan</th>
                             <th class="py-3.5 px-4">Bukti Foto</th>
                             <th class="py-3.5 px-4">Catatan / Kendala</th>
@@ -189,7 +189,7 @@
 
                     tr.querySelector('.js-code').textContent = `#${tx.booking_code}`;
                     tr.querySelector('.js-schedule').textContent = `${tx.scheduled_date} • ${tx.scheduled_time} WIB`;
-                    tr.querySelector('.js-mitra').textContent = `Mitra: ${tx.mitra?.name || 'Belum Ditugaskan'}`;
+                    tr.querySelector('.js-mitra').textContent = `Clean Hero: ${tx.mitra?.name || 'Belum Ditugaskan'}`;
                     tr.querySelector('.js-customer').textContent = `Pelanggan: ${tx.customer?.name || '-'}`;
                     tr.querySelector('.js-service').textContent = tx.service_summary || '-';
                     tr.querySelector('.js-note').textContent = noteText;

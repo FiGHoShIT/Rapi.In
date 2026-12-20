@@ -77,10 +77,10 @@
 
             <!-- Distribusi Rating & Tag Perilaku -->
             <section class="bg-white border border-[#E2E8F0] rounded-xl p-4 flex flex-col gap-3">
-                <h3 class="text-sm font-bold text-[#0B3154]">Distribusi Rating dari Mitra</h3>
+                <h3 class="text-sm font-bold text-[#0B3154]">Distribusi Rating dari Clean Hero</h3>
                 <div id="rating-bars" class="flex flex-col gap-1.5"></div>
                 <div id="top-tags-wrap" class="hidden pt-2 border-t border-[#F1F5F9]">
-                    <p class="text-[11px] font-semibold text-[#64748B] mb-1.5">Karakteristik yang Sering Dilaporkan Mitra:</p>
+                    <p class="text-[11px] font-semibold text-[#64748B] mb-1.5">Karakteristik yang Sering Dilaporkan Clean Hero:</p>
                     <div id="top-tags-list" class="flex flex-wrap gap-1.5"></div>
                 </div>
             </section>
@@ -88,7 +88,7 @@
             <!-- Ulasan dari Mitra Lain -->
             <section class="bg-white border border-[#E2E8F0] rounded-xl p-4 flex flex-col gap-3">
                 <div class="flex items-center justify-between">
-                    <h3 class="text-sm font-bold text-[#0B3154]">Catatan &amp; Ulasan dari Mitra Lain</h3>
+                    <h3 class="text-sm font-bold text-[#0B3154]">Catatan &amp; Ulasan dari Clean Hero Lain</h3>
                     <span id="reviews-count-pill" class="text-[11px] font-semibold text-[#64748B]">0 ulasan</span>
                 </div>
                 <div id="reviews-list" class="flex flex-col gap-3">
@@ -161,7 +161,7 @@
                         label.className = 'text-xs font-bold text-[#991B1B]';
                         label.textContent = rep.reputation_label || 'Perlu Perhatian (Riwayat Kendala)';
                         desc.className = 'text-[11px] text-[#7F1D1D] mt-0.5';
-                        desc.textContent = `Terdapat ${rep.problematic_count || 0} catatan kendala dari Mitra sebelumnya dan ${c.disputed_orders_count || 0} riwayat sengketa. Harap konfirmasi detail order dengan teliti.`;
+                        desc.textContent = `Terdapat ${rep.problematic_count || 0} catatan kendala dari Clean Hero sebelumnya dan ${c.disputed_orders_count || 0} riwayat sengketa. Harap konfirmasi detail order dengan teliti.`;
                     } else if (rep.reputation_level === 'trusted') {
                         banner.className = 'rounded-xl p-3.5 border flex items-start gap-2.5 bg-[#ECFDF3] border-[#BBF7D0]';
                         icon.className = 'material-symbols-outlined text-[20px] text-[#2E9E5B] shrink-0';
@@ -169,7 +169,7 @@
                         label.className = 'text-xs font-bold text-[#166534]';
                         label.textContent = rep.reputation_label || 'Pelanggan Terpercaya';
                         desc.className = 'text-[11px] text-[#166534] mt-0.5';
-                        desc.textContent = `Pelanggan ini dinilai kooperatif oleh ${rep.reviews_count || 0} Mitra Rapi.in tanpa catatan kendala.`;
+                        desc.textContent = `Pelanggan ini dinilai kooperatif oleh ${rep.reviews_count || 0} Clean Hero Rapi.in tanpa catatan kendala.`;
                     } else {
                         banner.className = 'rounded-xl p-3.5 border flex items-start gap-2.5 bg-[#F0F9FF] border-[#BAE6FD]';
                         icon.className = 'material-symbols-outlined text-[20px] text-[#0077CC] shrink-0';
@@ -207,7 +207,7 @@
                     document.getElementById('reviews-count-pill').textContent = `${reviews.length} ulasan`;
                     const listEl = document.getElementById('reviews-list');
                     if (!reviews.length) {
-                        listEl.innerHTML = '<p class="text-xs text-[#64748B]">Belum ada catatan dari Mitra untuk pelanggan ini.</p>';
+                        listEl.innerHTML = '<p class="text-xs text-[#64748B]">Belum ada catatan dari Clean Hero untuk pelanggan ini.</p>';
                     } else {
                         listEl.innerHTML = reviews.map(r => {
                             const tagsHtml = (r.behavior_tags || []).map(tag =>

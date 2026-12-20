@@ -36,12 +36,12 @@
 
             <section class="space-y-2 text-sm text-[#334155] leading-relaxed">
                 <h2 class="text-base font-bold text-[#0B3154]">1. Data yang Dikumpulkan</h2>
-                <p>Kami mengumpulkan data akun (nama, email, nomor WhatsApp), lokasi layanan (alamat &amp; koordinat peta), dokumen verifikasi Mitra (KTP dan SKCK), riwayat pesanan, serta bukti foto pengerjaan Before &amp; After.</p>
+                <p>Kami mengumpulkan data akun (nama, email, nomor WhatsApp), lokasi layanan (alamat &amp; koordinat peta), dokumen verifikasi Clean Hero (KTP dan SKCK), riwayat pesanan, serta bukti foto pengerjaan Before &amp; After.</p>
             </section>
 
             <section class="space-y-2 text-sm text-[#334155] leading-relaxed">
                 <h2 class="text-base font-bold text-[#0B3154]">2. Penggunaan &amp; Keamanan Data</h2>
-                <p>Data digunakan semata-mata untuk memproses pemesanan, verifikasi keamanan Mitra, penerbitan invoice, dan komunikasi layanan. Kata sandi dan kode OTP disimpan dalam bentuk terenkripsi (<i>hash bcrypt</i>) serta autentikasi dilindungi token Laravel Sanctum.</p>
+                <p>Data digunakan semata-mata untuk memproses pemesanan, verifikasi keamanan Clean Hero, penerbitan invoice, dan komunikasi layanan. Kata sandi dan kode OTP disimpan dalam bentuk terenkripsi (<i>hash bcrypt</i>) serta autentikasi dilindungi token Laravel Sanctum.</p>
             </section>
 
             <section class="space-y-2 text-sm text-[#334155] leading-relaxed">

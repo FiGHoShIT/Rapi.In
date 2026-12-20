@@ -238,7 +238,7 @@ class ReorderBookingTest extends TestCase
 
         $this->get('/customer/pesan')
             ->assertStatus(200)
-            ->assertSee('Preferensi Mitra')
+            ->assertSee('Preferensi Clean Hero')
             ->assertSee('Lepas Preferensi')
             ->assertSee('rapiin_reorder_draft');
     }

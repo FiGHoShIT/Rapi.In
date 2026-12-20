@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-    <title>Profil Mitra &amp; Ulasan - Rapi.in</title>
+    <title>Profil Clean Hero &amp; Ulasan - Rapi.in</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
     <script src="https://cdn.tailwindcss.com"></script>
@@ -21,7 +21,7 @@
             <button type="button" onclick="history.back()" class="w-10 h-10 -ml-2 rounded-full flex items-center justify-center text-[#0B3154] hover:bg-[#F1F5F9]" aria-label="Kembali">
                 <span class="material-symbols-outlined text-[22px]">arrow_back</span>
             </button>
-            <h1 class="text-[16px] font-bold text-[#0B3154]">Profil Mitra</h1>
+            <h1 class="text-[16px] font-bold text-[#0B3154]">Profil Clean Hero</h1>
             <div class="w-10"></div>
         </div>
     </header>
@@ -37,7 +37,7 @@
                             <h2 id="mp-name" class="text-base font-bold text-[#0B3154] truncate">Memuat...</h2>
                             <span class="material-symbols-outlined text-[18px] text-[#2E9E5B]">verified</span>
                         </div>
-                        <p id="mp-badge" class="text-xs font-semibold text-[#2E9E5B]">Mitra Terverifikasi KTP &amp; SKCK</p>
+                        <p id="mp-badge" class="text-xs font-semibold text-[#2E9E5B]">Clean Hero Terverifikasi KTP &amp; SKCK</p>
                         <p id="mp-online" class="text-[11px] text-[#64748B] mt-0.5">-</p>
                     </div>
                 </div>
@@ -79,7 +79,7 @@
         <div class="max-w-md mx-auto">
             <a id="mp-book-btn" href="/customer/pesan?preferred_mitra_id={{ (int) $mitraId }}"
                class="w-full h-12 rounded-full bg-[#0077CC] hover:bg-[#005EA3] text-white text-sm font-semibold flex items-center justify-center gap-2">
-                <span>Pesan Layanan dengan Mitra Ini</span>
+                <span>Pesan Layanan dengan Clean Hero Ini</span>
             </a>
         </div>
     </footer>
@@ -98,7 +98,7 @@
             });
             if (res.status === 401) { window.location.replace('{{ route('login') }}'); return; }
             if (!res.ok) {
-                document.getElementById('mp-name').textContent = 'Mitra tidak ditemukan';
+                document.getElementById('mp-name').textContent = 'Clean Hero tidak ditemukan';
                 return;
             }
             const data = await res.json();
@@ -107,16 +107,16 @@
             const reviews = data.reviews || [];
             const photos = data.review_photos || [];
 
-            document.getElementById('mp-name').textContent = m.name || 'Mitra Rapi.in';
+            document.getElementById('mp-name').textContent = m.name || 'Clean Hero Rapi.in';
             const mpAvatarBox = document.getElementById('mp-initials');
             const mpAvatarUrl = safeUrl(m.avatar_url || m.avatar);
             if (mpAvatarUrl) {
-                mpAvatarBox.innerHTML = `<img src="${esc(mpAvatarUrl)}" alt="${esc(m.name || 'Mitra')}" class="w-full h-full object-cover rounded-full"/>`;
+                mpAvatarBox.innerHTML = `<img src="${esc(mpAvatarUrl)}" alt="${esc(m.name || 'Clean Hero')}" class="w-full h-full object-cover rounded-full"/>`;
                 mpAvatarBox.classList.add('overflow-hidden', 'border-2', 'border-[#BAE6FD]');
             } else {
                 mpAvatarBox.textContent = (m.name || 'M').trim().split(/\s+/).slice(0, 2).map(s => s[0]).join('').toUpperCase();
             }
-            document.getElementById('mp-badge').textContent = rep.reputation_label || 'Mitra Terverifikasi';
+            document.getElementById('mp-badge').textContent = rep.reputation_label || 'Clean Hero Terverifikasi';
             document.getElementById('mp-online').textContent = m.is_online ? '● Sedang Online & Siap Menerima Order' : '○ Sedang Offline';
             document.getElementById('mp-rating').textContent = rep.avg_rating !== null && rep.avg_rating !== undefined ? `★ ${Number(rep.avg_rating).toFixed(1)}` : 'Baru';
             document.getElementById('mp-reviews-count').textContent = String(rep.reviews_count || 0);

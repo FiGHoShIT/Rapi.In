@@ -179,7 +179,7 @@
                 </h2>
 
                 <p class="text-[14px] leading-5 text-[#64748B] max-w-[300px] mb-5">
-                    Pesanan Anda otomatis terkonfirmasi. Sistem sedang mencarikan mitra terdekat.
+                    Pesanan Anda otomatis terkonfirmasi. Sistem sedang mencarikan Clean Hero terdekat.
                 </p>
 
                 <!-- Status Pill Badge -->
@@ -293,8 +293,8 @@
 
             const STATUS_LABELS = {
                 menunggu_pembayaran: 'Status: Menunggu Pembayaran',
-                mencari_mitra: 'Status: Mencari Mitra',
-                diterima: 'Status: Mitra Ditemukan',
+                mencari_mitra: 'Status: Mencari Clean Hero',
+                diterima: 'Status: Clean Hero Ditemukan',
                 dalam_perjalanan: 'Status: Dalam Perjalanan',
                 dikerjakan: 'Status: Sedang Dikerjakan',
                 selesai: 'Status: Selesai',
@@ -391,7 +391,7 @@
                         formatScheduledDate(b.scheduled_date, b.scheduled_time);
                     document.getElementById('total-paid-text').textContent = formatRupiah(b.total_price);
                     document.getElementById('invoice-status-pill').textContent =
-                        STATUS_LABELS[b.status] || 'Status: Mencari Mitra';
+                        STATUS_LABELS[b.status] || 'Status: Mencari Clean Hero';
                 } catch (e) {
                     // Keep server-rendered values
                 }

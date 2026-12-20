@@ -11,11 +11,11 @@
         </div>
         <h1 class="text-2xl sm:text-3xl font-extrabold text-[#0B3154] tracking-tight">Pembayaran Berhasil!</h1>
         <p class="text-sm text-[#64748B] max-w-md mx-auto">
-            Pesanan Anda otomatis terkonfirmasi. Sistem sedang mencarikan mitra terdekat untuk jadwal yang dipilih.
+            Pesanan Anda otomatis terkonfirmasi. Sistem sedang mencarikan Clean Hero terdekat untuk jadwal yang dipilih.
         </p>
         <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#F0F9FF] text-[#0077CC] text-xs font-bold">
             <span class="w-2 h-2 rounded-full bg-[#0077CC] animate-pulse"></span>
-            <span id="di-status">Status: {{ ucfirst(str_replace('_', ' ', $booking?->status ?? 'Mencari Mitra')) }}</span>
+            <span id="di-status">Status: {{ ucfirst(str_replace('_', ' ', $booking?->status ?? 'Mencari Clean Hero')) }}</span>
         </div>
     </div>
 
@@ -95,8 +95,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     const bookingId = {{ (int) $bookingId }};
     const STATUS_LABELS = {
         menunggu_pembayaran: 'Status: Menunggu Pembayaran',
-        mencari_mitra: 'Status: Mencari Mitra',
-        diterima: 'Status: Mitra Ditemukan',
+        mencari_mitra: 'Status: Mencari Clean Hero',
+        diterima: 'Status: Clean Hero Ditemukan',
         dalam_perjalanan: 'Status: Dalam Perjalanan',
         dikerjakan: 'Status: Sedang Dikerjakan',
         selesai: 'Status: Selesai',
@@ -128,7 +128,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             return;
         }
 
-        document.getElementById('di-status').textContent = STATUS_LABELS[b.status] || 'Status: Mencari Mitra';
+        document.getElementById('di-status').textContent = STATUS_LABELS[b.status] || 'Status: Mencari Clean Hero';
         document.getElementById('di-invoice-number').textContent = p?.invoice_number || (`INV-${b.booking_code}`);
         document.getElementById('di-booking-code').textContent = b.booking_code || '-';
         document.getElementById('di-pkg-name').textContent = b.service_package?.name || '-';

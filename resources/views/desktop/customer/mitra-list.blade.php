@@ -1,13 +1,13 @@
 @extends('layouts.desktop', ['navMode' => 'customer'])
 
-@section('title', 'Cari & Filter Mitra Terverifikasi — Rapi.in Desktop')
+@section('title', 'Cari & Filter Clean Hero Terverifikasi — Rapi.in Desktop')
 
 @section('content')
 <div class="max-w-7xl mx-auto px-6 lg:px-10 py-10 space-y-8">
     <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
-            <p class="text-xs font-bold uppercase tracking-wider text-[#0077CC] mb-1">Direktori Mitra Terverifikasi</p>
-            <h1 class="text-2xl lg:text-3xl font-extrabold text-[#0B3154] tracking-tight">Pilih Mitra Cleaner Terbaik</h1>
+            <p class="text-xs font-bold uppercase tracking-wider text-[#0077CC] mb-1">Direktori Clean Hero Terverifikasi</p>
+            <h1 class="text-2xl lg:text-3xl font-extrabold text-[#0B3154] tracking-tight">Pilih Clean Hero Terbaik</h1>
             <p class="text-sm text-[#64748B] mt-1">Filter berdasarkan rating minimal bintang, cek ulasan &amp; foto hasil dari pelanggan lain sebelum memesan.</p>
         </div>
         <span id="d-mitra-count" class="px-4 py-2 rounded-xl bg-white border border-[#E2E8F0] text-xs font-semibold text-[#0B3154]">Memuat...</span>
@@ -32,7 +32,7 @@
 
         <label class="inline-flex items-center gap-2 text-xs font-semibold text-[#475569] cursor-pointer">
             <input id="d-online-only" type="checkbox" class="rounded border-[#CBD5E1] text-[#0077CC]" />
-            <span>Hanya Mitra Online</span>
+            <span>Hanya Clean Hero Online</span>
         </label>
     </div>
 
@@ -74,15 +74,15 @@ document.addEventListener('DOMContentLoaded', () => {
             }
             const data = await res.json();
             const mitras = data.mitras || [];
-            countEl.textContent = `${mitras.length} Mitra Terverifikasi`;
+            countEl.textContent = `${mitras.length} Clean Hero Terverifikasi`;
 
             if (!mitras.length) {
-                grid.innerHTML = `<div class="col-span-full bg-[#FEF2F2] border border-[#FECACA] rounded-2xl p-10 text-center text-sm font-semibold text-[#991B1B]">${esc(data.empty_message || 'Tidak ada mitra yang sesuai kriteria di dekat lokasi Anda.')}</div>`;
+                grid.innerHTML = `<div class="col-span-full bg-[#FEF2F2] border border-[#FECACA] rounded-2xl p-10 text-center text-sm font-semibold text-[#991B1B]">${esc(data.empty_message || 'Tidak ada Clean Hero yang sesuai kriteria di dekat lokasi Anda.')}</div>`;
                 return;
             }
 
             grid.innerHTML = mitras.map((m) => {
-                const ratingText = m.avg_rating !== null ? `★ ${Number(m.avg_rating).toFixed(1)}` : 'Mitra Baru';
+                const ratingText = m.avg_rating !== null ? `★ ${Number(m.avg_rating).toFixed(1)}` : 'Clean Hero Baru';
                 const initials = (m.name || 'M').trim().split(/\s+/).slice(0, 2).map(s => s[0]).join('').toUpperCase();
                 return `
                     <article class="bg-white border border-[#E2E8F0] rounded-2xl p-6 flex flex-col justify-between gap-4 hover:border-[#0077CC] transition-colors">
@@ -112,7 +112,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         </div>
                         <div class="pt-3 border-t border-[#F1F5F9] grid grid-cols-2 gap-2.5">
                             <a href="/desktop/customer/mitra/${Number(m.id)}" class="py-2.5 px-3 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] hover:bg-white text-[#0B3154] text-xs font-semibold text-center">Profil &amp; Ulasan</a>
-                            <a href="/desktop/customer/pesan?preferred_mitra_id=${Number(m.id)}" class="py-2.5 px-3 rounded-xl bg-[#0077CC] hover:bg-[#0062A8] text-white text-xs font-semibold text-center">Pesan Mitra Ini</a>
+                            <a href="/desktop/customer/pesan?preferred_mitra_id=${Number(m.id)}" class="py-2.5 px-3 rounded-xl bg-[#0077CC] hover:bg-[#0062A8] text-white text-xs font-semibold text-center">Pesan Clean Hero Ini</a>
                         </div>
                     </article>
                 `;

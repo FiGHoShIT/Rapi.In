@@ -1,12 +1,12 @@
 @extends('layouts.desktop', ['navMode' => 'customer'])
 
-@section('title', 'Profil Publik Mitra & Ulasan — Rapi.in Desktop')
+@section('title', 'Profil Publik Clean Hero & Ulasan — Rapi.in Desktop')
 
 @section('content')
 <div class="max-w-5xl mx-auto px-6 lg:px-10 py-10 space-y-8">
     <a href="/desktop/customer/mitra" class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#64748B] hover:text-[#0077CC]">
         <span class="material-symbols-outlined text-[16px]">arrow_back</span>
-        <span>Kembali ke Daftar Mitra</span>
+        <span>Kembali ke Daftar Clean Hero</span>
     </a>
 
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
@@ -19,7 +19,7 @@
                         <h1 id="dmp-name" class="text-lg font-extrabold text-[#0B3154] truncate">Memuat...</h1>
                         <span class="material-symbols-outlined text-[18px] text-[#2E9E5B]">verified</span>
                     </div>
-                    <p id="dmp-label" class="text-xs font-semibold text-[#2E9E5B]">Mitra Terverifikasi</p>
+                    <p id="dmp-label" class="text-xs font-semibold text-[#2E9E5B]">Clean Hero Terverifikasi</p>
                     <p id="dmp-online" class="text-xs text-[#64748B] mt-0.5">-</p>
                 </div>
             </div>
@@ -43,7 +43,7 @@
 
             <a href="/desktop/customer/pesan?preferred_mitra_id={{ (int) $mitraId }}"
                class="block w-full py-3.5 rounded-xl bg-[#0077CC] hover:bg-[#0062A8] text-white text-sm font-semibold text-center transition-colors">
-                Pesan Layanan dengan Mitra Ini
+                Pesan Layanan dengan Clean Hero Ini
             </a>
         </aside>
 
@@ -73,23 +73,23 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     try {
         const res = await fetch(`/api/mitras/${mitraId}/public-profile`, { headers: window.RapiinDesktop.headers() });
-        if (!res.ok) { document.getElementById('dmp-name').textContent = 'Mitra tidak ditemukan'; return; }
+        if (!res.ok) { document.getElementById('dmp-name').textContent = 'Clean Hero tidak ditemukan'; return; }
         const data = await res.json();
         const m = data.mitra;
         const rep = data.reputation || {};
         const reviews = data.reviews || [];
         const photos = data.review_photos || [];
 
-        document.getElementById('dmp-name').textContent = m.name || 'Mitra Rapi.in';
+        document.getElementById('dmp-name').textContent = m.name || 'Clean Hero Rapi.in';
         const dmpAvatarBox = document.getElementById('dmp-initials');
         const dmpAvatarUrl = safeUrl(m.avatar_url || m.avatar);
         if (dmpAvatarUrl) {
-            dmpAvatarBox.innerHTML = `<img src="${esc(dmpAvatarUrl)}" alt="${esc(m.name || 'Mitra')}" class="w-full h-full object-cover rounded-full"/>`;
+            dmpAvatarBox.innerHTML = `<img src="${esc(dmpAvatarUrl)}" alt="${esc(m.name || 'Clean Hero')}" class="w-full h-full object-cover rounded-full"/>`;
             dmpAvatarBox.classList.add('overflow-hidden', 'border-2', 'border-[#BAE6FD]');
         } else {
             dmpAvatarBox.textContent = (m.name || 'M').trim().split(/\s+/).slice(0, 2).map(s => s[0]).join('').toUpperCase();
         }
-        document.getElementById('dmp-label').textContent = rep.reputation_label || 'Mitra Terverifikasi';
+        document.getElementById('dmp-label').textContent = rep.reputation_label || 'Clean Hero Terverifikasi';
         document.getElementById('dmp-online').textContent = m.is_online ? '● Online — Siap Menerima Pesanan' : '○ Offline';
         document.getElementById('dmp-rating').textContent = rep.avg_rating !== null && rep.avg_rating !== undefined ? `★ ${Number(rep.avg_rating).toFixed(1)}` : 'Baru';
         document.getElementById('dmp-reviews-count').textContent = String(rep.reviews_count || 0);

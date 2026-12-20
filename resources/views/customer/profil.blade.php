@@ -132,7 +132,7 @@
                     <div class="w-9 h-9 rounded-full bg-[#FFFBEB] text-[#D97706] flex items-center justify-center shrink-0">
                         <span class="material-symbols-outlined text-[19px]">stars</span>
                     </div>
-                    <span class="text-sm font-semibold text-[#0B3154] truncate">Cari &amp; Filter Mitra Terbaik</span>
+                    <span class="text-sm font-semibold text-[#0B3154] truncate">Cari &amp; Filter Clean Hero Terbaik</span>
                 </div>
                 <span class="material-symbols-outlined text-[#64748B] text-[20px]">chevron_right</span>
             </a>
@@ -179,7 +179,7 @@
             </a>
             <a href="{{ route('customer.mitra.index') }}" class="h-12 flex flex-col items-center justify-center gap-0.5 text-[#64748B] hover:text-[#0B3154]">
                 <span class="material-symbols-outlined text-[20px]">stars</span>
-                <span class="text-[11px] leading-4 whitespace-nowrap">Mitra</span>
+                <span class="text-[11px] leading-4 whitespace-nowrap">Clean Hero</span>
             </a>
             <a href="{{ route('customer.kalkulator') }}" class="h-12 flex flex-col items-center justify-center gap-0.5 text-[#64748B] hover:text-[#0B3154]">
                 <span class="material-symbols-outlined text-[20px]">calculate</span>

@@ -6,7 +6,7 @@
     <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
         name="viewport" />
     <meta content="mobile_tab" name="shell-type" />
-    <title>Dashboard Mitra - Rapi.in Partner</title>
+    <title>Dashboard Clean Hero - Rapi.in Partner</title>
     <link href="https://fonts.googleapis.com" rel="preconnect" />
     <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
     <link
@@ -87,7 +87,7 @@
                     id="refresh-orders-btn" type="button">
                     <span class="material-symbols-outlined text-[21px]">refresh</span>
                 </button>
-                <button aria-label="Profil Mitra"
+                <button aria-label="Profil Clean Hero"
                     class="w-9 h-9 rounded-full bg-[#0077CC] text-white flex items-center justify-center hover:bg-[#005EA3] transition-colors"
                     id="profile-trigger-btn" type="button">
                     <span class="material-symbols-outlined text-[19px]">person</span>
@@ -110,13 +110,13 @@
             <section class="w-full bg-[#FFFFFF] border border-[#E2E8F0] rounded-xl p-4 flex flex-col gap-2.5">
                 <div class="flex items-center justify-between gap-4">
                     <div class="flex flex-col min-w-0">
-                        <span class="text-[16px] font-semibold text-[#0B3154]">Status Ketersediaan Mitra</span>
+                        <span class="text-[16px] font-semibold text-[#0B3154]">Status Ketersediaan Clean Hero</span>
                         <div class="flex items-center gap-2 mt-1">
                             <span class="w-2.5 h-2.5 rounded-full bg-[#64748B]" id="status-dot"></span>
                             <span class="text-[13px] font-semibold text-[#64748B]" id="status-label">Offline</span>
                         </div>
                     </div>
-                    <button aria-checked="false" aria-label="Toggle Status Ketersediaan Mitra"
+                    <button aria-checked="false" aria-label="Toggle Status Ketersediaan Clean Hero"
                         class="relative inline-flex h-8 w-14 shrink-0 cursor-pointer items-center rounded-full bg-[#CBD5E1] transition-colors duration-200 focus:outline-none disabled:opacity-60"
                         id="availability-toggle" role="switch" type="button">
                         <span
@@ -193,7 +193,7 @@
                         <span class="material-symbols-outlined text-[20px]">person</span>
                     </div>
                     <div class="min-w-0">
-                        <p class="text-[15px] font-semibold text-[#0B3154] truncate" id="profile-name">Mitra Cleaner</p>
+                        <p class="text-[15px] font-semibold text-[#0B3154] truncate" id="profile-name">Clean Hero</p>
                         <p class="text-[12px] text-[#64748B] truncate" id="profile-contact">-</p>
                     </div>
                 </div>
@@ -205,7 +205,7 @@
             </div>
             <div class="rounded-xl bg-[#ECFDF3] px-4 py-3 flex items-center justify-between text-[13px]">
                 <span class="text-[#0B3154] font-medium">Status Verifikasi</span>
-                <span class="font-semibold text-[#2E9E5B]">Mitra Terverifikasi</span>
+                <span class="font-semibold text-[#2E9E5B]">Clean Hero Terverifikasi</span>
             </div>
             <button
                 class="w-full h-11 rounded-xl bg-[#FEF2F2] text-[#B42318] hover:bg-[#DC2626] hover:text-white text-[14px] font-medium flex items-center justify-center gap-2 transition-colors"
@@ -382,7 +382,7 @@
                 const isFavorite = currentUser && Number(order.preferred_mitra_id) === Number(currentUser.id);
                 const esc = (v) => window.RapiinAuth ? window.RapiinAuth.escapeHtml(v) : String(v ?? '');
                 const favTag = isFavorite
-                    ? '<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#ECFDF3] text-[#2E9E5B] text-[11px] font-semibold">Mitra Favorit</span>'
+                    ? '<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#ECFDF3] text-[#2E9E5B] text-[11px] font-semibold">Clean Hero Favorit</span>'
                     : '';
                 const criteriaTag = order.filter_criteria_label
                     ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#FFFBEB] text-[#B45309] text-[11px] font-semibold">Sesuai Kriteria: ${esc(order.filter_criteria_label)}</span>`
@@ -758,7 +758,7 @@
 
                     if (data.user) {
                         currentUser = data.user;
-                        document.getElementById('profile-name').textContent = data.user.name || 'Mitra Cleaner';
+                        document.getElementById('profile-name').textContent = data.user.name || 'Clean Hero';
                         document.getElementById('profile-contact').textContent = data.user.phone || data.user.email || '-';
                         renderAvailabilityUI(data.user.is_online);
                     }

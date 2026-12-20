@@ -8,7 +8,7 @@
         <div>
             <p class="text-xs font-bold uppercase tracking-wider text-[#0077CC] mb-1">Aktivitas Kebersihan</p>
             <h1 class="text-2xl lg:text-3xl font-extrabold text-[#0B3154] tracking-tight">Riwayat Pesanan</h1>
-            <p class="text-sm text-[#64748B] mt-1">Pantau jadwal aktif, cek bukti before-after, dan pesan ulang mitra favorit Anda.</p>
+            <p class="text-sm text-[#64748B] mt-1">Pantau jadwal aktif, cek bukti before-after, dan pesan ulang Clean Hero favorit Anda.</p>
         </div>
 
         <div class="flex flex-wrap items-center gap-2" role="tablist">
@@ -49,8 +49,8 @@ document.addEventListener('DOMContentLoaded', () => {
             menunggu_konfirmasi: { label: 'Menunggu Konfirmasi Anda', cls: 'bg-[#FFFBEB] text-[#B45309]' },
             dikerjakan: { label: 'Sedang Dikerjakan', cls: 'bg-[#F0F9FF] text-[#0077CC]' },
             dalam_perjalanan: { label: 'Dalam Perjalanan', cls: 'bg-[#F0F9FF] text-[#0077CC]' },
-            diterima: { label: 'Mitra Ditemukan', cls: 'bg-[#F0F9FF] text-[#0077CC]' },
-            mencari_mitra: { label: 'Mencari Mitra', cls: 'bg-[#FEF3C7] text-[#B45309]' },
+            diterima: { label: 'Clean Hero Ditemukan', cls: 'bg-[#F0F9FF] text-[#0077CC]' },
+            mencari_mitra: { label: 'Mencari Clean Hero', cls: 'bg-[#FEF3C7] text-[#B45309]' },
             menunggu_pembayaran: { label: 'Menunggu Pembayaran', cls: 'bg-[#FEF3C7] text-[#B45309]' },
             dibatalkan: { label: 'Dibatalkan', cls: 'bg-[#FEF2F2] text-[#DC2626]' },
         };
@@ -110,7 +110,7 @@ document.addEventListener('DOMContentLoaded', () => {
                                 <p class="text-xs text-[#64748B] mt-0.5">${Number(b.room_count || 0)} ruang &middot; ${Number(b.area_sqm || 0)} m&sup2;</p>
                             </div>
                             <div class="md:col-span-4">
-                                <p class="text-[11px] text-[#64748B]">Mitra Bertugas</p>
+                                <p class="text-[11px] text-[#64748B]">Clean Hero Bertugas</p>
                                 <p class="text-sm font-bold text-[#0B3154] flex items-center gap-1">${mitraName}</p>
                             </div>
                             <div class="md:col-span-3 md:text-right">

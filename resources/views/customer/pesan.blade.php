@@ -217,7 +217,7 @@
                     <span class="material-symbols-outlined text-secondary text-[18px] shrink-0"
                         style="font-variation-settings: 'FILL' 1;">eco</span>
                     <p class="font-body-sm text-body-sm text-on-secondary-container truncate font-medium">
-                        100% Pembersih Organik &amp; Mitra Terverifikasi SKCK
+                        100% Pembersih Organik &amp; Clean Hero Terverifikasi SKCK
                     </p>
                 </div>
                 <span
@@ -265,10 +265,10 @@
                     </div>
                     <div class="min-w-0 flex flex-col">
                         <span class="text-[13px] font-semibold text-[#0B3154] truncate">
-                            Preferensi Mitra: <span id="preferred-mitra-name">-</span>
+                            Preferensi Clean Hero: <span id="preferred-mitra-name">-</span>
                         </span>
                         <span class="text-[11px] text-[#64748B] truncate">
-                            Pesanan ulang diprioritaskan ke mitra favorit Anda
+                            Pesanan ulang diprioritaskan ke Clean Hero favorit Anda
                         </span>
                     </div>
                 </div>
@@ -329,7 +329,7 @@
                 <div class="flex items-start gap-1.5 mt-3 pt-2 text-on-surface-variant">
                     <span class="material-symbols-outlined text-[15px] shrink-0 text-outline mt-0.5">info</span>
                     <p class="font-body-sm text-[11px] leading-relaxed">
-                        Petugas mitra tiba 10 menit sebelum waktu terpilih. Slot jam yang sudah lewat pada hari ini
+                        Petugas Clean Hero tiba 10 menit sebelum waktu terpilih. Slot jam yang sudah lewat pada hari ini
                         otomatis dinonaktifkan.
                     </p>
                 </div>
@@ -423,7 +423,7 @@
                                 Catatan Patokan &amp; Kamar <span class="text-error">*</span>
                             </label>
                             <span class="font-label-sm text-[10px] text-on-surface-variant">
-                                Detail mempermudah mitra
+                                Detail mempermudah Clean Hero
                             </span>
                         </div>
                         <div class="relative rounded-xl bg-surface-container-low overflow-hidden focus-within:bg-surface-container-lowest focus-within:ring-1 focus-within:ring-primary-container/30 transition-colors"
@@ -455,7 +455,7 @@
                         </div>
                         <div class="min-w-0">
                             <h2 class="font-title-md text-[14px] text-on-surface font-bold tracking-tight truncate">
-                                Pilih &amp; Filter Mitra (Opsional)
+                                Pilih &amp; Filter Clean Hero (Opsional)
                             </h2>
                             <p class="text-[11px] text-on-surface-variant">Filter minimal rating bintang atau otomatis</p>
                         </div>
@@ -489,7 +489,7 @@
 
                 <label class="inline-flex items-center gap-2 text-[11px] text-on-surface-variant cursor-pointer">
                     <input id="mobile-mitra-online-only" type="checkbox" class="rounded border-outline-variant text-primary-container" />
-                    <span>Hanya tampilkan Mitra yang sedang Online</span>
+                    <span>Hanya tampilkan Clean Hero yang sedang Online</span>
                 </label>
 
                 <div id="mobile-picker-status" class="hidden rounded-xl border px-3 py-2 text-[11px] font-semibold flex items-center justify-between gap-2">
@@ -498,7 +498,7 @@
                 </div>
 
                 <div id="mobile-mitra-picker-list" class="flex flex-col gap-2.5 max-h-64 overflow-y-auto">
-                    <p class="text-[12px] text-outline text-center py-3">Memuat daftar mitra terverifikasi...</p>
+                    <p class="text-[12px] text-outline text-center py-3">Memuat daftar Clean Hero terverifikasi...</p>
                 </div>
             </section>
 
@@ -925,7 +925,7 @@
                 const mitraNameEl = document.getElementById('preferred-mitra-name');
                 if (mitraCard && mitraNameEl) {
                     if (draft.preferred_mitra_id) {
-                        mitraNameEl.textContent = draft.preferred_mitra_name || `Mitra #${draft.preferred_mitra_id}`;
+                        mitraNameEl.textContent = draft.preferred_mitra_name || `Clean Hero #${draft.preferred_mitra_id}`;
                         mitraCard.classList.remove('hidden');
                         mitraCard.classList.add('flex');
                     } else {
@@ -1029,7 +1029,7 @@
                                 const mRating = mJson.reputation?.avg_rating;
                                 draft.preferred_mitra_name = mName
                                     ? (mRating ? `${mName} (${Number(mRating).toFixed(1)}★)` : mName)
-                                    : `Mitra #${queryMitraId}`;
+                                    : `Clean Hero #${queryMitraId}`;
                             }
                         } catch (e) {
                             // keep default
@@ -1199,16 +1199,16 @@
                 if (!mobileMitras.length) {
                     if (statusEl) {
                         statusEl.className = 'rounded-xl border border-[#FECACA] bg-[#FEF2F2] text-[#991B1B] px-3 py-2 text-[11px] font-semibold flex items-center justify-between gap-2';
-                        statusTxt.textContent = 'Tidak ada mitra yang sesuai di dekat lokasi Anda.';
+                        statusTxt.textContent = 'Tidak ada Clean Hero yang sesuai di dekat lokasi Anda.';
                         resetBtn?.classList.remove('hidden');
                     }
-                    listEl.innerHTML = '<p class="text-[12px] text-[#991B1B] text-center py-3 px-3 bg-[#FEF2F2] border border-[#FECACA] rounded-xl font-medium">Tidak ada mitra yang sesuai kriteria di dekat lokasi Anda. Turunkan minimal rating atau perbesar radius jarak.</p>';
+                    listEl.innerHTML = '<p class="text-[12px] text-[#991B1B] text-center py-3 px-3 bg-[#FEF2F2] border border-[#FECACA] rounded-xl font-medium">Tidak ada Clean Hero yang sesuai kriteria di dekat lokasi Anda. Turunkan minimal rating atau perbesar radius jarak.</p>';
                     return;
                 }
                 if (statusEl) {
                     if (hasCriteria) {
                         statusEl.className = 'rounded-xl border border-[#BBF7D0] bg-[#ECFDF3] text-[#166534] px-3 py-2 text-[11px] font-medium flex items-center justify-between gap-2';
-                        statusTxt.textContent = `${mobileMitras.length} Mitra cocok. Notifikasi hanya dikirim ke Mitra yang sesuai kriteria ini.`;
+                        statusTxt.textContent = `${mobileMitras.length} Clean Hero cocok. Notifikasi hanya dikirim ke Clean Hero yang sesuai kriteria ini.`;
                         resetBtn?.classList.add('hidden');
                     } else {
                         statusEl.classList.add('hidden');
@@ -1244,7 +1244,7 @@
                                 </a>
                                 <button type="button" data-mid="${Number(m.id)}" data-mlabel="${esc(label)}"
                                    class="js-mobile-pick-mitra h-8 rounded-full text-[11px] font-semibold flex items-center justify-center ${isSelected ? 'bg-[#2E9E5B] text-white' : 'bg-[#0077CC] text-white'}">
-                                    ${isSelected ? 'Terpilih ✓' : 'Pilih Mitra'}
+                                    ${isSelected ? 'Terpilih ✓' : 'Pilih Clean Hero'}
                                 </button>
                             </div>
                         </div>

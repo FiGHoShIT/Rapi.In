@@ -1,6 +1,6 @@
 @extends('layouts.desktop', ['navMode' => 'mitra'])
 
-@section('title', 'Unggah Dokumen Identitas Mitra — Rapi.in Desktop')
+@section('title', 'Unggah Dokumen Identitas Clean Hero — Rapi.in Desktop')
 
 @section('content')
 <div class="max-w-4xl mx-auto px-6 py-12 space-y-8">
@@ -8,7 +8,7 @@
     <div class="bg-white border border-[#E2E8F0] rounded-2xl p-6 space-y-4">
         <div class="flex items-center justify-between text-xs font-bold uppercase tracking-wider">
             <span class="text-[#0077CC]">Langkah 2 dari 3</span>
-            <span class="text-[#64748B]">Verifikasi Identitas Mitra</span>
+            <span class="text-[#64748B]">Verifikasi Identitas Clean Hero</span>
         </div>
         <div class="grid grid-cols-3 gap-4">
             <div class="space-y-1.5">
@@ -31,8 +31,8 @@
             <span class="material-symbols-outlined text-[15px]">lock</span>
             Data Terenkripsi &amp; Aman
         </span>
-        <h1 class="text-2xl lg:text-3xl font-extrabold text-[#0B3154] tracking-tight">Unggah Dokumen Identitas Mitra</h1>
-        <p class="text-sm text-[#64748B]">Lampirkan foto KTP dan SKCK asli untuk proses verifikasi mitra resmi Rapi.in.</p>
+        <h1 class="text-2xl lg:text-3xl font-extrabold text-[#0B3154] tracking-tight">Unggah Dokumen Identitas Clean Hero</h1>
+        <p class="text-sm text-[#64748B]">Lampirkan foto KTP dan SKCK asli untuk proses verifikasi Clean Hero resmi Rapi.in.</p>
     </div>
 
     <div id="verif-alert" class="hidden px-4 py-3 rounded-xl border text-sm font-medium"></div>

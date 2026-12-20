@@ -16,14 +16,14 @@
                     Kebersihan Rumah Terjaga, Bumi Tetap Lestari.
                 </h1>
                 <p class="text-sm text-slate-300 leading-relaxed">
-                    Pesan mitra terverifikasi untuk perawatan kos, apartemen, maupun rumah Anda dengan cairan pembersih ramah lingkungan dan harga transparan.
+                    Pesan Clean Hero terverifikasi untuk perawatan kos, apartemen, maupun rumah Anda dengan cairan pembersih ramah lingkungan dan harga transparan.
                 </p>
             </div>
 
             <div class="mt-10 pt-8 border-t border-white/15 space-y-3 text-xs text-slate-300">
                 <div class="flex items-center gap-2.5">
                     <span class="material-symbols-outlined text-[#2E9E5B] text-[18px]">verified_user</span>
-                    <span>100% Mitra Terverifikasi KTP &amp; SKCK</span>
+                    <span>100% Clean Hero Terverifikasi KTP &amp; SKCK</span>
                 </div>
                 <div class="flex items-center gap-2.5">
                     <span class="material-symbols-outlined text-[#2E9E5B] text-[18px]">eco</span>
@@ -42,7 +42,7 @@
                 <img src="/images/logo-rapiin.png" alt="Rapi.in Logo" class="h-9 w-9 rounded-lg object-contain"/>
                 <div>
                     <h2 class="text-2xl font-bold text-[#0B3154] tracking-tight">Masuk ke Akun Rapi.in</h2>
-                    <p class="text-sm text-[#64748B]">Masuk sebagai Pelanggan, Mitra, atau Admin.</p>
+                    <p class="text-sm text-[#64748B]">Masuk sebagai Pelanggan, Clean Hero, atau Admin.</p>
                 </div>
             </div>
 

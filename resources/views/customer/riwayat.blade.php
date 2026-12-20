@@ -163,7 +163,7 @@
             <a class="h-12 flex flex-col items-center justify-center gap-0.5 rounded-[10px] text-[#64748B] hover:text-[#0B3154] transition-colors"
                 href="{{ route('customer.mitra.index') }}">
                 <span class="material-symbols-outlined text-[20px]">stars</span>
-                <span class="text-[11px] leading-4 whitespace-nowrap">Mitra</span>
+                <span class="text-[11px] leading-4 whitespace-nowrap">Clean Hero</span>
             </a>
             <a class="h-12 flex flex-col items-center justify-center gap-0.5 rounded-[10px] text-[#64748B] hover:text-[#0B3154] transition-colors"
                 href="{{ route('customer.kalkulator') }}">
@@ -204,12 +204,12 @@
                     classes: 'bg-[#FFFBEB] text-[#B45309] border border-[#FDE68A]',
                 },
                 mencari_mitra: {
-                    label: 'Mencari Mitra',
+                    label: 'Mencari Clean Hero',
                     icon: 'person_search',
                     classes: 'bg-[#F0F9FF] text-[#0077CC] border border-[#BAE6FD]',
                 },
                 diterima: {
-                    label: 'Mitra Ditemukan',
+                    label: 'Clean Hero Ditemukan',
                     icon: 'how_to_reg',
                     classes: 'bg-[#F0F9FF] text-[#0077CC] border border-[#BAE6FD]',
                 },
@@ -286,7 +286,7 @@
 
             function buildStepperHtml(status) {
                 const steps = [
-                    'Mitra Ditemukan',
+                    'Clean Hero Ditemukan',
                     'Menuju Lokasi',
                     'Pembersihan Dimulai',
                     'Selesai',
@@ -366,7 +366,7 @@
 
                 const pkgName = booking.service_package?.name || 'Paket Reguler';
                 const mitraObj = booking.mitra || booking.preferred_mitra || null;
-                const mitraLabel = mitraObj?.name ? `Mitra: ${mitraObj.name} (Favorit)` : 'Mitra Terverifikasi Rapi.in';
+                const mitraLabel = mitraObj?.name ? `Clean Hero: ${mitraObj.name} (Favorit)` : 'Clean Hero Terverifikasi Rapi.in';
 
                 article.innerHTML = `
                     <div class="p-4 flex flex-col gap-2.5">
@@ -434,10 +434,10 @@
                     ? { label: 'Mediasi Admin', icon: 'gavel', classes: 'bg-[#FEF2F2] text-[#DC2626] border border-[#FECACA]' }
                     : (STATUS_BADGES[booking.status] || STATUS_BADGES.mencari_mitra);
                 const mitraObj = booking.mitra || booking.preferred_mitra || null;
-                const mitraName = mitraObj?.name || 'Mencari Mitra Terdekat';
+                const mitraName = mitraObj?.name || 'Mencari Clean Hero Terdekat';
                 const mitraSub = booking.mitra
-                    ? 'Mitra Terverifikasi'
-                    : (booking.preferred_mitra ? 'Preferensi Mitra Favorit' : 'Penugasan Otomatis Rapi.in');
+                    ? 'Clean Hero Terverifikasi'
+                    : (booking.preferred_mitra ? 'Preferensi Clean Hero Favorit' : 'Penugasan Otomatis Rapi.in');
 
                 const actionHref = booking.status === 'menunggu_pembayaran'
                     ? `/customer/pembayaran/${booking.id}`

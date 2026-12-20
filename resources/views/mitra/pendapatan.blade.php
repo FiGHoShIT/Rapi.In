@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8"/>
     <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/>
-    <title>Pendapatan Mitra — Rapi.in</title>
+    <title>Pendapatan Clean Hero — Rapi.in</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com"/>
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
@@ -32,13 +32,13 @@
                    class="w-10 h-10 -ml-2 flex items-center justify-center rounded-full text-[#0B3154] hover:bg-[#F8FAFC] transition-colors shrink-0">
                     <span class="material-symbols-outlined">arrow_back</span>
                 </a>
-                <h1 class="text-base font-bold text-[#0B3154] truncate">Pendapatan Mitra</h1>
+                <h1 class="text-base font-bold text-[#0B3154] truncate">Pendapatan Clean Hero</h1>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
                 <span class="px-2.5 py-1 rounded-full bg-[#F8FAFC] border border-[#E2E8F0] text-[#64748B] text-xs font-semibold" id="period-badge">
                     Des 2026
                 </span>
-                <a href="{{ route('mitra.profil') }}" aria-label="Profil Mitra"
+                <a href="{{ route('mitra.profil') }}" aria-label="Profil Clean Hero"
                    class="w-8 h-8 rounded-full bg-[#0077CC] flex items-center justify-center text-white">
                     <span class="material-symbols-outlined text-[18px]">person</span>
                 </a>
@@ -59,7 +59,7 @@
             <div class="flex flex-col gap-1">
                 <div class="text-3xl font-extrabold text-[#0B3154] tracking-tight" id="available-balance">Rp 0</div>
                 <p class="text-xs text-[#64748B]">
-                    Akumulasi bagian bersih mitra setelah potongan platform 15%. Pencairan diproses dalam 1x24 jam.
+                    Akumulasi bagian bersih Clean Hero setelah potongan platform 15%. Pencairan diproses dalam 1x24 jam.
                 </p>
             </div>
             <button id="btn-tarik-saldo" type="button"
@@ -114,7 +114,7 @@
                 </div>
                 <div class="flex flex-col gap-0.5 min-w-0">
                     <span class="text-base font-bold text-[#0B3154] truncate" id="completed-count">0 Pekerjaan</span>
-                    <span class="text-[11px] text-[#64748B] truncate">Mitra Rapi.in</span>
+                    <span class="text-[11px] text-[#64748B] truncate">Clean Hero Rapi.in</span>
                 </div>
             </div>
         </section>

@@ -6,7 +6,7 @@
     <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
         name="viewport" />
     <meta content="mobile_stack" name="shell-type" />
-    <title>Detail Pesanan Mitra - Rapi.in</title>
+    <title>Detail Pesanan Clean Hero - Rapi.in</title>
     <link href="https://fonts.googleapis.com" rel="preconnect" />
     <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
     <link
@@ -77,7 +77,7 @@
     <header class="fixed top-0 inset-x-0 z-50 bg-[#FFFFFF] border-b border-[#E2E8F0] pt-safe">
         <div class="w-full max-w-md mx-auto h-16 px-4 flex items-center justify-between gap-2">
             <div class="flex items-center gap-1 min-w-0">
-                <a aria-label="Kembali ke Dashboard Mitra"
+                <a aria-label="Kembali ke Dashboard Clean Hero"
                     class="w-10 h-10 -ml-2 flex items-center justify-center rounded-full text-[#0B3154] hover:bg-[#F8FAFC] transition-colors shrink-0"
                     href="{{ route('mitra.dashboard') }}">
                     <span class="material-symbols-outlined text-[22px]">arrow_back</span>
@@ -229,7 +229,7 @@
             <section id="mitra-review-customer-card" class="hidden bg-[#FFFFFF] border border-[#E2E8F0] rounded-xl p-4 flex-col gap-3">
                 <div>
                     <h3 class="text-[15px] font-semibold text-[#0B3154]">Beri Rating &amp; Catatan Keamanan Pelanggan</h3>
-                    <p class="text-[12px] text-[#64748B] mt-0.5">Penilaian Anda membantu Mitra lain mengenali pelanggan yang kooperatif atau perlu perhatian.</p>
+                    <p class="text-[12px] text-[#64748B] mt-0.5">Penilaian Anda membantu Clean Hero lain mengenali pelanggan yang kooperatif atau perlu perhatian.</p>
                 </div>
                 <div id="cust-rev-err" class="hidden rounded-lg bg-[#FEF2F2] border border-[#FECACA] px-3 py-2 text-[12px] text-[#B91C1C]"></div>
                 <form id="mitra-review-customer-form" class="flex flex-col gap-3">
@@ -250,9 +250,9 @@
                     </div>
                     <label class="flex items-center gap-2 text-[12px] font-medium text-[#991B1B] bg-[#FEF2F2] border border-[#FECACA] rounded-lg px-3 py-2 cursor-pointer">
                         <input id="cust-problematic-check" type="checkbox" class="rounded border-[#FCA5A5] text-[#DC2626]"/>
-                        <span>Tandai pelanggan ini bermasalah / perlu perhatian Mitra lain</span>
+                        <span>Tandai pelanggan ini bermasalah / perlu perhatian Clean Hero lain</span>
                     </label>
-                    <textarea id="cust-rev-comment" rows="2" placeholder="Catatan singkat untuk Mitra lain (opsional)..."
+                    <textarea id="cust-rev-comment" rows="2" placeholder="Catatan singkat untuk Clean Hero lain (opsional)..."
                               class="w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-2 text-[13px] text-[#0B3154] focus:bg-white focus:border-[#0077CC] focus:outline-none"></textarea>
                     <button type="submit" id="btn-submit-cust-rev"
                             class="w-full h-11 rounded-full bg-[#0077CC] hover:bg-[#005EA3] text-white text-[13px] font-semibold transition-colors disabled:opacity-60">

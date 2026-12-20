@@ -171,7 +171,7 @@ class ProfileTest extends TestCase
         $this->withHeader('User-Agent', $this->iphoneUa)
             ->get('/mitra/profil')
             ->assertOk()
-            ->assertSee('Profil Mitra')
+            ->assertSee('Profil Clean Hero')
             ->assertSee('Total Pesanan All-Time')
             ->assertSee('Pendapatan')
             ->assertSee('Ringkasan Pendapatan Order Selesai');
