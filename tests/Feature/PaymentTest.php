@@ -526,4 +526,132 @@ class PaymentTest extends TestCase
         $this->get("/desktop/customer/pembayaran/{$this->booking->id}")->assertStatus(403);
         $this->get("/desktop/customer/invoice/{$this->booking->id}")->assertStatus(403);
     }
+
+    public function test_midtrans_production_mode_hits_live_endpoint_appends_webhook_and_hides_simulator(): void
+    {
+        $prodServerKey = 'Mid-server-LiveProdKeyForTesting12345';
+        config()->set('app.url', 'https://rapi-in.biz.id');
+        config()->set('services.payment.driver', 'midtrans');
+        config()->set('services.midtrans.server_key', $prodServerKey);
+        config()->set('services.midtrans.is_production', true);
+
+        Http::fake([
+            'https://api.midtrans.com/v2/charge' => Http::response([
+                'status_code' => '201',
+                'status_message' => 'QRIS transaction is created',
+                'transaction_id' => 'mid-prod-tx-999',
+                'transaction_status' => 'pending',
+                'expiry_time' => Carbon::now('Asia/Jakarta')->addMinutes(15)->format('Y-m-d H:i:s'),
+                'actions' => [
+                    [
+                        'name' => 'generate-qr-code',
+                        'method' => 'GET',
+                        'url' => 'https://api.midtrans.com/v2/qris/mid-prod-tx-999/qr-code',
+                    ],
+                ],
+            ], 201),
+        ]);
+
+        Sanctum::actingAs($this->customer);
+
+        $res = $this->postJson("/api/bookings/{$this->booking->id}/payments", [
+            'method' => 'qris',
+        ])->assertStatus(201)
+            ->assertJsonPath('gateway', 'midtrans_production')
+            ->assertJsonPath('payment.qris_image_url', 'https://api.midtrans.com/v2/qris/mid-prod-tx-999/qr-code');
+
+        Http::assertSent(function ($request) {
+            return $request->url() === 'https://api.midtrans.com/v2/charge'
+                && $request->hasHeader('X-Append-Notification', 'https://rapi-in.biz.id/api/payments/webhook');
+        });
+
+        // Simulate endpoint must remain strictly blocked in production Midtrans mode
+        $paymentId = $res->json('payment.id');
+        $this->postJson("/api/payments/{$paymentId}/simulate", ['status' => 'paid'])
+            ->assertStatus(403);
+
+        // Payment pages must NEVER render simulator buttons or links in production Midtrans mode
+        $this->actingAs($this->customer);
+        $this->get("/customer/pembayaran/{$this->booking->id}")
+            ->assertOk()
+            ->assertDontSee('simulator.sandbox.midtrans.com')
+            ->assertDontSee('Simulasi Bayar Sukses')
+            ->assertDontSee('NMID: ID1026000012345');
+
+        $this->get("/desktop/customer/pembayaran/{$this->booking->id}")
+            ->assertOk()
+            ->assertDontSee('simulator.sandbox.midtrans.com')
+            ->assertDontSee('Simulasi Bayar Sukses')
+            ->assertSee('Midtrans Payment Gateway');
+    }
+
+    public function test_midtrans_driver_without_server_key_returns_503_instead_of_fake_sandbox_code(): void
+    {
+        config()->set('services.payment.driver', 'midtrans');
+        config()->set('services.midtrans.server_key', '');
+        config()->set('services.midtrans.is_production', true);
+
+        Sanctum::actingAs($this->customer);
+
+        $this->postJson("/api/bookings/{$this->booking->id}/payments", [
+            'method' => 'qris',
+        ])->assertStatus(503);
+    }
+
+    public function test_midtrans_snap_transaction_returns_official_popup_token_and_settles_with_channel(): void
+    {
+        config()->set('app.url', 'https://rapi-in.biz.id');
+        config()->set('services.payment.driver', 'midtrans');
+        config()->set('services.midtrans.client_key', 'SB-Mid-client-SnapTest123');
+        config()->set('services.midtrans.server_key', self::TEST_MIDTRANS_SERVER_KEY);
+        config()->set('services.midtrans.is_production', false);
+
+        Http::fake([
+            'https://app.sandbox.midtrans.com/snap/v1/transactions' => Http::response([
+                'token' => 'snap-token-abc-123456',
+                'redirect_url' => 'https://app.sandbox.midtrans.com/snap/v4/redirection/snap-token-abc-123456',
+            ], 201),
+        ]);
+
+        Sanctum::actingAs($this->customer);
+
+        $res = $this->postJson("/api/bookings/{$this->booking->id}/payments", [
+            'method' => 'snap',
+        ])->assertStatus(201)
+            ->assertJsonPath('snap_token', 'snap-token-abc-123456')
+            ->assertJsonPath('snap_redirect_url', 'https://app.sandbox.midtrans.com/snap/v4/redirection/snap-token-abc-123456')
+            ->assertJsonPath('payment.method', Payment::METHOD_SNAP)
+            ->assertJsonPath('payment.snap_token', 'snap-token-abc-123456');
+
+        $paymentCode = $res->json('payment.payment_code');
+
+        // Payment views embed official Midtrans Snap JS and never display simulator banners
+        $this->actingAs($this->customer);
+        $this->get("/customer/pembayaran/{$this->booking->id}")
+            ->assertOk()
+            ->assertSee('https://app.sandbox.midtrans.com/snap/snap.js')
+            ->assertSee('Bayar Sekarang via Midtrans')
+            ->assertDontSee('Midtrans Sandbox Simulator');
+
+        $this->get("/desktop/customer/pembayaran/{$this->booking->id}")
+            ->assertOk()
+            ->assertSee('https://app.sandbox.midtrans.com/snap/snap.js')
+            ->assertSee('Bayar Sekarang via Midtrans')
+            ->assertDontSee('Midtrans Sandbox Simulator');
+
+        // Webhook settlement updates channel from 'Midtrans Snap' to the chosen channel (e.g., BCA VA)
+        $sig = hash('sha512', $paymentCode.'200'.'202500.00'.self::TEST_MIDTRANS_SERVER_KEY);
+        $this->postJson('/api/payments/webhook', [
+            'order_id' => $paymentCode,
+            'status_code' => '200',
+            'gross_amount' => '202500.00',
+            'transaction_status' => 'settlement',
+            'payment_type' => 'bank_transfer',
+            'va_numbers' => [['bank' => 'bca', 'va_number' => '1234567890']],
+            'transaction_id' => 'mid-snap-settled-1',
+            'signature_key' => $sig,
+        ])->assertOk()
+            ->assertJsonPath('payment.status', Payment::STATUS_PAID)
+            ->assertJsonPath('payment.channel', 'BCA VA');
+    }
 }

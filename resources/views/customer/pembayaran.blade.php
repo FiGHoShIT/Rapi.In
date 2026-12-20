@@ -179,6 +179,9 @@
         };
     </script>
     <script src="/js/rapiin-auth.js"></script>
+    @if (!empty($midtransEnabled))
+    <script src="{{ $midtransSnapJsUrl }}" data-client-key="{{ $midtransClientKey }}"></script>
+    @endif
 </head>
 
 <body class="bg-surface text-on-surface antialiased flex flex-col min-h-screen">
@@ -254,6 +257,67 @@
                 </div>
             </section>
 
+            @if (!empty($midtransEnabled))
+            <!-- Midtrans Snap Official Payment Gateway Card (Mobile & APK) -->
+            <section
+                class="w-full rounded-xl bg-surface-container-lowest p-space-md shadow-sm flex flex-col gap-space-md"
+                id="midtrans-snap-section">
+                <div class="flex items-center justify-between gap-2">
+                    <h2 class="font-title-md text-title-md text-on-surface">Midtrans Payment Gateway</h2>
+                    <span class="font-label-sm text-label-sm text-on-surface-variant" id="payment-code-label"></span>
+                </div>
+
+                <p class="font-body-sm text-body-sm text-on-surface-variant">
+                    Pilih metode pembayaran resmi langsung melalui jendela Midtrans: <strong>QRIS, GoPay, ShopeePay, Virtual Account (BCA, BNI, BRI, Mandiri), atau Kartu</strong>.
+                </p>
+
+                <div class="grid grid-cols-2 gap-space-sm">
+                    <div class="rounded-xl bg-surface-container-low p-3 flex items-center gap-2.5">
+                        <span class="material-symbols-outlined text-[20px] text-primary">qr_code_2</span>
+                        <div class="min-w-0">
+                            <p class="font-label-lg text-label-lg text-on-surface leading-tight">QRIS &amp; E-Wallet</p>
+                            <p class="font-label-sm text-label-sm text-on-surface-variant truncate">GoPay, OVO, DANA, Shopee</p>
+                        </div>
+                    </div>
+                    <div class="rounded-xl bg-surface-container-low p-3 flex items-center gap-2.5">
+                        <span class="material-symbols-outlined text-[20px] text-primary">account_balance</span>
+                        <div class="min-w-0">
+                            <p class="font-label-lg text-label-lg text-on-surface leading-tight">Virtual Account</p>
+                            <p class="font-label-sm text-label-sm text-on-surface-variant truncate">BCA, BNI, BRI, Mandiri</p>
+                        </div>
+                    </div>
+                </div>
+
+                <button
+                    class="w-full h-12 rounded-full bg-primary-container text-on-primary font-label-lg text-label-lg flex items-center justify-center gap-space-sm active:scale-[0.99] transition-transform disabled:opacity-60"
+                    id="open-snap-btn" onclick="launchMidtransSnap()" type="button">
+                    <span class="material-symbols-outlined text-[20px]">lock</span>
+                    <span>Bayar Sekarang via Midtrans</span>
+                </button>
+
+                <a class="hidden w-full h-11 rounded-full bg-surface-container-low text-primary font-label-md text-label-md items-center justify-center gap-1.5"
+                    href="#" id="mobile-snap-redirect-link" rel="noopener noreferrer" target="_blank">
+                    <span>Buka Halaman Midtrans Penuh</span>
+                    <span class="material-symbols-outlined text-[16px]">open_in_new</span>
+                </a>
+
+                <button
+                    class="hidden w-full h-11 rounded-full bg-primary-fixed/50 text-primary font-label-lg text-label-lg items-center justify-center gap-2 hover:bg-primary-fixed transition-colors"
+                    id="regenerate-payment-btn" onclick="regeneratePayment()" type="button">
+                    <span class="material-symbols-outlined text-[18px]">refresh</span>
+                    <span>Buat Ulang Transaksi Midtrans</span>
+                </button>
+
+                <div
+                    class="w-full rounded-xl bg-secondary-container/40 px-space-md py-space-sm flex items-start gap-space-sm">
+                    <span class="material-symbols-outlined text-[18px] text-secondary shrink-0 mt-0.5"
+                        style="font-variation-settings: 'FILL' 1;">verified_user</span>
+                    <p class="font-body-sm text-body-sm text-on-secondary-container">
+                        Diproses resmi oleh <strong>Midtrans Payment Gateway</strong>. Status terverifikasi otomatis tanpa unggah bukti manual.
+                    </p>
+                </div>
+            </section>
+            @else
             <!-- Section Card 1: Pilih Metode Pembayaran -->
             <section
                 class="w-full rounded-xl bg-surface-container-lowest p-space-md shadow-sm flex flex-col gap-space-md">
@@ -349,8 +413,13 @@
                         </svg>
                     </div>
                     <p class="font-label-md text-label-md text-on-surface-variant text-center" id="qris-nmid-label">
-                        QRIS • NMID: ID1026000012345
+                        Pindai QRIS dengan GoPay, OVO, DANA, ShopeePay, atau m-Banking
                     </p>
+                    <a class="hidden items-center justify-center gap-1.5 rounded-full bg-primary-fixed/50 px-4 py-2 font-label-md text-label-md text-primary"
+                        download="QRIS-Rapiin.png" href="#" id="download-qris-btn" rel="noopener noreferrer" target="_blank">
+                        <span class="material-symbols-outlined text-[16px]">download</span>
+                        <span>Simpan / Buka Gambar QRIS</span>
+                    </a>
                 </div>
 
                 <!-- Payment Code / VA Number Copy Strip -->
@@ -386,6 +455,7 @@
                     </p>
                 </div>
             </section>
+            @endif
 
             @if (app()->environment(['local', 'testing']) && config('services.payment.driver', 'sandbox') === 'sandbox')
             <!-- Sandbox Demo Action Strip (Local Only) -->
@@ -407,21 +477,6 @@
                     </button>
                 </div>
             </section>
-            @elseif (config('services.payment.driver') === 'midtrans' && ! config('services.midtrans.is_production'))
-            <!-- Midtrans Sandbox Simulator Helper (Non-Production Only) -->
-            <section class="w-full rounded-xl bg-surface-container-low p-space-md flex flex-col gap-space-sm">
-                <div class="flex items-center gap-space-xs">
-                    <span class="material-symbols-outlined text-[16px] text-primary">science</span>
-                    <span class="font-label-md text-label-md text-on-surface">Midtrans Sandbox Simulator</span>
-                </div>
-                <p class="font-body-sm text-body-sm text-on-surface-variant">
-                    Salin kode/nomor di atas lalu lakukan simulasi bayar pada simulator resmi Midtrans, kemudian klik <b>Cek Status Pembayaran</b>.
-                </p>
-                <a class="w-full rounded-full bg-surface-container-lowest text-primary py-2 px-3 font-label-md text-label-md text-center shadow-sm"
-                    href="https://simulator.sandbox.midtrans.com/" rel="noopener noreferrer" target="_blank">
-                    Buka Midtrans Payment Simulator
-                </a>
-            </section>
             @endif
         </div>
 
@@ -441,8 +496,10 @@
     <script>
         const bookingId = @json($bookingId);
         const initialBooking = @json($booking ? $booking->loadMissing(['servicePackage', 'latestPayment']) : null);
+        const isMidtransEnabled = @json(!empty($midtransEnabled));
+        const isMidtransProduction = @json(!empty($midtransIsProduction));
 
-        let selectedMethod = 'qris';
+        let selectedMethod = isMidtransEnabled ? 'snap' : 'qris';
         let selectedBank = 'BCA';
         let currentBooking = initialBooking || null;
         let currentPayment = initialBooking?.latest_payment || null;
@@ -599,6 +656,7 @@
         function renderMethodTabs(method, bank) {
             const tabQris = document.getElementById('tab-qris');
             const tabVa = document.getElementById('tab-va');
+            if (!tabQris || !tabVa) return;
             const titleQris = document.getElementById('title-qris');
             const titleVa = document.getElementById('title-va');
             const iconQris = document.getElementById('icon-qris');
@@ -649,44 +707,69 @@
         function renderPaymentDetails(payment) {
             if (!payment) return;
             currentPayment = payment;
-            selectedMethod = payment.method === 'va' ? 'va' : 'qris';
+            selectedMethod = payment.method === 'snap' ? 'snap' : (payment.method === 'va' ? 'va' : 'qris');
             if (payment.method === 'va' && payment.channel) {
                 selectedBank = payment.channel;
             }
 
-            renderMethodTabs(selectedMethod, selectedBank);
-
             const codeLabel = document.getElementById('payment-code-label');
-            const copyBoxLabel = document.getElementById('copy-box-label');
-            const accountNumberEl = document.getElementById('payment-account-number');
-            const nmidLabel = document.getElementById('qris-nmid-label');
-            const qrisImg = document.getElementById('qris-img');
-            const qrisSvg = document.getElementById('qris-svg');
-
             if (codeLabel) codeLabel.textContent = payment.payment_code || '';
 
-            if (selectedMethod === 'qris') {
-                if (qrisImg && qrisSvg) {
-                    if (payment.qris_image_url) {
-                        qrisImg.src = payment.qris_image_url;
-                        qrisImg.classList.remove('hidden');
-                        qrisSvg.classList.add('hidden');
-                    } else {
-                        qrisImg.classList.add('hidden');
-                        qrisSvg.classList.remove('hidden');
-                    }
+            if (selectedMethod === 'snap') {
+                const redirectLink = document.getElementById('mobile-snap-redirect-link');
+                if (redirectLink && payment.snap_redirect_url) {
+                    redirectLink.href = payment.snap_redirect_url;
+                    redirectLink.classList.remove('hidden');
+                    redirectLink.classList.add('flex');
                 }
-                if (nmidLabel) nmidLabel.textContent = `QRIS • ${payment.payment_code}`;
-                if (copyBoxLabel) copyBoxLabel.textContent = payment.qris_image_url ? 'URL / Kode QRIS Midtrans' : 'Kode Pembayaran QRIS';
-                if (accountNumberEl) accountNumberEl.textContent = payment.qris_image_url || payment.payment_code || '-';
             } else {
-                const channelName = payment.channel || selectedBank;
-                if (copyBoxLabel) {
-                    copyBoxLabel.textContent = channelName === 'Mandiri'
-                        ? 'Kode Bayar Mandiri (Biller - Bill Key)'
-                        : `Nomor Virtual Account ${channelName}`;
+                renderMethodTabs(selectedMethod, selectedBank);
+
+                const copyBoxLabel = document.getElementById('copy-box-label');
+                const accountNumberEl = document.getElementById('payment-account-number');
+                const nmidLabel = document.getElementById('qris-nmid-label');
+                const qrisImg = document.getElementById('qris-img');
+                const qrisSvg = document.getElementById('qris-svg');
+                const downloadQrisBtn = document.getElementById('download-qris-btn');
+
+                if (selectedMethod === 'qris') {
+                    if (qrisImg && qrisSvg) {
+                        if (payment.qris_image_url) {
+                            qrisImg.src = payment.qris_image_url;
+                            qrisImg.classList.remove('hidden');
+                            qrisSvg.classList.add('hidden');
+                            if (downloadQrisBtn) {
+                                downloadQrisBtn.href = payment.qris_image_url;
+                                downloadQrisBtn.setAttribute('download', `QRIS-${payment.payment_code || 'Rapiin'}.png`);
+                                downloadQrisBtn.classList.remove('hidden');
+                                downloadQrisBtn.classList.add('inline-flex');
+                            }
+                        } else {
+                            qrisImg.classList.add('hidden');
+                            qrisSvg.classList.remove('hidden');
+                            if (downloadQrisBtn) {
+                                downloadQrisBtn.classList.add('hidden');
+                                downloadQrisBtn.classList.remove('inline-flex');
+                            }
+                        }
+                    }
+                    if (nmidLabel) nmidLabel.textContent = 'Pindai QRIS dengan GoPay, OVO, DANA, ShopeePay, atau m-Banking';
+                    if (isMidtransProduction) {
+                        if (copyBoxLabel) copyBoxLabel.textContent = 'Kode Transaksi QRIS';
+                        if (accountNumberEl) accountNumberEl.textContent = payment.payment_code || '-';
+                    } else {
+                        if (copyBoxLabel) copyBoxLabel.textContent = payment.qris_image_url ? 'URL / Kode QRIS Midtrans' : 'Kode Pembayaran QRIS';
+                        if (accountNumberEl) accountNumberEl.textContent = payment.qris_image_url || payment.payment_code || '-';
+                    }
+                } else {
+                    const channelName = payment.channel || selectedBank;
+                    if (copyBoxLabel) {
+                        copyBoxLabel.textContent = channelName === 'Mandiri'
+                            ? 'Kode Bayar Mandiri (Biller - Bill Key)'
+                            : `Nomor Virtual Account ${channelName}`;
+                    }
+                    if (accountNumberEl) accountNumberEl.textContent = payment.va_number || '-';
                 }
-                if (accountNumberEl) accountNumberEl.textContent = payment.va_number || '-';
             }
 
             updateStatusBadge(payment.status);
@@ -721,9 +804,9 @@
             isCreatingPayment = true;
 
             try {
-                const payload = method === 'va'
-                    ? { method: 'va', bank: bank || selectedBank }
-                    : { method: 'qris' };
+                const payload = method === 'snap'
+                    ? { method: 'snap' }
+                    : (method === 'va' ? { method: 'va', bank: bank || selectedBank } : { method: 'qris' });
 
                 const res = await fetch(`/api/bookings/${bookingId}/payments`, {
                     method: 'POST',
@@ -773,7 +856,61 @@
             await createPayment('va', selectedBank);
         }
 
+        function openSnapPopupMobile(payment) {
+            if (!payment) return;
+            const token = payment.snap_token;
+            const redirectUrl = payment.snap_redirect_url;
+            if (window.snap && typeof window.snap.pay === 'function' && token) {
+                window.snap.pay(token, {
+                    onSuccess: function () {
+                        pollPaymentOnce();
+                    },
+                    onPending: function () {
+                        ensurePollingStarted();
+                        pollPaymentOnce();
+                    },
+                    onError: function () {
+                        showError('Pembayaran gagal diproses oleh Midtrans. Silakan coba lagi.');
+                    },
+                    onClose: function () {
+                        pollPaymentOnce();
+                    },
+                });
+                return;
+            }
+            if (redirectUrl) {
+                window.location.href = redirectUrl;
+            } else {
+                showError('Jendela Midtrans Snap belum siap. Silakan muat ulang halaman.');
+            }
+        }
+
+        async function launchMidtransSnap() {
+            const btn = document.getElementById('open-snap-btn');
+            if (currentPayment && currentPayment.method === 'snap' && currentPayment.status === 'pending' && currentPayment.snap_token) {
+                openSnapPopupMobile(currentPayment);
+                return;
+            }
+            if (btn) {
+                btn.disabled = true;
+                btn.innerHTML = '<span class="material-symbols-outlined text-[18px] animate-spin">progress_activity</span><span>Membuka Midtrans...</span>';
+            }
+            await createPayment('snap', null);
+            if (btn) {
+                btn.disabled = false;
+                btn.innerHTML = '<span class="material-symbols-outlined text-[20px]">lock</span><span>Bayar Sekarang via Midtrans</span>';
+            }
+            if (currentPayment && currentPayment.method === 'snap' && currentPayment.snap_token) {
+                openSnapPopupMobile(currentPayment);
+            }
+        }
+
         function regeneratePayment() {
+            if (isMidtransEnabled) {
+                currentPayment = null;
+                launchMidtransSnap();
+                return;
+            }
             createPayment(selectedMethod, selectedBank);
         }
 
@@ -970,10 +1107,10 @@
                 } else if (booking.latest_payment) {
                     currentPayment = booking.latest_payment;
                     const synced = await pollPaymentOnce();
-                    if (!synced || synced.payment?.status !== 'paid') {
+                    if ((!synced || synced.payment?.status !== 'paid') && !isMidtransEnabled) {
                         await createPayment(selectedMethod, selectedBank);
                     }
-                } else {
+                } else if (!isMidtransEnabled) {
                     await createPayment(selectedMethod, selectedBank);
                 }
             } catch (err) {

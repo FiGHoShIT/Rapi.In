@@ -3,11 +3,15 @@
 namespace App\Http\Controllers;
 
 use App\Models\Booking;
+use App\Services\MidtransCoreService;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class CustomerPaymentController extends Controller
 {
+    public function __construct(private readonly MidtransCoreService $midtrans)
+    {
+    }
     /**
      * Render the Sprint Backlog 5 customer payment page.
      */
@@ -62,6 +66,10 @@ class CustomerPaymentController extends Controller
         return view($viewName, [
             'bookingId' => $booking,
             'booking' => $bookingModel,
+            'midtransEnabled' => $this->midtrans->isConfiguredDriver(),
+            'midtransIsProduction' => $this->midtrans->isProduction(),
+            'midtransClientKey' => $this->midtrans->clientKey(),
+            'midtransSnapJsUrl' => $this->midtrans->snapJsUrl(),
         ]);
     }
 }

@@ -4,5 +4,5 @@
     <string name="title_activity_main">Rapi.In</string>
     <string name="package_name">com.rapiin.app</string>
     <string name="custom_url_scheme">com.rapiin.app</string>
-    <string name="rapiin_default_server_url">http://10.153.72.75:8000</string>
+    <string name="rapiin_default_server_url">https://rapi-in.biz.id</string>
 </resources>

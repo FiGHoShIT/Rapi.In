@@ -18,7 +18,17 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::middleware('device.detect')->group(function () {
-    Route::redirect('/', '/login');
+    Route::get('/', function () {
+        return response(file_get_contents(public_path('promo.html')), 200, [
+            'Content-Type' => 'text/html; charset=UTF-8',
+        ]);
+    })->name('promo.home');
+
+    Route::get('/promo', function () {
+        return response(file_get_contents(public_path('promo.html')), 200, [
+            'Content-Type' => 'text/html; charset=UTF-8',
+        ]);
+    })->name('promo');
 
     // Smartphone / Mobile Auth, Customer & Mitra Routes
     Route::view('/login', 'auth.login')->name('login');

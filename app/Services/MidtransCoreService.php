@@ -11,9 +11,14 @@ use RuntimeException;
 
 class MidtransCoreService
 {
+    public function isConfiguredDriver(): bool
+    {
+        return strtolower((string) config('services.payment.driver', 'sandbox')) === 'midtrans';
+    }
+
     public function isEnabled(): bool
     {
-        return strtolower((string) config('services.payment.driver', 'sandbox')) === 'midtrans'
+        return $this->isConfiguredDriver()
             && $this->serverKey() !== '';
     }
 
@@ -27,11 +32,176 @@ class MidtransCoreService
         return trim((string) config('services.midtrans.server_key', ''));
     }
 
+    public function clientKey(): string
+    {
+        return trim((string) config('services.midtrans.client_key', ''));
+    }
+
+    public function notificationUrl(): ?string
+    {
+        $appUrl = rtrim((string) config('app.url', ''), '/');
+        if ($appUrl === '' || ! str_starts_with(strtolower($appUrl), 'https://')) {
+            return null;
+        }
+
+        $host = strtolower((string) parse_url($appUrl, PHP_URL_HOST));
+        if ($host === '' || in_array($host, ['localhost', '127.0.0.1'], true)) {
+            return null;
+        }
+
+        return $appUrl.'/api/payments/webhook';
+    }
+
     public function baseUrl(): string
     {
         return $this->isProduction()
             ? 'https://api.midtrans.com'
             : 'https://api.sandbox.midtrans.com';
+    }
+
+    public function snapBaseUrl(): string
+    {
+        return $this->isProduction()
+            ? 'https://app.midtrans.com'
+            : 'https://app.sandbox.midtrans.com';
+    }
+
+    public function snapJsUrl(): string
+    {
+        return $this->snapBaseUrl().'/snap/snap.js';
+    }
+
+    /**
+     * Create a Midtrans Snap Checkout transaction (/snap/v1/transactions) returning official popup token & redirect_url.
+     *
+     * @return array{
+     *     token: string,
+     *     redirect_url: string,
+     *     expired_at: Carbon,
+     *     raw: array<string, mixed>
+     * }
+     */
+    public function createSnapTransaction(Booking $booking, string $paymentCode): array
+    {
+        $serverKey = $this->serverKey();
+        if ($serverKey === '') {
+            throw new RuntimeException('MIDTRANS_SERVER_KEY belum dikonfigurasi pada server.');
+        }
+
+        $booking->loadMissing(['customer', 'servicePackage']);
+        $amount = (int) $booking->total_price;
+        $appUrl = rtrim((string) config('app.url', 'https://rapi-in.biz.id'), '/');
+
+        $payload = [
+            'transaction_details' => [
+                'order_id' => $paymentCode,
+                'gross_amount' => $amount,
+            ],
+            'item_details' => [
+                [
+                    'id' => (string) ($booking->servicePackage?->slug ?? 'rapiin-service'),
+                    'price' => $amount,
+                    'quantity' => 1,
+                    'name' => mb_substr(
+                        sprintf('Rapi.in %s (%s)', $booking->servicePackage?->name ?? 'Cleaning', $booking->booking_code),
+                        0,
+                        50
+                    ),
+                ],
+            ],
+            'customer_details' => [
+                'first_name' => mb_substr((string) ($booking->customer?->name ?? 'Pelanggan Rapi.in'), 0, 50),
+                'email' => $booking->customer?->email ?: 'pelanggan@rapi.in',
+                'phone' => $booking->customer?->phone ?: '081200000000',
+            ],
+            'expiry' => [
+                'duration' => 15,
+                'unit' => 'minutes',
+            ],
+            'callbacks' => [
+                'finish' => $appUrl.'/customer/invoice/'.$booking->id,
+            ],
+        ];
+
+        $request = Http::timeout(15)
+            ->acceptJson()
+            ->withBasicAuth($serverKey, '');
+
+        $notifyUrl = $this->notificationUrl();
+        if ($notifyUrl !== null) {
+            $request = $request->withHeaders([
+                'X-Append-Notification' => $notifyUrl,
+            ]);
+        }
+
+        $response = $request->post($this->snapBaseUrl().'/snap/v1/transactions', $payload);
+        $data = $response->json();
+
+        if (! is_array($data)) {
+            Log::error('Midtrans Snap API returned non-JSON response', [
+                'http_status' => $response->status(),
+                'payment_code' => $paymentCode,
+            ]);
+            throw new RuntimeException('Gagal menghubungi server Midtrans Snap. Silakan coba lagi.');
+        }
+
+        if (! $response->successful() || empty($data['token'])) {
+            $errors = $data['error_messages'] ?? [];
+            $msg = is_array($errors) && $errors !== []
+                ? implode(', ', array_map('strval', $errors))
+                : (string) ($data['status_message'] ?? 'Transaksi ditolak oleh Midtrans Snap.');
+
+            Log::warning('Midtrans Snap transaction rejected', [
+                'http_status' => $response->status(),
+                'message' => $msg,
+                'payment_code' => $paymentCode,
+                'is_production' => $this->isProduction(),
+            ]);
+
+            if ($response->status() === 401) {
+                $modeLabel = $this->isProduction() ? 'Production' : 'Sandbox';
+                throw new RuntimeException("Kunci API Midtrans tidak valid untuk mode {$modeLabel}. Pastikan MIDTRANS_SERVER_KEY sesuai di Dashboard Midtrans.");
+            }
+
+            if (str_contains(strtolower($msg), 'not activated') || str_contains(strtolower($msg), 'no payment')) {
+                throw new RuntimeException('Belum ada metode pembayaran yang aktif pada akun Midtrans Production Anda. Aktifkan QRIS/VA di Midtrans Dashboard terlebih dahulu.');
+            }
+
+            throw new RuntimeException('Midtrans: '.$msg);
+        }
+
+        return [
+            'token' => (string) $data['token'],
+            'redirect_url' => (string) ($data['redirect_url'] ?? ($this->snapBaseUrl().'/snap/v4/redirection/'.$data['token'])),
+            'expired_at' => Carbon::now('Asia/Jakarta')->addMinutes(15),
+            'raw' => $data,
+        ];
+    }
+
+    /**
+     * Resolve a clean human-readable payment channel from Midtrans notification/status payload.
+     *
+     * @param  array<string, mixed>  $payload
+     */
+    public function resolveChannelLabel(array $payload): ?string
+    {
+        $type = strtolower((string) ($payload['payment_type'] ?? ''));
+        if ($type === '') {
+            return null;
+        }
+
+        return match ($type) {
+            'qris' => 'QRIS',
+            'gopay' => 'GoPay / QRIS',
+            'shopeepay' => 'ShopeePay',
+            'echannel' => 'Mandiri Bill',
+            'credit_card' => 'Kartu Kredit/Debit',
+            'cstore' => strtoupper((string) ($payload['store'] ?? 'Minimarket')),
+            'bank_transfer' => ! empty($payload['va_numbers'][0]['bank'])
+                ? strtoupper((string) $payload['va_numbers'][0]['bank']).' VA'
+                : (! empty($payload['permata_va_number']) ? 'Permata VA' : 'Virtual Account'),
+            default => strtoupper(str_replace('_', ' ', $type)),
+        };
     }
 
     /**
@@ -85,7 +255,10 @@ class MidtransCoreService
 
         if ($method === Payment::METHOD_QRIS) {
             $payload['payment_type'] = 'qris';
-            $payload['qris'] = ['acquirer' => 'gopay'];
+            $acquirer = trim((string) config('services.midtrans.qris_acquirer', 'gopay'));
+            if ($acquirer !== '') {
+                $payload['qris'] = ['acquirer' => $acquirer];
+            }
         } elseif ($bank === 'Mandiri') {
             $payload['payment_type'] = 'echannel';
             $payload['echannel'] = [
@@ -99,10 +272,18 @@ class MidtransCoreService
             ];
         }
 
-        $response = Http::timeout(15)
+        $request = Http::timeout(15)
             ->acceptJson()
-            ->withBasicAuth($serverKey, '')
-            ->post($this->baseUrl().'/v2/charge', $payload);
+            ->withBasicAuth($serverKey, '');
+
+        $notifyUrl = $this->notificationUrl();
+        if ($notifyUrl !== null) {
+            $request = $request->withHeaders([
+                'X-Append-Notification' => $notifyUrl,
+            ]);
+        }
+
+        $response = $request->post($this->baseUrl().'/v2/charge', $payload);
 
         $data = $response->json();
         if (! is_array($data)) {
@@ -121,7 +302,18 @@ class MidtransCoreService
                 'status_code' => $statusCode,
                 'status_message' => $msg,
                 'payment_code' => $paymentCode,
+                'is_production' => $this->isProduction(),
             ]);
+
+            if ($response->status() === 401 || $statusCode === '401') {
+                $modeLabel = $this->isProduction() ? 'Production' : 'Sandbox';
+                throw new RuntimeException("Kunci API Midtrans tidak valid untuk mode {$modeLabel}. Pastikan MIDTRANS_SERVER_KEY sesuai dengan mode {$modeLabel} di Dashboard Midtrans.");
+            }
+
+            if ($statusCode === '402' || str_contains(strtolower($msg), 'not activated')) {
+                throw new RuntimeException('Metode pembayaran ini belum diaktifkan pada akun Midtrans Anda. Silakan pilih metode lain atau aktifkan channel di Dashboard Midtrans.');
+            }
+
             throw new RuntimeException('Midtrans: '.$msg);
         }
 
@@ -132,9 +324,15 @@ class MidtransCoreService
             $qrUrl = null;
             if (! empty($data['actions']) && is_array($data['actions'])) {
                 foreach ($data['actions'] as $action) {
-                    if (is_array($action) && ($action['name'] ?? '') === 'generate-qr-code' && ! empty($action['url'])) {
+                    if (
+                        is_array($action)
+                        && in_array($action['name'] ?? '', ['generate-qr-code', 'generate-qr-code-v2'], true)
+                        && ! empty($action['url'])
+                    ) {
                         $qrUrl = (string) $action['url'];
-                        break;
+                        if (($action['name'] ?? '') === 'generate-qr-code') {
+                            break;
+                        }
                     }
                 }
             }
@@ -213,6 +411,7 @@ class MidtransCoreService
                 'mapped_status' => $this->mapTransactionStatus($txStatus, $fraudStatus),
                 'gross_amount' => $grossAmount,
                 'transaction_id' => isset($data['transaction_id']) ? (string) $data['transaction_id'] : null,
+                'channel_label' => $this->resolveChannelLabel($data),
                 'raw' => $data,
             ];
         } catch (\Throwable $e) {

@@ -10,11 +10,19 @@
     },
     "routes": [
         {
-            "src": "/(images|js|build)/(.*)",
+            "src": "^/$",
+            "dest": "/promo.html"
+        },
+        {
+            "src": "^/promo/?$",
+            "dest": "/promo.html"
+        },
+        {
+            "src": "/(images|js|build|downloads)/(.*)",
             "dest": "/$1/$2"
         },
         {
-            "src": "/(manifest\\.json|favicon\\.ico|robots\\.txt)",
+            "src": "/(promo\\.html|manifest\\.json|favicon\\.ico|robots\\.txt)",
             "dest": "/$1"
         },
         {

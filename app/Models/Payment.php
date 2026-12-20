@@ -37,6 +37,8 @@ class Payment extends Model
 
     public const METHOD_VA = 'va';
 
+    public const METHOD_SNAP = 'snap';
+
     public const VA_BANKS = [
         'BCA' => '8801',
         'BNI' => '8802',
@@ -50,6 +52,8 @@ class Payment extends Model
     protected $appends = [
         'method_label',
         'qris_image_url',
+        'snap_token',
+        'snap_redirect_url',
     ];
 
     /**
@@ -75,11 +79,51 @@ class Payment extends Model
     {
         return Attribute::make(
             get: function (): string {
+                if ($this->method === self::METHOD_SNAP) {
+                    return sprintf('%s (Midtrans)', $this->channel ?: 'Pembayaran Digital');
+                }
+
                 if ($this->method === self::METHOD_QRIS) {
                     return 'QRIS (Terverifikasi Otomatis)';
                 }
 
                 return sprintf('Virtual Account %s (Terverifikasi Otomatis)', $this->channel ?: 'BCA');
+            }
+        );
+    }
+
+    protected function snapToken(): Attribute
+    {
+        return Attribute::make(
+            get: function (): ?string {
+                if ($this->method !== self::METHOD_SNAP) {
+                    return null;
+                }
+
+                $token = trim((string) ($this->external_reference ?? ''));
+
+                return $token !== '' && ! str_starts_with($token, 'SBX-') ? $token : null;
+            }
+        );
+    }
+
+    protected function snapRedirectUrl(): Attribute
+    {
+        return Attribute::make(
+            get: function (): ?string {
+                if ($this->method !== self::METHOD_SNAP) {
+                    return null;
+                }
+
+                $url = trim((string) ($this->qris_payload ?? ''));
+                if (
+                    str_starts_with($url, 'https://app.midtrans.com/')
+                    || str_starts_with($url, 'https://app.sandbox.midtrans.com/')
+                ) {
+                    return $url;
+                }
+
+                return null;
             }
         );
     }

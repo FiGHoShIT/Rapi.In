@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rapi.in — Jasa Kebersihan Kos, Rumah &amp; Apartemen</title>
+  <meta name="description" content="Pesan jasa kebersihan kamar kos, rumah, dan apartemen lewat Web atau aplikasi Android Rapi.in. Estimasi biaya jelas di muka, mitra terverifikasi KTP dan SKCK, serta penahanan saldo aman." />
+  <meta name="theme-color" content="#0B3154" />
+  <link rel="icon" type="image/png" href="/images/logo-rapiin-sm.png" />
+  <style>
+    :root {
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --surface-soft: #F1F5F9;
+      --ink: #0B3154;
+      --ink-secondary: #475569;
+      --ink-muted: #64748B;
+      --border: rgba(11, 49, 84, 0.10);
+      --border-strong: rgba(11, 49, 84, 0.18);
+      --accent: #0077CC;
+      --accent-hover: #0062A8;
+      --accent-soft: #F0F9FF;
+      --accent-border: rgba(0, 119, 204, 0.22);
+      --eco: #1E7E45;
+      --eco-dot: #2E9E5B;
+      --eco-soft: #ECFDF3;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-sm: 0 1px 2px rgba(11, 49, 84, 0.05);
+      --shadow-card: 0 12px 32px rgba(11, 49, 84, 0.07), 0 2px 6px rgba(11, 49, 84, 0.04);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--ink);
+      background-color: var(--bg);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    button { font-family: inherit; }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: rgba(248, 250, 252, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-bar {
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 17px;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      flex-shrink: 0;
+    }
+
+    .brand img {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      object-fit: contain;
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-links a {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      transition: color 150ms var(--ease);
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--ink);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-shrink: 0;
+    }
+
+    .nav-login {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      padding: 8px 4px;
+      transition: color 150ms var(--ease);
+    }
+
+    .nav-login:hover,
+    .nav-login:focus-visible {
+      color: var(--ink);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 44px;
+      padding: 0 20px;
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1;
+      border: 1px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 150ms var(--ease), border-color 150ms var(--ease), color 150ms var(--ease), transform 120ms var(--ease);
+    }
+
+    .btn:active { transform: scale(0.985); }
+
+    .btn:focus-visible,
+    a:focus-visible,
+    .pkg-tab:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .btn-sm {
+      height: 36px;
+      padding: 0 14px;
+      font-size: 13.5px;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background-color: var(--surface);
+      color: var(--ink);
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--surface-soft);
+      border-color: rgba(11, 49, 84, 0.26);
+    }
+
+    .btn-light {
+      background-color: #FFFFFF;
+      color: var(--ink);
+    }
+
+    .btn-light:hover {
+      background-color: #E2E8F0;
+    }
+
+    .btn-ghost-dark {
+      background-color: rgba(255, 255, 255, 0.10);
+      color: #FFFFFF;
+      border-color: rgba(255, 255, 255, 0.24);
+    }
+
+    .btn-ghost-dark:hover {
+      background-color: rgba(255, 255, 255, 0.18);
+      border-color: rgba(255, 255, 255, 0.36);
+    }
+
+    .icon {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.65;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 48px 0 64px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .hero-copy {
+      animation: fadeRise 420ms var(--ease) both;
+    }
+
+    .status-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--eco);
+      background-color: var(--eco-soft);
+      border: 1px solid rgba(46, 158, 91, 0.20);
+      border-radius: 6px;
+      padding: 4px 10px;
+      margin-bottom: 20px;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--eco-dot);
+      flex-shrink: 0;
+    }
+
+    h1 {
+      margin: 0 0 16px;
+      font-size: 32px;
+      font-weight: 600;
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+
+    .hero-desc {
+      margin: 0 0 28px;
+      font-size: 15.5px;
+      line-height: 1.65;
+      color: var(--ink-secondary);
+      max-width: 520px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .hero-meta {
+      margin: 0 0 28px;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    .trust-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+    }
+
+    .trust-item .icon {
+      color: var(--accent);
+      width: 16px;
+      height: 16px;
+    }
+
+    /* Interactive App Preview Card (The Rich Moment) */
+    .preview-shell {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+      animation: fadeRise 500ms var(--ease) 80ms both;
+    }
+
+    .preview-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border);
+      background-color: #FCFDFE;
+    }
+
+    .preview-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .preview-brand img {
+      width: 22px;
+      height: 22px;
+      border-radius: 5px;
+    }
+
+    .escrow-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--eco);
+      background-color: var(--eco-soft);
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .preview-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .pkg-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      padding: 4px;
+      background-color: var(--surface-soft);
+      border-radius: 10px;
+    }
+
+    .pkg-tab {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 8px 6px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background-color 140ms var(--ease), color 140ms var(--ease), border-color 140ms var(--ease);
+    }
+
+    .pkg-tab[aria-selected="true"] {
+      background-color: var(--surface);
+      color: var(--ink);
+      border-color: var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .preview-summary {
+      padding: 16px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background-color: #FCFDFE;
+    }
+
+    .preview-summary-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 4px;
+    }
+
+    .preview-pkg-name {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink);
+      margin: 0;
+    }
+
+    .preview-pkg-price {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .preview-pkg-meta {
+      font-size: 13px;
+      color: var(--ink-muted);
+      margin: 0 0 12px;
+    }
+
+    .preview-checklist {
+      list-style: none;
+      margin: 0;
+      padding: 12px 0 0;
+      border-top: 1px solid var(--border);
+      display: grid;
+      gap: 8px;
+    }
+
+    .preview-checklist li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--ink-secondary);
+    }
+
+    .preview-checklist .icon {
+      width: 15px;
+      height: 15px;
+      color: var(--eco-dot);
+    }
+
+    .mitra-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      background-color: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+    }
+
+    .mitra-strip-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .avatar-initials {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background-color: var(--ink);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .mitra-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .mitra-sub {
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      line-height: 1.35;
+    }
+
+    .rating-pill {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    /* Sections */
+    .section {
+      padding: 56px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-head {
+      max-width: 600px;
+      margin-bottom: 32px;
+    }
+
+    .section-kicker {
+      margin: 0 0 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--accent);
+    }
+
+    h2 {
+      margin: 0 0 8px;
+      font-size: 24px;
+      font-weight: 600;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .section-desc {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--ink-secondary);
+    }
+
+    /* Catalog Cards */
+    .cards-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .card-featured {
+      border-color: var(--accent-border);
+      background-color: #FCFDFE;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .card-tag {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+
+    .card-price {
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .card-price small {
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--ink-muted);
+      margin-left: 4px;
+    }
+
+    .card-text {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink-secondary);
+      flex: 1;
+    }
+
+    .card-meta {
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--ink-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .addons-bar {
+      margin-top: 16px;
+      padding: 16px 20px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 20px;
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+    }
+
+    .addons-bar strong {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    /* Steps */
+    .steps-4 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .step-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .step-num {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .step-card h3 {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .step-card p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+    }
+
+    /* Protection Split */
+    .split-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .protection-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+    }
+
+    .protection-card h3 {
+      margin: 0 0 16px;
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .protection-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 12px;
+    }
+
+    .protection-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--ink-secondary);
+    }
+
+    .protection-list .icon {
+      margin-top: 3px;
+      width: 16px;
+      height: 16px;
+      color: var(--accent);
+    }
+
+    .protection-card.mitra .protection-list .icon {
+      color: var(--eco-dot);
+    }
+
+    /* Bottom CTA Banner */
+    .cta-section {
+      padding: 24px 0 64px;
+    }
+
+    .cta-box {
+      background-color: var(--ink);
+      color: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 36px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .cta-box h2 {
+      color: #FFFFFF;
+      margin-bottom: 8px;
+    }
+
+    .cta-box p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 14.5px;
+      max-width: 560px;
+    }
+
+    .cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .cta-note {
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.62);
+      margin-top: 8px;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 0 36px;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .footer-row {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px 24px;
+    }
+
+    .footer-links a {
+      color: var(--ink-secondary);
+      transition: color 150ms var(--ease);
+    }
+
+    .footer-links a:hover {
+      color: var(--ink);
+    }
+
+    @keyframes fadeRise {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-copy, .preview-shell { animation: none; }
+      html { scroll-behavior: auto; }
+    }
+
+    /* Responsive Desktop */
+    @media (min-width: 768px) {
+      .nav-links { display: flex; }
+      h1 { font-size: 40px; }
+      h2 { font-size: 28px; }
+      .hero { padding: 64px 0 80px; }
+      .cards-3 { grid-template-columns: repeat(3, 1fr); }
+      .steps-4 { grid-template-columns: repeat(2, 1fr); }
+      .split-2 { grid-template-columns: repeat(2, 1fr); }
+      .cta-box {
+        padding: 44px 48px;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .footer-row {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .hero-grid {
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 48px;
+      }
+      .steps-4 { grid-template-columns: repeat(4, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="/" class="brand" aria-label="Beranda Rapi.in">
+        <img src="/images/logo-rapiin-sm.png" alt="Logo Rapi.in" width="32" height="32" />
+        <span>Rapi.in</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navigasi utama">
+        <a href="#layanan">Layanan</a>
+        <a href="#cara-kerja">Cara Kerja</a>
+        <a href="#keamanan">Keamanan</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="/login" class="nav-login">Masuk</a>
+        <a href="/downloads/Rapiin-v2.0.0.apk" download="Rapiin-v2.0.0.apk" class="btn btn-primary btn-sm">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>
+          <span>Unduh APK</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="status-line">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Web &amp; Android v2.0.0 · Cairan pembersih ramah lingkungan</span>
+          </div>
+
+          <h1>Pesan jasa kebersihan kos dan rumah dengan harga jelas sejak awal</h1>
+
+          <p class="hero-desc">
+            Hitung estimasi biaya di muka, saring mitra terverifikasi KTP dan SKCK berdasarkan rating, lalu periksa bukti foto Before–After sebelum saldo diteruskan ke mitra.
+          </p>
+
+          <div class="hero-actions">
+            <a href="/login" class="btn btn-primary">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg>
+              <span>Masuk ke Website</span>
+            </a>
+            <a href="/downloads/Rapiin-v2.0.0.apk" download="Rapiin-v2.0.0.apk" class="btn btn-secondary">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>
+              <span>Unduh Aplikasi Android</span>
+            </a>
+          </div>
+
+          <p class="hero-meta tabular">
+            File APK resmi v2.0.0 (5,3 MB) · Atau gunakan langsung dari browser HP dan komputer
+          </p>
+
+          <div class="trust-row">
+            <span class="trust-item">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+              <span>Verifikasi KTP &amp; SKCK</span>
+            </span>
+            <span class="trust-item">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+              <span>Saldo aman ditahan Admin</span>
+            </span>
+            <span class="trust-item">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+              <span>Bayar QRIS &amp; Virtual Account</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Interactive Lightweight App Preview -->
+        <aside class="preview-shell" aria-label="Pratinjau paket layanan Rapi.in">
+          <div class="preview-bar">
+            <span class="preview-brand">
+              <img src="/images/logo-rapiin-sm.png" alt="" width="22" height="22" />
+              <span>rapi-in.biz.id</span>
+            </span>
+            <span class="escrow-tag">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span>Saldo Aman di Admin</span>
+            </span>
+          </div>
+
+          <div class="preview-body">
+            <div class="pkg-tabs" role="tablist" aria-label="Pilih paket pratinjau">
+              <button type="button" class="pkg-tab" role="tab" aria-selected="true" data-pkg="express">Express Kos</button>
+              <button type="button" class="pkg-tab" role="tab" aria-selected="false" data-pkg="reguler">Reguler</button>
+              <button type="button" class="pkg-tab" role="tab" aria-selected="false" data-pkg="deep">Deep Cleaning</button>
+            </div>
+
+            <div class="preview-summary">
+              <div class="preview-summary-top">
+                <p class="preview-pkg-name" id="pv-name">Express Kos</p>
+                <span class="preview-pkg-price tabular" id="pv-price">Rp 70.000</span>
+              </div>
+              <p class="preview-pkg-meta tabular" id="pv-meta">Estimasi ~60–90 menit · Cocok untuk kamar kos &amp; studio</p>
+              <ul class="preview-checklist" id="pv-list">
+                <li>
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+                  <span>Sapu, pel lantai, dan lap permukaan furnitur</span>
+                </li>
+                <li>
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+                  <span>Merapikan tempat tidur dan membuang sampah</span>
+                </li>
+                <li>
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+                  <span>Dokumentasi foto Before–After sebelum pesanan selesai</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="mitra-strip">
+              <div class="mitra-strip-left">
+                <span class="avatar-initials" aria-hidden="true">MT</span>
+                <div>
+                  <div class="mitra-title">Filter Mitra Terverifikasi</div>
+                  <div class="mitra-sub">Cek rating bintang, ulasan pelanggan, dan foto hasil kerja</div>
+                </div>
+              </div>
+              <span class="rating-pill tabular">Min. 4.0★</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Katalog Paket -->
+    <section id="layanan" class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">Katalog paket</p>
+          <h2>Tarif dasar transparan dihitung otomatis</h2>
+          <p class="section-desc">Total akhir disesuaikan langsung di kalkulator berdasarkan jumlah ruangan, luas area, dan layanan tambahan opsional.</p>
+        </div>
+
+        <div class="cards-3">
+          <article class="card">
+            <div class="card-top">
+              <h3 class="card-title">Express Kos</h3>
+              <span class="card-tag">Kamar kos</span>
+            </div>
+            <div class="card-price tabular">Rp 70.000<small>mulai dari</small></div>
+            <p class="card-text">Pembersihan cepat kamar kos dan studio meliputi sapu, pel, merapikan kasur, dan pembersihan debu ringan.</p>
+            <div class="card-meta tabular">
+              <span>Estimasi durasi</span>
+              <span>~60–90 menit</span>
+            </div>
+          </article>
+
+          <article class="card card-featured">
+            <div class="card-top">
+              <h3 class="card-title">Reguler</h3>
+              <span class="card-tag">Rumah &amp; apartemen</span>
+            </div>
+            <div class="card-price tabular">Rp 120.000<small>mulai dari</small></div>
+            <p class="card-text">Pembersihan menyeluruh ruang tamu, kamar tidur, area dapur, dan kamar mandi menggunakan cairan ramah lingkungan.</p>
+            <div class="card-meta tabular">
+              <span>Estimasi durasi</span>
+              <span>~2–3 jam</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <h3 class="card-title">Deep Cleaning</h3>
+              <span class="card-tag">Pembersihan ekstra</span>
+            </div>
+            <div class="card-price tabular">Rp 200.000<small>mulai dari</small></div>
+            <p class="card-text">Pembersihan mendalam untuk kerak kamar mandi, kolong furnitur, area sulit dijangkau, serta sterilisasi ruangan.</p>
+            <div class="card-meta tabular">
+              <span>Estimasi durasi</span>
+              <span>~3–5 jam</span>
+            </div>
+          </article>
+        </div>
+
+        <div class="addons-bar tabular">
+          <strong>Layanan tambahan opsional:</strong>
+          <span>Cuci Piring Rp 20.000 · Kaca &amp; Jendela Rp 25.000 · Setrika Rp 30.000/jam · Sterilisasi Disinfektan Rp 35.000</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cara Kerja -->
+    <section id="cara-kerja" class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">Cara kerja</p>
+          <h2>Empat langkah dari pemesanan sampai selesai</h2>
+          <p class="section-desc">Alur yang sama tersedia di website desktop, website mobile, dan aplikasi Android Rapi.in.</p>
+        </div>
+
+        <div class="steps-4">
+          <div class="step-card">
+            <span class="step-num tabular">01</span>
+            <h3>Hitung estimasi biaya</h3>
+            <p>Pilih paket, jumlah ruangan, luas area, dan add-on untuk melihat harga pasti sebelum memesan.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num tabular">02</span>
+            <h3>Saring dan pilih mitra</h3>
+            <p>Filter mitra berdasarkan rating bintang minimal serta baca ulasan dan foto dari pelanggan sebelumnya.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num tabular">03</span>
+            <h3>Bayar secara digital</h3>
+            <p>Selesaikan pembayaran lewat QRIS atau Virtual Account dengan pembaruan status otomatis.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num tabular">04</span>
+            <h3>Periksa hasil dan konfirmasi</h3>
+            <p>Cek dokumentasi foto Before–After, beri rating, lalu konfirmasi selesai agar saldo diteruskan ke mitra.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Keamanan Dua Arah -->
+    <section id="keamanan" class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">Keamanan dua arah</p>
+          <h2>Perlindungan adil bagi pelanggan dan mitra</h2>
+          <p class="section-desc">Dirancang agar pelanggan tenang menerima pekerja di rumah dan mitra terlindungi saat menjalankan tugas.</p>
+        </div>
+
+        <div class="split-2">
+          <div class="protection-card">
+            <h3>Untuk Pelanggan</h3>
+            <ul class="protection-list">
+              <li>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+                <span>Setiap mitra melewati verifikasi identitas e-KTP dan SKCK oleh Admin sebelum aktif.</span>
+              </li>
+              <li>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+                <span>Pembayaran ditahan aman di Admin hingga Anda memeriksa hasil kerja dan mengonfirmasi selesai.</span>
+              </li>
+              <li>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+                <span>Jika hasil tidak sesuai, saldo dapat ditahan untuk mediasi langsung bersama Admin via WhatsApp.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="protection-card mitra">
+            <h3>Untuk Mitra Cleaner</h3>
+            <ul class="protection-list">
+              <li>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+                <span>Dapat melihat profil, rating, dan riwayat kendala pelanggan sebelum menerima pesanan.</span>
+              </li>
+              <li>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+                <span>Bukti foto Before–After yang tercatat di sistem melindungi mitra dari klaim sepihak.</span>
+              </li>
+              <li>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+                <span>Pembagian hasil transparan: 85% pendapatan untuk mitra, tercatat jelas antara saldo ditahan dan saldo cair.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom CTA -->
+    <section class="cta-section">
+      <div class="container">
+        <div class="cta-box">
+          <div>
+            <h2>Siap merapikan ruangan Anda</h2>
+            <p>Masuk lewat browser sekarang atau pasang aplikasi Android Rapi.in v2.0.0 untuk akses cepat dari ponsel.</p>
+            <p class="cta-note">Pengguna Android: jika muncul peringatan saat memasang APK, izinkan instalasi dari sumber ini pada pengaturan perangkat.</p>
+          </div>
+          <div class="cta-actions">
+            <a href="/login" class="btn btn-light">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg>
+              <span>Masuk ke Website</span>
+            </a>
+            <a href="/downloads/Rapiin-v2.0.0.apk" download="Rapiin-v2.0.0.apk" class="btn btn-ghost-dark">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>
+              <span>Unduh APK v2.0.0</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <span>Rapi.in — Layanan kebersihan kos, rumah, dan apartemen</span>
+      <div class="footer-links">
+        <a href="/login">Masuk</a>
+        <a href="/register">Daftar Akun</a>
+        <a href="/ketentuan-layanan">Ketentuan Layanan</a>
+        <a href="/kebijakan-privasi">Kebijakan Privasi</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var data = {
+        express: {
+          name: 'Express Kos',
+          price: 'Rp 70.000',
+          meta: 'Estimasi ~60–90 menit · Cocok untuk kamar kos & studio',
+          items: [
+            'Sapu, pel lantai, dan lap permukaan furnitur',
+            'Merapikan tempat tidur dan membuang sampah',
+            'Dokumentasi foto Before–After sebelum pesanan selesai'
+          ]
+        },
+        reguler: {
+          name: 'Reguler',
+          price: 'Rp 120.000',
+          meta: 'Estimasi ~2–3 jam · Cocok untuk rumah & apartemen',
+          items: [
+            'Pembersihan ruang tamu, kamar tidur, dapur, dan kamar mandi',
+            'Menggunakan cairan pembersih eco-friendly tanpa residu keras',
+            'Dokumentasi foto Before–After sebelum pesanan selesai'
+          ]
+        },
+        deep: {
+          name: 'Deep Cleaning',
+          price: 'Rp 200.000',
+          meta: 'Estimasi ~3–5 jam · Pembersihan menyeluruh & ekstra',
+          items: [
+            'Pembersihan kerak kamar mandi dan area sulit dijangkau',
+            'Pembersihan kolong furnitur dan sterilisasi ruangan',
+            'Dokumentasi foto Before–After sebelum pesanan selesai'
+          ]
+        }
+      };
+
+      var tabs = document.querySelectorAll('.pkg-tab');
+      var nameEl = document.getElementById('pv-name');
+      var priceEl = document.getElementById('pv-price');
+      var metaEl = document.getElementById('pv-meta');
+      var listEl = document.getElementById('pv-list');
+      var checkIcon = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>';
+
+      tabs.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var key = btn.getAttribute('data-pkg');
+          var item = data[key];
+          if (!item) return;
+
+          tabs.forEach(function (t) { t.setAttribute('aria-selected', t === btn ? 'true' : 'false'); });
+          nameEl.textContent = item.name;
+          priceEl.textContent = item.price;
+          metaEl.textContent = item.meta;
+          listEl.innerHTML = item.items.map(function (line) {
+            return '<li>' + checkIcon + '<span>' + line + '</span></li>';
+          }).join('');
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

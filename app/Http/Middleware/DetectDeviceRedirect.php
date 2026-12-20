@@ -24,7 +24,7 @@ class DetectDeviceRedirect
 
         $path = '/' . ltrim($request->path(), '/');
 
-        // Never intercept API, admin desktop dashboard, OAuth, legal, storage, or health endpoints
+        // Never intercept API, admin desktop dashboard, OAuth, legal, promo, storage, or health endpoints
         if (
             str_starts_with($path, '/api')
             || str_starts_with($path, '/admin')
@@ -32,6 +32,7 @@ class DetectDeviceRedirect
             || str_starts_with($path, '/media')
             || str_starts_with($path, '/ketentuan-layanan')
             || str_starts_with($path, '/kebijakan-privasi')
+            || $path === '/promo'
             || str_starts_with($path, '/up')
             || str_starts_with($path, '/sanctum')
         ) {
@@ -40,8 +41,11 @@ class DetectDeviceRedirect
 
         $isDesktopRoute = $path === '/desktop' || str_starts_with($path, '/desktop/');
 
-        // Native Rapi.In Android app always stays on mobile views and never routes to /desktop/*
+        // Native Rapi.In Android app always stays on mobile views and never routes to /desktop/* or web promo
         if ($this->detector->isAndroidApp($request)) {
+            if ($path === '/') {
+                return redirect('/login');
+            }
             if ($isDesktopRoute) {
                 $destination = $this->toMobilePath($path);
                 $qs = $request->getQueryString();
@@ -90,13 +94,8 @@ class DetectDeviceRedirect
         $cookiePref = strtolower((string) $request->cookie(DeviceDetector::COOKIE_NAME, ''));
         $hasCookiePref = in_array($cookiePref, ['mobile', 'desktop'], true);
 
-        // Root entry point '/' routes cleanly according to preference or natural device
+        // Root entry point '/' serves the lightweight responsive promotional landing page directly
         if ($path === '/') {
-            $target = $hasCookiePref ? $cookiePref : $naturalDevice;
-            if ($target === 'desktop') {
-                return redirect('/desktop/login');
-            }
-
             return $next($request);
         }
 

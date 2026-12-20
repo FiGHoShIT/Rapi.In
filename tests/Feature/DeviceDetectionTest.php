@@ -19,7 +19,8 @@ class DeviceDetectionTest extends TestCase
     {
         $this->withHeader('User-Agent', $this->desktopUa)
             ->get('/')
-            ->assertRedirect('/desktop/login');
+            ->assertOk()
+            ->assertSee('Masuk ke Website');
 
         $this->withHeader('User-Agent', $this->desktopUa)
             ->get('/login')

@@ -37,23 +37,24 @@ class PaymentController extends Controller
 
         $validated = $request->validate(
             [
-                'method' => ['required', 'string', Rule::in(['qris', 'va', 'va_bca', 'va_bni', 'va_bri', 'va_mandiri'])],
+                'method' => ['required', 'string', Rule::in(['snap', 'qris', 'va', 'va_bca', 'va_bni', 'va_bri', 'va_mandiri'])],
                 'bank' => ['nullable', 'string', Rule::in(['BCA', 'BNI', 'BRI', 'MANDIRI', 'Mandiri', 'bca', 'bni', 'bri', 'mandiri'])],
             ],
             [
                 'method.required' => 'Metode pembayaran wajib dipilih.',
-                'method.in' => 'Metode pembayaran harus QRIS atau Virtual Account.',
+                'method.in' => 'Metode pembayaran harus Midtrans Snap, QRIS, atau Virtual Account.',
                 'bank.in' => 'Bank Virtual Account harus BCA, BNI, BRI, atau Mandiri.',
             ]
         );
 
         $rawMethod = strtolower($validated['method']);
+        $isSnap = $rawMethod === Payment::METHOD_SNAP;
         $isQris = $rawMethod === Payment::METHOD_QRIS;
 
-        $method = $isQris ? Payment::METHOD_QRIS : Payment::METHOD_VA;
+        $method = $isSnap ? Payment::METHOD_SNAP : ($isQris ? Payment::METHOD_QRIS : Payment::METHOD_VA);
         $bank = null;
 
-        if (! $isQris) {
+        if (! $isQris && ! $isSnap) {
             $bankInput = $validated['bank'] ?? match ($rawMethod) {
                 'va_bca' => 'BCA',
                 'va_bni' => 'BNI',
@@ -75,7 +76,13 @@ class PaymentController extends Controller
         }
 
         $paymentCode = Payment::generatePaymentCode();
-        $useMidtrans = $this->midtrans->isEnabled();
+        $useMidtrans = $this->midtrans->isConfiguredDriver();
+
+        if ($useMidtrans && ! $this->midtrans->isEnabled()) {
+            return response()->json([
+                'message' => 'Konfigurasi Midtrans belum lengkap (MIDTRANS_SERVER_KEY kosong). Hubungi administrator.',
+            ], 503);
+        }
 
         $vaNumber = null;
         $qrisPayload = null;
@@ -84,17 +91,30 @@ class PaymentController extends Controller
 
         if ($useMidtrans) {
             try {
-                $charged = $this->midtrans->charge($booking, $paymentCode, $method, $bank);
-                $vaNumber = $charged['va_number'];
-                $qrisPayload = $charged['qris_payload'];
-                $externalReference = $charged['external_reference'] ?? $paymentCode;
-                $expiredAt = $charged['expired_at'];
+                if ($isSnap) {
+                    $snap = $this->midtrans->createSnapTransaction($booking, $paymentCode);
+                    $vaNumber = null;
+                    $qrisPayload = $snap['redirect_url'];
+                    $externalReference = $snap['token'];
+                    $expiredAt = $snap['expired_at'];
+                } else {
+                    $charged = $this->midtrans->charge($booking, $paymentCode, $method, $bank);
+                    $vaNumber = $charged['va_number'];
+                    $qrisPayload = $charged['qris_payload'];
+                    $externalReference = $charged['external_reference'] ?? $paymentCode;
+                    $expiredAt = $charged['expired_at'];
+                }
             } catch (\Throwable $e) {
                 return response()->json([
                     'message' => $e->getMessage() ?: 'Gagal membuat transaksi pada payment gateway Midtrans.',
                 ], 502);
             }
         } else {
+            if ($isSnap) {
+                return response()->json([
+                    'message' => 'Midtrans Snap hanya tersedia ketika PAYMENT_DRIVER=midtrans aktif.',
+                ], 422);
+            }
             $vaNumber = $method === Payment::METHOD_VA ? Payment::generateVaNumber($bank, $booking->id) : null;
             $qrisPayload = $method === Payment::METHOD_QRIS ? Payment::generateQrisPayload($booking, $paymentCode) : null;
         }
@@ -104,12 +124,18 @@ class PaymentController extends Controller
                 ->where('status', Payment::STATUS_PENDING)
                 ->update(['status' => Payment::STATUS_EXPIRED]);
 
+            $channel = match ($method) {
+                Payment::METHOD_SNAP => 'Midtrans Snap',
+                Payment::METHOD_QRIS => 'QRIS',
+                default => $bank,
+            };
+
             return Payment::create([
                 'booking_id' => $booking->id,
                 'payment_code' => $paymentCode,
                 'invoice_number' => null,
                 'method' => $method,
-                'channel' => $method === Payment::METHOD_QRIS ? 'QRIS' : $bank,
+                'channel' => $channel,
                 'va_number' => $vaNumber,
                 'qris_payload' => $qrisPayload,
                 'amount' => $booking->total_price,
@@ -125,6 +151,8 @@ class PaymentController extends Controller
         return response()->json([
             'message' => 'Kode pembayaran berhasil dibuat.',
             'gateway' => $useMidtrans ? ($this->midtrans->isProduction() ? 'midtrans_production' : 'midtrans_sandbox') : 'sandbox',
+            'snap_token' => $payment->snap_token,
+            'snap_redirect_url' => $payment->snap_redirect_url,
             'payment' => $payment,
             'booking' => $payment->booking,
         ], 201);
@@ -170,7 +198,8 @@ class PaymentController extends Controller
                         Payment::STATUS_PAID,
                         $remote['gross_amount'],
                         $remote['transaction_id'],
-                        true
+                        true,
+                        $remote['channel_label'] ?? null
                     );
                     $payment = $transition['payment'];
                     break;
@@ -181,7 +210,8 @@ class PaymentController extends Controller
                         $remote['mapped_status'],
                         $remote['gross_amount'],
                         $remote['transaction_id'],
-                        true
+                        true,
+                        $remote['channel_label'] ?? null
                     );
                     $payment = $transition['payment'];
                 }
@@ -207,9 +237,9 @@ class PaymentController extends Controller
      */
     public function simulate(Request $request, Payment $payment): JsonResponse
     {
-        if (! app()->environment(['local', 'testing']) || $this->midtrans->isEnabled()) {
+        if (! app()->environment(['local', 'testing']) || $this->midtrans->isConfiguredDriver()) {
             return response()->json([
-                'message' => 'Simulasi pembayaran hanya tersedia pada mode sandbox lokal.',
+                'message' => 'Simulasi pembayaran tidak tersedia saat Midtrans aktif.',
             ], 403);
         }
 
@@ -307,12 +337,14 @@ class PaymentController extends Controller
         }
 
         $grossAmount = (int) round((float) $validated['gross_amount']);
+        $channelLabel = $this->midtrans->resolveChannelLabel($request->all());
         $result = $this->applyPaymentTransition(
             (string) $validated['order_id'],
             $mappedStatus,
             $grossAmount,
             $validated['transaction_id'] ?? null,
-            true
+            true,
+            $channelLabel
         );
 
         return response()->json([
@@ -394,9 +426,10 @@ class PaymentController extends Controller
         string $incomingStatus,
         ?int $paidAmount,
         ?string $externalReference,
-        bool $trustedGatewaySettlement = false
+        bool $trustedGatewaySettlement = false,
+        ?string $resolvedChannel = null
     ): array {
-        return DB::transaction(function () use ($paymentCode, $incomingStatus, $paidAmount, $externalReference, $trustedGatewaySettlement): array {
+        return DB::transaction(function () use ($paymentCode, $incomingStatus, $paidAmount, $externalReference, $trustedGatewaySettlement, $resolvedChannel): array {
             /** @var Payment $payment */
             $payment = Payment::where('payment_code', $paymentCode)->lockForUpdate()->firstOrFail();
 
@@ -438,12 +471,16 @@ class PaymentController extends Controller
                     ];
                 }
 
-                $payment->update([
+                $updatePayload = [
                     'status' => Payment::STATUS_PAID,
                     'invoice_number' => $payment->invoice_number ?? Payment::generateInvoiceNumber($booking->id),
                     'paid_at' => Carbon::now('Asia/Jakarta'),
                     'external_reference' => $externalReference ?? $payment->external_reference,
-                ]);
+                ];
+                if ($resolvedChannel !== null && $payment->method === Payment::METHOD_SNAP) {
+                    $updatePayload['channel'] = $resolvedChannel;
+                }
+                $payment->update($updatePayload);
 
                 if ($booking->status === Booking::STATUS_MENUNGGU_PEMBAYARAN) {
                     $booking->update([
